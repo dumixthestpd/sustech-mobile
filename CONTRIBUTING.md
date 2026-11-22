@@ -68,7 +68,15 @@ real UI; inspect phone and wide layouts, confirm reset and verify the BB/bus lau
 Home has only a compact date followed by content: no layout entry, large title or caption.
 The editor's list is the preview; there are no separate first-card/preset/up/down controls.
 Inspect and remove external `files/drag-check` captures after the suite.
-The home preview must contain the complete current day and the current-time marker. Test later
+
+Use `-e suite surface` for the presentation regressions found on a phone: sample the resting
+hero button from an actual screen capture, verify the check rejects an injected rectangular band,
+check a collapsed empty day and a populated morning/evening day, and scroll
+the catalog through its heading to its final service. The heading belongs inside the catalog;
+there is no fixed explanatory strip below it. Inspect 360/390dp widths at normal and enlarged
+font scales, including mid-scroll and bottom positions. Remove `files/surface-check` captures.
+When there are classes or exams, the home preview must contain the complete current day and
+the current-time marker. A confirmed empty day has only a compact status line. Test later
 hours and weekday navigation separately in the full Courses day/week browser.
 
 Since dev.5 Home shows a complete single-day preview with a current-time marker; the full

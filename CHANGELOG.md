@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased — 0.3.32-dev
+
+- Scroll the service heading with its catalog, remove the fixed explanatory footer and let
+  service summaries grow with the font size. Keep the final row reachable above navigation.
+- Use a transparent outlined action on the emphasized home card and restore its neutral stroke
+  and ripple when the first-card choice changes.
+- Collapse an empty home timetable to its status line. Days with classes/exams retain the complete
+  compact grid and current-time marker; failed exam reads remain visible.
+
 ## 0.3.31 — 2026-11-22
 
 - Move all layout entry points into Account. Remove the tall home heading and caption.

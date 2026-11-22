@@ -4,6 +4,7 @@ import android.content.res.ColorStateList
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.appcompat.widget.AppCompatButton
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.chip.Chip
@@ -12,7 +13,7 @@ import java.util.WeakHashMap
 
 /** Styling follows the first displayed card, independently of its service type. */
 object HomeCardStyler {
-    private data class Baseline(val text: ColorStateList, val tint: ColorStateList?, val background: android.graphics.drawable.Drawable.ConstantState?)
+    private data class Baseline(val text: ColorStateList, val tint: ColorStateList?, val background: android.graphics.drawable.Drawable.ConstantState?, val stroke: ColorStateList?, val ripple: ColorStateList?)
     private val baselines = WeakHashMap<TextView, Baseline>()
     fun apply(card: View, emphasized: Boolean) {
         val context = card.context
@@ -23,7 +24,7 @@ object HomeCardStyler {
         fun visit(view: View) {
             if (view.tag == "palette_exempt") return
             if (view is TextView) {
-                val base = baselines.getOrPut(view) { Baseline(view.textColors, (view as? MaterialButton)?.backgroundTintList, view.background?.constantState) }
+                val base = baselines.getOrPut(view) { Baseline(view.textColors, (view as? MaterialButton)?.backgroundTintList, view.background?.constantState, (view as? MaterialButton)?.strokeColor, (view as? MaterialButton)?.rippleColor) }
                 when (view) {
                     is Chip -> {
                         view.chipBackgroundColor = if (emphasized) ColorStateList.valueOf(if (view.isChecked) context.getColor(R.color.white) else 0x22ffffff) else context.getColorStateList(R.color.paper_choice_surface)
@@ -31,7 +32,13 @@ object HomeCardStyler {
                     }
                     is MaterialButton -> {
                         view.setTextColor(if (emphasized) ColorStateList.valueOf(context.getColor(R.color.white)) else base.text)
-                        view.backgroundTintList = if (emphasized) ColorStateList.valueOf(0x22ffffff) else base.tint
+                        view.backgroundTintList = if (emphasized) ColorStateList.valueOf(android.graphics.Color.TRANSPARENT) else base.tint
+                        view.strokeColor = if (emphasized) ColorStateList.valueOf(0x88ffffff.toInt()) else base.stroke
+                        view.rippleColor = if (emphasized) ColorStateList.valueOf(0x22ffffff) else base.ripple
+                    }
+                    is AppCompatButton -> {
+                        view.setTextColor(if (emphasized) ColorStateList.valueOf(context.getColor(R.color.white)) else base.text)
+                        view.setBackgroundResource(if (emphasized) R.drawable.paper_hero_action else R.drawable.paper_action)
                     }
                     else -> {
                         view.setTextColor(if (emphasized) ColorStateList.valueOf(context.getColor(R.color.white)) else base.text)

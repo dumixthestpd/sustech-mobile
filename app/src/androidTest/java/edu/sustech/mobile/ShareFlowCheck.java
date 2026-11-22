@@ -32,6 +32,7 @@ public class ShareFlowCheck extends Instrumentation {
     private boolean search;
     private boolean homeLayout;
     private boolean homeRefine;
+    private boolean surface;
 
     @Override public void onCreate(Bundle arguments) {
         super.onCreate(arguments);
@@ -39,10 +40,12 @@ public class ShareFlowCheck extends Instrumentation {
         search = arguments != null && "search".equals(arguments.getString("suite"));
         homeLayout = arguments != null && "layout".equals(arguments.getString("suite"));
         homeRefine = arguments != null && "refine".equals(arguments.getString("suite"));
+        surface = arguments != null && "surface".equals(arguments.getString("suite"));
         start();
     }
 
     @Override public void onStart() {
+        if (surface) { new SurfaceCheck(this).run(); return; }
         if (homeRefine) { new HomeRefineCheck(this).run(); return; }
         if (homeLayout) { new HomeLayoutCheck(this).run(); return; }
         if (dashboard) { new DashboardCheck(this).run(); return; }
