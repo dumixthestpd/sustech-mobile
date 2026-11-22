@@ -144,7 +144,7 @@ class TransitStopsFragment : ListFragment<TransitStopsFragment.Row>(R.layout.fra
     }
 
     override suspend fun fetch(): List<Row> {
-        val here = LocationProbe.lastKnown(requireContext())
+        val here = LocationProbe.lastKnown(requireContext()) ?: LocationProbe.current(requireContext())
         val places = App.bus.landmarks()
         return if (here != null) {
             places.map { Row(it, it.nearestMetres(here.latitude, here.longitude)) }
@@ -201,9 +201,9 @@ class TransitBusesFragment : ListFragment<BusApi.Arrival>(R.layout.fragment_tran
         // Opened straight from the tabs: start on the nearest place.
         runIo(
             block = {
-                val here = LocationProbe.lastKnown(requireContext())
+                val here = LocationProbe.lastKnown(requireContext()) ?: LocationProbe.current(requireContext())
                 if (here != null) App.bus.nearestLandmarks(here.latitude, here.longitude, 1)
-                else App.bus.landmarks().take(1).map { it to -1 }
+                else emptyList()
             },
             onOk = { ranked ->
                 ranked.firstOrNull()?.let { (landmark, metres) ->
@@ -229,7 +229,7 @@ class TransitBusesFragment : ListFragment<BusApi.Arrival>(R.layout.fragment_tran
         group.removeAllViews()
         val nearby = view.findViewById<ChipGroup>(R.id.transit_nearby)
         viewLifecycleOwner.runIo(block = {
-            val here = LocationProbe.lastKnown(requireContext())
+            val here = LocationProbe.lastKnown(requireContext()) ?: LocationProbe.current(requireContext())
             val fallback = landmark.berths.firstOrNull()
             val places = if (here != null) App.bus.nearestLandmarks(here.latitude, here.longitude, 2)
             else if (fallback != null) App.bus.nearestLandmarks(fallback.latitude, fallback.longitude, 2)
@@ -243,7 +243,7 @@ class TransitBusesFragment : ListFragment<BusApi.Arrival>(R.layout.fragment_tran
                 isCheckable = true; isChecked = place == landmark
                 id = View.generateViewId()
                 setOnClickListener {
-                    TransitSelection.landmark = place; TransitSelection.metresAway = distance
+                    TransitSelection.landmark = place; TransitSelection.metresAway = if (located) distance else null
                     TransitSelection.directionId = place.directions.firstOrNull()?.directionId.orEmpty()
                     buildDirections(view); reloadSelection()
                 }

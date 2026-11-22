@@ -30,6 +30,8 @@ import java.time.Duration
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import androidx.lifecycle.lifecycleScope
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.result.ActivityResultLauncher
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -55,13 +57,22 @@ class TodayFragment : Fragment(R.layout.fragment_today), Refreshable {
     private var busCard: HomeBusCard? = null
     private var applied: HomeLayout? = null
     private var busTicker: Job? = null
+    private lateinit var busLocationPermission: ActivityResultLauncher<Array<String>>
+
+    override fun onCreate(state: Bundle?) {
+        super.onCreate(state)
+        // MainActivity removes and reattaches its cached tabs. Register again for each lifecycle.
+        busLocationPermission = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+            busCard?.locationPermissionResult()
+        }
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         cards = mapOf("ddl" to R.id.today_card_ddl, "schedule" to R.id.today_card_schedule,
             "bus" to R.id.today_card_bus, "services" to R.id.today_card_services,
             "weather" to R.id.today_card_weather, "exams" to R.id.today_card_exams).mapValues { view.findViewById(it.value) }
-        busCard = HomeBusCard(this, cards.getValue("bus")) { styleCards() }
+        busCard = HomeBusCard(this, cards.getValue("bus"), { busLocationPermission.launch(edu.sustech.mobile.transit.LocationProbe.permissions) }) { styleCards() }
         view.findViewById<AssignmentPagerCard>(R.id.today_card_ddl).onPage = { step -> moveDeadline(step) }
         view.findViewById<View>(R.id.today_deadline_prev).setOnClickListener { moveDeadline(-1) }
         view.findViewById<View>(R.id.today_deadline_next).setOnClickListener { moveDeadline(1) }

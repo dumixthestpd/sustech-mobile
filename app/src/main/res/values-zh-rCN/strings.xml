@@ -442,6 +442,17 @@
     <string name="account_session_invalid">未登录</string>
     <string name="account_print_campus_only">需连接校园网</string>
     <string name="account_print_unavailable">不可用</string>
+    <string name="theme_title">外观</string>
+    <string name="theme_change">更改主题</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="bus_locate_nearest">定位到最近站点</string>
+    <string name="bus_location_loading">正在获取位置…</string>
+    <string name="bus_location_unavailable">无法获取当前位置，请手动选择站点。</string>
+    <string name="bus_location_permission">查找最近站点需要位置权限，也可以手动选择站点。</string>
+    <string name="bus_manual_stop">手动选择的站点</string>
+    <string name="bus_nearest_stop">最近站点</string>
     <string name="language_title">语言</string>
     <string name="language_change">更改语言</string>
     <string name="language_system">跟随设备语言</string>

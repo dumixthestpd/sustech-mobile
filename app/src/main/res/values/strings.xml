@@ -474,6 +474,17 @@
     <string name="account_session_invalid">Signed out</string>
     <string name="account_print_campus_only">Needs the campus network</string>
     <string name="account_print_unavailable">Unavailable</string>
+    <string name="theme_title">Appearance</string>
+    <string name="theme_change">Change theme</string>
+    <string name="theme_system">Follow system</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="bus_locate_nearest">Find nearest stop</string>
+    <string name="bus_location_loading">Finding your location…</string>
+    <string name="bus_location_unavailable">Location unavailable. Choose a stop manually.</string>
+    <string name="bus_location_permission">Location permission is needed to find the nearest stop. You can also choose a stop manually.</string>
+    <string name="bus_manual_stop">Selected stop</string>
+    <string name="bus_nearest_stop">Nearest stop</string>
     <string name="language_title">Language</string>
     <string name="language_change">Change language</string>
     <string name="language_system">Follow device language</string>

@@ -1,0 +1,5 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+ <item android:state_checked="true" android:color="@color/white" />
+ <!-- ChipDrawable paints an opaque theme surface below its background; alpha would expose it. -->
+ <item android:color="#287D67" />
+</selector>

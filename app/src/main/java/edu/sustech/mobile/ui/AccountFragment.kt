@@ -20,6 +20,7 @@ import edu.sustech.mobile.core.ApiException
 import edu.sustech.mobile.core.Credentials
 import edu.sustech.mobile.core.Hosts
 import edu.sustech.mobile.core.SessionProbe
+import edu.sustech.mobile.core.ThemePreferences
 import edu.sustech.mobile.core.friendly
 import edu.sustech.mobile.core.runIo
 import edu.sustech.mobile.core.sessionProbe
@@ -28,7 +29,7 @@ import edu.sustech.mobile.pms.PmsApi
 import okhttp3.Request
 
 /**
- * Account tab: the stored school account, per-service session state, language,
+ * Account tab: the stored school account, per-service session state, appearance, language,
  * and the server override used when testing against a local mock.
  *
  * Sessions are per host, so "signed in" is answered per service — and each of
@@ -74,6 +75,20 @@ class AccountFragment : Fragment(R.layout.fragment_account), Refreshable {
             requireActivity().finish()
         }
 
+        renderThemeSetting()
+        view.findViewById<MaterialButton>(R.id.btn_theme).setOnClickListener {
+            val modes = ThemePreferences.Mode.values()
+            AlertDialog.Builder(requireContext())
+                .setTitle(R.string.theme_title)
+                .setSingleChoiceItems(themeNames(), modes.indexOf(ThemePreferences.read(requireContext()))) { dialog, index ->
+                    dialog.dismiss()
+                    ThemePreferences.write(requireContext(), modes[index])
+                    renderThemeSetting()
+                }
+                .setNegativeButton(R.string.action_cancel, null)
+                .show()
+        }
+
         val language = view.findViewById<TextView>(R.id.account_language)
         language.setText(languageNames()[selectedLanguageIndex()])
         view.findViewById<MaterialButton>(R.id.btn_language).setOnClickListener {
@@ -110,7 +125,18 @@ class AccountFragment : Fragment(R.layout.fragment_account), Refreshable {
         getString(R.string.language_russian),
     )
 
-    override fun onResume() { super.onResume(); renderLayoutSettings() }
+    private fun themeNames(): Array<String> = arrayOf(
+        getString(R.string.theme_system),
+        getString(R.string.theme_light),
+        getString(R.string.theme_dark),
+    )
+
+    private fun renderThemeSetting() {
+        view?.findViewById<TextView>(R.id.account_theme)?.text =
+            themeNames()[ThemePreferences.Mode.values().indexOf(ThemePreferences.read(requireContext()))]
+    }
+
+    override fun onResume() { super.onResume(); renderLayoutSettings(); renderThemeSetting() }
 
     private fun renderLayoutSettings() {
         val root = view ?: return

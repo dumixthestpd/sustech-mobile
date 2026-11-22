@@ -5,8 +5,8 @@ than anything.
 
 ## Ground rules
 
-- English only: UI, code, docs, commit messages. Data from the servers (course, room and teacher
-  names) stays Chinese as received.
+- Keep code, docs, commit messages and baseline `values/strings.xml` in English. Localize UI
+  strings in Chinese and Russian alongside the baseline. Server data keeps its supplied language.
 - API clients never follow redirects; a write is confirmed by reading the list back, not by trusting
   the response body.
 - Wire layers speak raw codes, never UI copy.
@@ -75,6 +75,14 @@ check a collapsed empty day and a populated morning/evening day, and scroll
 the catalog through its heading to its final service. The heading belongs inside the catalog;
 there is no fixed explanatory strip below it. Inspect 360/390dp widths at normal and enlarged
 font scales, including mid-scroll and bottom positions. Remove `files/surface-check` captures.
+Use `-e suite appearance` for the bus direction/stop regression in both light and dark modes.
+It drives chooser and direction taps, verifies saved choices across recreation, checks checked
+and unchecked label contrast on neutral/emphasized cards, and rejects stale positions. With
+location permission it expects a temporary platform test provider at 22.604,113.998; without
+permission it checks that automatic selection requests permission while manual selection works.
+Restore permissions and remove the test provider/captures after review. A synthetic position
+does not prove that a physical phone can obtain GPS. Check Account theme selection, process
+restart and Follow system with both device themes through the actual UI as well.
 When there are classes or exams, the home preview must contain the complete current day and
 the current-time marker. A confirmed empty day has only a compact status line. Test later
 hours and weekday navigation separately in the full Courses day/week browser.

@@ -18,7 +18,7 @@
         android:id="@+id/recharge_hint"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#E8F0FE"
+        android:background="@color/info_surface"
         android:padding="10dp"
         android:textColor="@color/ink"
         android:textSize="12sp" />
@@ -38,7 +38,7 @@
         android:id="@+id/recharge_diag_scroll"
         android:layout_width="match_parent"
         android:layout_height="150dp"
-        android:background="#111111"
+        android:background="@color/diagnostic_surface"
         android:visibility="gone"
         android:padding="6dp">
 
@@ -47,7 +47,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:fontFamily="monospace"
-            android:textColor="#B6F6B6"
+            android:textColor="@color/diagnostic_text"
             android:textSize="10sp"
             android:textIsSelectable="false" />
     </ScrollView>

@@ -50,7 +50,7 @@ class HomeRefineCheck(private val instrument: Instrumentation) {
             instrument.runOnMainSync { activity.supportFragmentManager.beginTransaction().replace(R.id.service_container, TodayFragment()).commitNow() }
             instrument.waitForIdleSync()
             instrument.runOnMainSync {
-                check(activity.findViewById<com.google.android.material.card.MaterialCardView>(R.id.today_card_schedule).cardBackgroundColor.defaultColor == context.getColor(R.color.brand))
+                check(activity.findViewById<com.google.android.material.card.MaterialCardView>(R.id.today_card_schedule).cardBackgroundColor.defaultColor == context.getColor(R.color.hero_background))
                 check(activity.findViewById<com.google.android.material.card.MaterialCardView>(R.id.today_card_ddl).cardBackgroundColor.defaultColor == context.getColor(R.color.surface))
                 HomePreferences.write(context, HomeLayout(hero = "ddl"))
             }

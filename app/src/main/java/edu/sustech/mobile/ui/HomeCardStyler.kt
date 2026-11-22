@@ -18,8 +18,8 @@ object HomeCardStyler {
     fun apply(card: View, emphasized: Boolean) {
         val context = card.context
         (card as? MaterialCardView)?.apply {
-            setCardBackgroundColor(context.getColor(if (emphasized) R.color.brand else R.color.surface))
-            strokeColor = context.getColor(if (emphasized) R.color.brand else R.color.divider)
+            setCardBackgroundColor(context.getColor(if (emphasized) R.color.hero_background else R.color.surface))
+            strokeColor = context.getColor(if (emphasized) R.color.hero_background else R.color.divider)
         }
         fun visit(view: View) {
             if (view.tag == "palette_exempt") return
@@ -27,8 +27,8 @@ object HomeCardStyler {
                 val base = baselines.getOrPut(view) { Baseline(view.textColors, (view as? MaterialButton)?.backgroundTintList, view.background?.constantState, (view as? MaterialButton)?.strokeColor, (view as? MaterialButton)?.rippleColor) }
                 when (view) {
                     is Chip -> {
-                        view.chipBackgroundColor = if (emphasized) ColorStateList.valueOf(if (view.isChecked) context.getColor(R.color.white) else 0x22ffffff) else context.getColorStateList(R.color.paper_choice_surface)
-                        view.setTextColor(if (emphasized) context.getColor(if (view.isChecked) R.color.brand else R.color.white) else context.getColor(R.color.ink))
+                        view.chipBackgroundColor = context.getColorStateList(if (emphasized) R.color.hero_choice_surface else R.color.paper_choice_surface)
+                        view.setTextColor(context.getColorStateList(if (emphasized) R.color.hero_choice_text else R.color.paper_choice_text))
                     }
                     is MaterialButton -> {
                         view.setTextColor(if (emphasized) ColorStateList.valueOf(context.getColor(R.color.white)) else base.text)

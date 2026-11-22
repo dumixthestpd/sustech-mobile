@@ -2,6 +2,13 @@
 
 ## Unreleased — 0.3.32-dev
 
+- Add an Account appearance setting: follow system, light or dark, persisted before all entry
+  points. Adapt native cards, dialogs, timetable, booking states and system bars to night colors.
+- Keep bus direction labels readable in both checked states and on emphasized/neutral cards.
+  Make the stop chooser independent of location; explicitly locate the nearest stop with runtime
+  permission and a bounded fresh-position request, instead of reusing stale coordinates.
+- Retain manual stop/direction choices, show whether a stop is manual or nearest, and keep manual
+  selection available when permission is denied or no fix is available.
 - Scroll the service heading with its catalog, remove the fixed explanatory footer and let
   service summaries grow with the font size. Keep the final row reachable above navigation.
 - Use a transparent outlined action on the emphasized home card and restore its neutral stroke
@@ -10,6 +17,8 @@
   compact grid and current-time marker; failed exam reads remain visible.
 
 ## 0.3.31 — 2026-11-22
+
+Release and APK download withdrawn on 2026-11-22 at the owner's request; source tag retained.
 
 - Move all layout entry points into Account. Remove the tall home heading and caption.
   Replace per-row move buttons, presets and the independent first-card selector with native drag

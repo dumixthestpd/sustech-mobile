@@ -424,6 +424,17 @@
     <string name="account_session_invalid">Выход выполнен</string>
     <string name="account_print_campus_only">Нужна сеть кампуса</string>
     <string name="account_print_unavailable">Недоступно</string>
+    <string name="theme_title">Оформление</string>
+    <string name="theme_change">Изменить тему</string>
+    <string name="theme_system">Как в системе</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="bus_locate_nearest">Найти ближайшую остановку</string>
+    <string name="bus_location_loading">Определение местоположения…</string>
+    <string name="bus_location_unavailable">Местоположение недоступно. Выберите остановку вручную.</string>
+    <string name="bus_location_permission">Для поиска ближайшей остановки нужен доступ к местоположению. Вы также можете выбрать остановку вручную.</string>
+    <string name="bus_manual_stop">Выбранная остановка</string>
+    <string name="bus_nearest_stop">Ближайшая остановка</string>
     <string name="language_title">Язык</string>
     <string name="language_change">Изменить язык</string>
     <string name="language_system">Как на устройстве</string>
