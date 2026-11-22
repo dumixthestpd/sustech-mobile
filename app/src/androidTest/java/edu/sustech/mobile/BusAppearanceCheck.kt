@@ -113,7 +113,7 @@ class BusAppearanceCheck(private val instrument: Instrumentation) {
     }
     fun run() {
         val context=instrument.targetContext;val originalTheme=ThemePreferences.read(context)
-        val originalBus=HomePreferences.busSelection(context);val originalHome=HomePreferences.read(context);val result=Bundle();var host:AppCompatActivity?=null
+        val originalBus=HomePreferences.busSelection(context);val originalHome=HomePreferences.read(context);val originalPermissionPrompts=context.getSharedPreferences("permission_prompts",0).all;val result=Bundle();var host:AppCompatActivity?=null
         try {
             val stale=Location("fixture").apply{latitude=22.604;longitude=113.998;elapsedRealtimeNanos=SystemClock.elapsedRealtimeNanos()-600_000_000_000L}
             check(!LocationProbe.fresh(stale)){"Stale location accepted"}
@@ -176,6 +176,12 @@ class BusAppearanceCheck(private val instrument: Instrumentation) {
                 ui{activity.supportFragmentManager.beginTransaction().replace(R.id.service_container,page).commitNow()}
                 await{activity.findViewById<TextView>(R.id.home_bus_place)?.text?.toString()=="Old stop"}
                 tapText(activity.getString(R.string.home_bus_choose));tapText(activity.getString(R.string.bus_locate_nearest))
+                // An educational dialog is cancellable before any platform permission request.
+                tapText(activity.getString(R.string.action_cancel))
+                tapText(activity.getString(R.string.home_bus_choose));tapText("Old stop")
+                await{activity.findViewById<TextView>(R.id.home_bus_place)?.text?.toString()=="Old stop"}
+                tapText(activity.getString(R.string.home_bus_choose));tapText(activity.getString(R.string.bus_locate_nearest))
+                tapText(activity.getString(R.string.permission_continue))
                 SystemClock.sleep(700)
                 val deny=instrument.uiAutomation.rootInActiveWindow?.findAccessibilityNodeInfosByViewId("com.android.permissioncontroller:id/permission_deny_button")?.firstOrNull()
                 if(deny!=null)deny.performAction(AccessibilityNodeInfo.ACTION_CLICK)
@@ -189,6 +195,9 @@ class BusAppearanceCheck(private val instrument: Instrumentation) {
         }catch(error:Throwable){result.putString("stream","FAIL: ${error.stackTraceToString()}");runCatching{shot("failure.png")}}
         finally {
             host?.let{ui{it.finish()}}
+            context.getSharedPreferences("permission_prompts",0).edit().clear().apply {
+                originalPermissionPrompts.forEach { (key,value) -> if(value is Boolean)putBoolean(key,value) }
+            }.commit()
             HomePreferences.write(context,originalHome)
             HomePreferences.busSelection(context,originalBus.first,originalBus.second)
             context.getSharedPreferences("home_layout",0).edit().commit()

@@ -1,6 +1,8 @@
 package edu.sustech.mobile.ui
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
@@ -9,6 +11,9 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.activity.result.ActivityResultLauncher
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.core.os.LocaleListCompat
 import androidx.fragment.app.Fragment
 import com.google.android.material.button.MaterialButton
@@ -26,6 +31,7 @@ import edu.sustech.mobile.core.runIo
 import edu.sustech.mobile.core.sessionProbe
 import edu.sustech.mobile.sso.Session
 import edu.sustech.mobile.pms.PmsApi
+import edu.sustech.mobile.transit.LocationProbe
 import okhttp3.Request
 
 /**
@@ -37,8 +43,37 @@ import okhttp3.Request
  */
 class AccountFragment : Fragment(R.layout.fragment_account), Refreshable {
 
+    private lateinit var locationPermission: ActivityResultLauncher<Array<String>>
+    private lateinit var notificationPermission: ActivityResultLauncher<String>
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // MainActivity can remove and later reuse this same tab instance.
+        locationPermission = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+            renderPermissions()
+        }
+        notificationPermission = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+            renderPermissions()
+        }
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        renderPermissions()
+        view.findViewById<MaterialButton>(R.id.btn_location_permission).setOnClickListener {
+            if (LocationProbe.granted(requireContext()) && LocationProbe.enabled(requireContext())) {
+                PermissionPrompts.appSettings(this)
+            } else PermissionPrompts.location(this, locationPermission) { renderPermissions() }
+        }
+        view.findViewById<MaterialButton>(R.id.btn_notification_permission).setOnClickListener {
+            if (PermissionPrompts.notificationsAllowed(requireContext())) {
+                PermissionPrompts.notificationSettings(this)
+            } else PermissionPrompts.notifications(this, notificationPermission) { renderPermissions() }
+        }
+        view.findViewById<MaterialButton>(R.id.btn_bb_reminder_settings).setOnClickListener {
+            startActivity(Intent(requireContext(), edu.sustech.mobile.ui.bb.DeadlineReminderActivity::class.java))
+        }
 
         view.findViewById<View>(R.id.account_home_layout).setOnClickListener {
             startActivity(Intent(requireContext(), HomeSettingsActivity::class.java))
@@ -136,7 +171,38 @@ class AccountFragment : Fragment(R.layout.fragment_account), Refreshable {
             themeNames()[ThemePreferences.Mode.values().indexOf(ThemePreferences.read(requireContext()))]
     }
 
-    override fun onResume() { super.onResume(); renderLayoutSettings(); renderThemeSetting() }
+    override fun onResume() {
+        super.onResume()
+        renderLayoutSettings()
+        renderThemeSetting()
+        renderPermissions()
+    }
+
+    private fun renderPermissions() {
+        val root = view ?: return
+        val context = requireContext()
+        val locationGranted = LocationProbe.granted(context)
+        val locationEnabled = LocationProbe.enabled(context)
+        root.findViewById<TextView>(R.id.account_location_permission).setText(when {
+            !locationEnabled -> R.string.permission_location_system_disabled
+            !locationGranted -> R.string.permission_not_allowed
+            ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) ==
+                PackageManager.PERMISSION_GRANTED -> R.string.permission_location_precise
+            else -> R.string.permission_location_approximate
+        })
+        root.findViewById<MaterialButton>(R.id.btn_location_permission).setText(
+            if (!locationEnabled && locationGranted) R.string.permission_open_location_settings
+            else if (locationGranted) R.string.permission_location_settings
+            else R.string.permission_allow_location,
+        )
+        val notificationsAllowed = PermissionPrompts.notificationsAllowed(context)
+        root.findViewById<TextView>(R.id.account_notification_permission).setText(
+            if (notificationsAllowed) R.string.permission_allowed else R.string.permission_notifications_disabled,
+        )
+        root.findViewById<MaterialButton>(R.id.btn_notification_permission).setText(
+            if (notificationsAllowed) R.string.permission_notification_settings else R.string.permission_allow_notifications,
+        )
+    }
 
     private fun renderLayoutSettings() {
         val root = view ?: return

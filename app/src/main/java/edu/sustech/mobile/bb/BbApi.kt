@@ -123,8 +123,11 @@ class BbApi(private val http: OkHttpClient) {
      * a course whose gradebook cannot be read is skipped, not fatal — one
      * locked course must not blank the whole list.
      */
-    fun deadlines(allowRelogin: Boolean = true): List<Deadline> = Cache.get("bb.deadlines", Cache.TTL_LIST) {
+    private data class DeadlineReport(val items: List<Deadline>, val complete: Boolean)
+    fun deadlines(allowRelogin: Boolean = true): List<Deadline> = deadlineReport(allowRelogin).items
+    private fun deadlineReport(allowRelogin: Boolean = true): DeadlineReport = Cache.get("bb.deadlines.report", Cache.TTL_LIST) {
         withRelogin(allowRelogin) {
+            var complete = true
             val all = courses(allowRelogin).flatMap { course ->
                 try {
                     assessmentColumns(course.id).mapNotNull { column ->
@@ -134,6 +137,7 @@ class BbApi(private val http: OkHttpClient) {
                         else Deadline(course.name, title, formatDue(raw), parseDue(raw), course.id, column.optString("contentId"), column.optString("id"))
                     }
                 } catch (_: ApiException) {
+                    complete = false
                     emptyList()
                 }
             }
@@ -142,8 +146,8 @@ class BbApi(private val http: OkHttpClient) {
             // assignment must not bury the deadline that is tomorrow.
             val now = Instant.now()
             val (open, closed) = all.partition { it.at == null || it.at >= now }
-            open.sortedBy { it.at ?: Instant.MAX } +
-                closed.sortedByDescending { it.at ?: Instant.MIN }
+            DeadlineReport(open.sortedBy { it.at ?: Instant.MAX } +
+                closed.sortedByDescending { it.at ?: Instant.MIN }, complete)
         }
     }
 
@@ -182,22 +186,24 @@ class BbApi(private val http: OkHttpClient) {
             }
         }
 
-    data class Pending(val items: List<Deadline>, val unknown: Int)
+    data class Pending(val items: List<Deadline>, val unknown: Int, val complete: Boolean = true)
     fun pendingDeadlines(): Pending = Cache.get("bb.pending", Cache.TTL_LIVE) {
         var unknown = 0
-        val pending = deadlines().filter { it.at == null || !it.at.isBefore(Instant.now()) }.filter { row ->
-            var state = runCatching { assessment(row.courseId, row.contentId, row.columnId).state }.getOrDefault(SubmissionState.UNKNOWN)
+        val report = deadlineReport()
+        var complete = report.complete
+        val pending = report.items.filter { it.at == null || !it.at.isBefore(Instant.now()) }.filter { row ->
+            var state = runCatching { assessment(row.courseId, row.contentId, row.columnId).state }.getOrElse { complete = false; SubmissionState.UNKNOWN }
             if (state == SubmissionState.UNSUBMITTED || state == SubmissionState.DRAFT) {
                 state = runCatching {
                     val item = withRelogin { getJson("/learn/api/public/v1/courses/${BbWire.bracket(row.courseId)}/contents/${BbWire.bracket(row.contentId)}") }
                     if (row.contentId.isBlank() || item.optJSONObject("contentHandler")?.optBoolean("groupContent") == true ||
                         Regex("请勿在此处提交|仅做通知提醒|notification only|do not submit here", RegexOption.IGNORE_CASE).containsMatchIn(row.title)) SubmissionState.UNKNOWN else state
-                }.getOrDefault(SubmissionState.UNKNOWN)
+                }.getOrElse { complete = false; SubmissionState.UNKNOWN }
             }
             if (state == SubmissionState.UNKNOWN) unknown++
             state == SubmissionState.UNSUBMITTED || state == SubmissionState.DRAFT
         }
-        Pending(pending, unknown)
+        Pending(pending, unknown, complete && unknown == 0)
     }
 
     fun submittedAssessments(course: String): List<BbAssessment> = withRelogin {

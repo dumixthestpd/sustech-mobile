@@ -29,6 +29,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         App.init(applicationContext)
+        edu.sustech.mobile.reminders.DeadlineReminderEngine.configure(this)
         setContentView(R.layout.activity_main)
 
         setSupportActionBar(findViewById<MaterialToolbar>(R.id.toolbar))

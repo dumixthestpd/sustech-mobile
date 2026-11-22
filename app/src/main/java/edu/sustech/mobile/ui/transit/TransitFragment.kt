@@ -1,6 +1,10 @@
 package edu.sustech.mobile.ui.transit
 
 import android.graphics.Color
+import android.os.Bundle
+import androidx.activity.result.ActivityResultLauncher
+import edu.sustech.mobile.ui.PermissionPrompts
+import java.util.concurrent.atomic.AtomicBoolean
 import android.view.View
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
@@ -112,19 +116,25 @@ class TransitFragment : TabbedServiceFragment(R.layout.fragment_tabs) {
  * landmark, the merged service line, and how far it is. Tapping opens its
  * buses.
  */
-class TransitStopsFragment : ListFragment<TransitStopsFragment.Row>(R.layout.fragment_list) {
+class TransitStopsFragment : ListFragment<TransitStopsFragment.Row>(R.layout.fragment_transit_stops) {
 
     data class Row(
         val landmark: BusApi.Landmark,
         val metres: Int,
     )
 
-    private var pendingPermission = false
+    private lateinit var requestLocation: ActivityResultLauncher<Array<String>>
+    private val forceLocation = AtomicBoolean(false)
+    private var hadPermission = false
+    private var hadLocationEnabled = false
+    private var lastRowsLocated = false
 
-    private val requestLocation = registerForActivityResult(
-        ActivityResultContracts.RequestMultiplePermissions(),
-    ) { granted ->
-        if (granted.values.any { it }) load(force = true)
+    override fun onCreate(state: Bundle?) {
+        super.onCreate(state)
+        requestLocation = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+            renderLocationStatus()
+            if (LocationProbe.granted(requireContext())) { forceLocation.set(true); load(force = true) }
+        }
     }
 
     override fun cachePrefix() = "bus.landmarks"
@@ -137,14 +147,41 @@ class TransitStopsFragment : ListFragment<TransitStopsFragment.Row>(R.layout.fra
         context?.getString(R.string.transit_load_error) ?: ""
 
     override fun onReady(view: View) {
-        if (!LocationProbe.granted(requireContext()) && !pendingPermission) {
-            pendingPermission = true
-            requestLocation.launch(LocationProbe.permissions)
+        hadPermission = LocationProbe.granted(requireContext())
+        hadLocationEnabled = LocationProbe.enabled(requireContext())
+        lastRowsLocated = false
+        view.findViewById<View>(R.id.transit_location_enable).setOnClickListener {
+            if (LocationProbe.granted(requireContext()) && LocationProbe.enabled(requireContext())) { forceLocation.set(true); load(force = true) }
+            else PermissionPrompts.location(this, requestLocation) { renderLocationStatus() }
         }
+        renderLocationStatus()
     }
 
+    override fun onResume() {
+        super.onResume()
+        val granted = LocationProbe.granted(requireContext())
+        val enabled = LocationProbe.enabled(requireContext())
+        if (granted != hadPermission || enabled != hadLocationEnabled) {
+            forceLocation.set(granted && enabled); load(force = true)
+        }
+        hadPermission = granted; hadLocationEnabled = enabled
+        renderLocationStatus(lastRowsLocated && granted && enabled)
+    }
+
+    private fun renderLocationStatus(located: Boolean = false) {
+        view?.findViewById<TextView>(R.id.transit_location_status)?.setText(when {
+            !LocationProbe.enabled(requireContext()) -> R.string.permission_location_system_disabled
+            located -> R.string.transit_location_ready
+            LocationProbe.granted(requireContext()) -> R.string.bus_location_unavailable
+            else -> R.string.transit_need_location
+        })
+    }
+
+    override fun onLoaded(rows: List<Row>) { forceLocation.set(false); lastRowsLocated = rows.any { it.metres >= 0 }; renderLocationStatus(lastRowsLocated) }
+
     override suspend fun fetch(): List<Row> {
-        val here = LocationProbe.lastKnown(requireContext()) ?: LocationProbe.current(requireContext())
+        val here = if (forceLocation.get()) LocationProbe.current(requireContext())
+            else LocationProbe.lastKnown(requireContext()) ?: LocationProbe.current(requireContext())
         val places = App.bus.landmarks()
         return if (here != null) {
             places.map { Row(it, it.nearestMetres(here.latitude, here.longitude)) }

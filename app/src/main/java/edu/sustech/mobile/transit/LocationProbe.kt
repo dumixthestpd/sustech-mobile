@@ -35,6 +35,10 @@ object LocationProbe {
         ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED
     }
 
+    fun enabled(context: Context): Boolean = context.getSystemService(LocationManager::class.java)?.let {
+        LocationManagerCompat.isLocationEnabled(it)
+    } ?: false
+
     /**
      * Only a recent fix can describe the rider's current nearest stop.
      * Ignore old locations instead of silently pinning a previously visited stop.

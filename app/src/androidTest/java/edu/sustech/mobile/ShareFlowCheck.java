@@ -34,19 +34,37 @@ public class ShareFlowCheck extends Instrumentation {
     private boolean homeRefine;
     private boolean surface;
     private boolean appearance;
+    private boolean reminders;
+    private edu.sustech.mobile.reminders.ReminderSettings originalReminders;
 
     @Override public void onCreate(Bundle arguments) {
         super.onCreate(arguments);
+        edu.sustech.mobile.core.App.INSTANCE.init(getTargetContext());
+        originalReminders = edu.sustech.mobile.reminders.ReminderPreferences.INSTANCE.read(getTargetContext());
+        // Synthetic Today fixtures must never replace the user's real reminder snapshot.
+        edu.sustech.mobile.reminders.ReminderPreferences.INSTANCE.write(getTargetContext(),
+            new edu.sustech.mobile.reminders.ReminderSettings(false, originalReminders.getLeadMinutes()));
         dashboard = arguments != null && "dashboard".equals(arguments.getString("suite"));
         search = arguments != null && "search".equals(arguments.getString("suite"));
         homeLayout = arguments != null && "layout".equals(arguments.getString("suite"));
         homeRefine = arguments != null && "refine".equals(arguments.getString("suite"));
         surface = arguments != null && "surface".equals(arguments.getString("suite"));
         appearance = arguments != null && "appearance".equals(arguments.getString("suite"));
+        reminders = arguments != null && "reminders".equals(arguments.getString("suite"));
         start();
     }
 
+    @Override public void finish(int code, Bundle results) {
+        if (originalReminders != null) {
+            edu.sustech.mobile.reminders.ReminderPreferences.INSTANCE.write(getTargetContext(), originalReminders);
+            edu.sustech.mobile.reminders.DeadlineReminderEngine.INSTANCE.configure(getTargetContext());
+            originalReminders = null;
+        }
+        super.finish(code, results);
+    }
+
     @Override public void onStart() {
+        if (reminders) { new ReminderCheck(this).run(); return; }
         if (appearance) { new BusAppearanceCheck(this).run(); return; }
         if (surface) { new SurfaceCheck(this).run(); return; }
         if (homeRefine) { new HomeRefineCheck(this).run(); return; }

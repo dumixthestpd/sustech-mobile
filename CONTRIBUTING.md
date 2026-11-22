@@ -83,6 +83,20 @@ permission it checks that automatic selection requests permission while manual s
 Restore permissions and remove the test provider/captures after review. A synthetic position
 does not prove that a physical phone can obtain GPS. Check Account theme selection, process
 restart and Follow system with both device themes through the actual UI as well.
+For permission changes, also test the explanation's Cancel before Continue, platform denial,
+retry after dismissing a platform prompt, return from Settings, coarse-only location and the
+device location switch being off. Visit Home/Account/transit repeatedly to cover launcher
+registration after reused fragments are removed. Cancel must not request the platform permission.
+Notification permission alone must not be presented as an enabled BB reminder schedule.
+Use `-e suite reminders` on a test device with an existing saved account, notification access
+and Alarms & reminders access. It seeds local synthetic deadlines and verifies four distinct
+alarms, a real timed OS notification, duplicate suppression, due edits/removal and cancellation.
+It never submits coursework. Reminder preferences/snapshot are restored; use the isolated WSA
+development device because previously posted deadline notices may be cleared during the fixture.
+The runner suspends reminder updates for all other synthetic Today fixtures to protect the real
+deadline snapshot. Unit tests freeze the clock and cover multiple offsets, delayed pending alarms,
+missed times, deduplication and timezone-independent instants. Review the settings page in both
+themes and verify permission cancellation, process restart and actual notification-to-task routing.
 When there are classes or exams, the home preview must contain the complete current day and
 the current-time marker. A confirmed empty day has only a compact status line. Test later
 hours and weekday navigation separately in the full Courses day/week browser.

@@ -74,7 +74,7 @@ class HomeBusCard(
         HomePreferences.busSelection(context, "", "")
         place.text = ""; mode.setText(R.string.bus_nearest_stop); source.text = ""
         root.findViewById<ChipGroup>(R.id.home_bus_directions).removeAllViews()
-        if (!LocationProbe.granted(context)) {
+        if (!LocationProbe.granted(context) || !LocationProbe.enabled(context)) {
             arrival.setText(R.string.bus_location_permission)
             requestPermission()
         } else refresh(forceLocation = true)

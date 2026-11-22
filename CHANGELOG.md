@@ -2,6 +2,17 @@
 
 ## Unreleased — 0.3.32-dev
 
+- Explain location and notification permissions before a user-triggered system request. Add
+  permission status and Settings actions in Account, handle the device location switch, and keep
+  manual stop selection available after cancellation/denial. The transit list no longer prompts
+  on entry; Find nearest stop is its explicit location action.
+- Add a local-test BB deadline reminder page with simultaneous 24/6/2/1-hour selections and
+  custom decimal-hour offsets. Enabling requires notification access and saved credentials;
+  permission alone does not turn reminders on. Schedule native alarms with optional precise
+  access, local notifications/deadline links, deduplication and reboot/settings restoration.
+- Refresh confirmed pending work while using Home and through an hourly network job. Preserve
+  known reminders on incomplete reads, cancel confirmed submitted work and changed deadlines,
+  and clear account-owned state on sign-out. Offline reminders use the latest local snapshot.
 - Add an Account appearance setting: follow system, light or dark, persisted before all entry
   points. Adapt native cards, dialogs, timetable, booking states and system bars to night colors.
 - Keep bus direction labels readable in both checked states and on emphasized/neutral cards.

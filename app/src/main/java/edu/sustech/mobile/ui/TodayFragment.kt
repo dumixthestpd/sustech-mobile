@@ -72,7 +72,7 @@ class TodayFragment : Fragment(R.layout.fragment_today), Refreshable {
         cards = mapOf("ddl" to R.id.today_card_ddl, "schedule" to R.id.today_card_schedule,
             "bus" to R.id.today_card_bus, "services" to R.id.today_card_services,
             "weather" to R.id.today_card_weather, "exams" to R.id.today_card_exams).mapValues { view.findViewById(it.value) }
-        busCard = HomeBusCard(this, cards.getValue("bus"), { busLocationPermission.launch(edu.sustech.mobile.transit.LocationProbe.permissions) }) { styleCards() }
+        busCard = HomeBusCard(this, cards.getValue("bus"), { PermissionPrompts.location(this, busLocationPermission) { busCard?.locationPermissionResult() } }) { styleCards() }
         view.findViewById<AssignmentPagerCard>(R.id.today_card_ddl).onPage = { step -> moveDeadline(step) }
         view.findViewById<View>(R.id.today_deadline_prev).setOnClickListener { moveDeadline(-1) }
         view.findViewById<View>(R.id.today_deadline_next).setOnClickListener { moveDeadline(1) }
@@ -189,8 +189,10 @@ class TodayFragment : Fragment(R.layout.fragment_today), Refreshable {
         clock.setText(R.string.ui_recent_deadline)
         meta.text = ""
         title.setText(R.string.empty_loading)
+        val reminderOwner = edu.sustech.mobile.reminders.DeadlineReminderEngine.ownerToken()
         viewLifecycleOwner.runIo(block = { App.bb.pendingDeadlines() }, onOk = { result ->
             if (request != deadlineGeneration) return@runIo
+            edu.sustech.mobile.reminders.DeadlineReminderEngine.update(requireContext(), result.items, reminderOwner, result.complete)
             deadlineRows = result.items; deadlineUnknown = result.unknown
             deadlineIndex = deadlineIndex.coerceIn(0, (deadlineRows.size-1).coerceAtLeast(0)); renderDeadline()
         }, onErr = { if (request == deadlineGeneration) { clock.setText(R.string.ui_recent_deadline); title.setText(R.string.ui_deadline_unavailable); meta.text = "" } })
