@@ -183,7 +183,7 @@
     <string name="widget_stop_auto">Automatic (nearest stop)</string>
     <string name="widget_stops_label">Stop</string>
     <string name="widget_stops_failed">Could not load stops: %1$s</string>
-    <string name="widget_save">Add widget</string>
+    <string name="widget_save">Save</string>
     <string name="widget_cancel">Cancel</string>
     <string name="service_library">Library</string>
     <string name="service_library_summary">How full it is, and where a book is</string>

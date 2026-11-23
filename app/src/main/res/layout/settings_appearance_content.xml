@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:ns0="http://schemas.android.com/apk/res/android">
+    <com.google.android.material.card.MaterialCardView style="@style/CardBase" ns0:layout_width="match_parent" ns0:layout_height="wrap_content">
+        <LinearLayout ns0:layout_width="match_parent" ns0:layout_height="wrap_content" ns0:orientation="vertical" ns0:padding="16dp">
+            <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="@string/theme_title" ns0:textColor="@color/ink" ns0:textSize="16sp" ns0:textStyle="bold" />
+            <TextView ns0:id="@+id/account_theme" ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:layout_marginTop="8dp" ns0:text="@string/theme_system" ns0:textAppearance="@style/FieldValue" />
+            <com.google.android.material.button.MaterialButton ns0:id="@+id/btn_theme" style="@style/Widget.MaterialComponents.Button.TextButton" ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:layout_marginTop="8dp" ns0:text="@string/theme_change" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <com.google.android.material.card.MaterialCardView style="@style/CardBase" ns0:layout_width="match_parent" ns0:layout_height="wrap_content">
+        <LinearLayout ns0:layout_width="match_parent" ns0:layout_height="wrap_content" ns0:orientation="vertical" ns0:padding="16dp">
+            <TextView ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:text="@string/language_title" ns0:textColor="@color/ink" ns0:textSize="16sp" ns0:textStyle="bold" />
+            <TextView ns0:id="@+id/account_language" ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:layout_marginTop="8dp" ns0:textAppearance="@style/FieldValue" />
+            <com.google.android.material.button.MaterialButton ns0:id="@+id/btn_language" style="@style/Widget.MaterialComponents.Button.TextButton" ns0:layout_width="wrap_content" ns0:layout_height="wrap_content" ns0:layout_marginTop="8dp" ns0:text="@string/language_change" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</merge>

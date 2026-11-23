@@ -97,15 +97,30 @@ The runner suspends reminder updates for all other synthetic Today fixtures to p
 deadline snapshot. Unit tests freeze the clock and cover multiple offsets, delayed pending alarms,
 missed times, deduplication and timezone-independent instants. Review the settings page in both
 themes and verify permission cancellation, process restart and actual notification-to-task routing.
-When there are classes or exams, the home preview must contain the complete current day and
-the current-time marker. A confirmed empty day has only a compact status line. Test later
+Home previews three hours around the current-time marker; an empty period shows the next class
+briefly and a confirmed empty day has only a compact status line. Test the complete day, later
 hours and weekday navigation separately in the full Courses day/week browser.
 
-Since dev.5 Home shows a complete single-day preview with a current-time marker; the full
-scrollable day/week browser remains in Courses. Use `-e suite refine` for paginated own-attempt
+Home shows the current day's compact preview; the full scrollable day/week browser remains in
+Courses. Use `-e suite refine` for paginated own-attempt
 records (including grade zero and teacher feedback), changing the emphasized card, an injected
 horizontal assignment swipe, and the compact day/current-time view. Check live submitted work
 and feedback separately, using GETs only. A draft is not a submission; unreadable status is unknown.
+
+Use `-e suite account-settings` to drive all seven Account destinations through their real rows,
+check that controls remain reachable, and return to the directory without changing Home preferences.
+Review the directory and desktop category at 390dp, in both themes and with enlarged text.
+Account is a directory; keep its switches, forms, diagnostics and permission requests in category pages.
+
+Use `-e suite phone-regression` for the six installed widget providers, bitmap decoding, narrow/wide
+production RemoteViews at font scales 1.0/1.3, complete deadline clocks, course names/room suffixes,
+configuration/cache migration and the persisted job's network requirements. Inspect the native boards
+under external `files/widget-check`; then remove temporary captures. A native board supplements actual
+launcher search, placement, resizing, gear/editor, per-instance management and cold service launches.
+Keep the two original provider identities stable. Existing widgets retain their cell spans; resize them
+or add a new size. Verify a natural background refresh on a working network lacking VALIDATED as well
+as the usual connection. Do not use a forced job run to conceal a strict network constraint failure.
+WSA/Neo acceptance does not prove a vivo Android 16 launcher will index or honor pin requests.
 
 Use `-e suite search` with that runner for the WS and future-room search controls. It uses a
 synthetic catalog and room calendars, checking combined filters, reset, unknown calendars and

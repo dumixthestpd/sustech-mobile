@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_account_title">Аккаунт и вход</string>
+    <string name="settings_display_group">Оформление и главный экран</string>
+    <string name="settings_system_group">Уведомления и разрешения</string>
+    <string name="settings_app_group">Приложение</string>
+    <string name="settings_appearance_title">Оформление и язык</string>
+    <string name="settings_appearance_summary">Тема и язык приложения</string>
+    <string name="settings_home_summary">Порядок карточек, сервисы и стартовый экран</string>
+    <string name="settings_desktop_title">Виджеты и ярлыки</string>
+    <string name="settings_desktop_summary">Виджеты и быстрый доступ к сервисам</string>
+    <string name="settings_reminders_title">Напоминания о заданиях</string>
+    <string name="settings_reminders_on">Включены · Можно выбрать несколько напоминаний</string>
+    <string name="settings_reminders_off">Выключены · Несколько напоминаний до срока сдачи</string>
+    <string name="settings_permissions_title">Разрешения</string>
+    <string name="settings_permissions_summary">Геолокация и уведомления</string>
+    <string name="settings_about_title">О приложении и обновления</string>
+    <string name="settings_version">Версия %1$s</string>
+    <string name="settings_releases">История версий</string>
+    <string name="settings_widgets_heading">Виджеты главного экрана</string>
+    <string name="settings_widget_guide">Нажмите и удерживайте пустое место на главном экране, откройте виджеты и найдите SUSTech Mobile. Выберите размер и перетащите виджет на экран. Кнопка настроек на виджете меняет его содержимое.</string>
+    <string name="settings_widget_sizes">Размеры и добавление виджетов</string>
+    <string name="settings_widget_manage">Настроить добавленные виджеты</string>
+    <string name="settings_shortcuts_heading">Ярлыки сервисов</string>
+    <string name="settings_shortcut_guide">Нажмите и удерживайте значок SUSTech Mobile, затем перетащите сервис на главный экран. Системные запросы добавления ниже зависят от лаунчера.</string>
+    <string name="settings_shortcut_request">Запросить ярлык сервиса</string>
+</resources>

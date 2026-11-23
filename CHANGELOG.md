@@ -2,6 +2,13 @@
 
 ## Unreleased — 0.3.32-dev
 
+- Organize Account into category rows for appearance/language, Home layout, widgets/shortcuts,
+  deadline reminders, permissions, account sign-in and About/updates. Move controls and diagnostics
+  into their category pages; preserve existing preferences and all configuration entry points.
+- Add branded, searchable widget size choices (Info 2×1/2×2/4×2, shortcuts 1×1/2×2/4×1), visible
+  content settings, management of placed widgets, resize-aware rows and manual adding instructions.
+- Persist and coalesce widget refresh work outside broadcast lifetimes; reject results for changed
+  configurations and allow campus refreshes on working networks without Android connectivity validation.
 - Limit the Home timetable to a three-hour current period, collapse empty gaps and restore prominent
   pending deadline times. Remove mismatched timetable/chip background blocks and time-label masks.
 - Restore portable widget previews, preserve both original providers and add an in-app widget pin

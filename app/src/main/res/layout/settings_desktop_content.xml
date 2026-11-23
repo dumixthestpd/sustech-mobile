@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+ <com.google.android.material.card.MaterialCardView style="@style/CardBase" android:layout_width="match_parent" android:layout_height="wrap_content">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/settings_widgets_heading" android:textStyle="bold" android:textSize="18sp" android:textColor="@color/ink" />
+   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/settings_widget_guide" android:textSize="14sp" android:textColor="@color/ink_muted" />
+   <com.google.android.material.button.MaterialButton android:id="@+id/account_desktop_widgets" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:layout_marginTop="12dp" android:text="@string/settings_widget_sizes" />
+   <com.google.android.material.button.MaterialButton android:id="@+id/account_desktop_manage" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/settings_widget_manage" />
+  </LinearLayout>
+ </com.google.android.material.card.MaterialCardView>
+ <com.google.android.material.card.MaterialCardView style="@style/CardBase" android:layout_width="match_parent" android:layout_height="wrap_content">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/settings_shortcuts_heading" android:textStyle="bold" android:textSize="18sp" android:textColor="@color/ink" />
+   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/settings_shortcut_guide" android:textSize="14sp" android:textColor="@color/ink_muted" />
+   <com.google.android.material.button.MaterialButton android:id="@+id/account_desktop_shortcuts" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:layout_marginTop="12dp" android:text="@string/settings_shortcut_request" />
+   <TextView android:id="@+id/account_desktop_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/desktop_pin_help" android:textSize="12sp" android:textColor="@color/ink_muted" android:layout_marginTop="8dp" />
+  </LinearLayout>
+ </com.google.android.material.card.MaterialCardView>
+</merge>

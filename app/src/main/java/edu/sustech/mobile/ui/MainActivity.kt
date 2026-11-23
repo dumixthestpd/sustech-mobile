@@ -4,15 +4,12 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
-import android.widget.Toast
-import android.webkit.CookieManager
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import edu.sustech.mobile.R
 import edu.sustech.mobile.core.App
-import edu.sustech.mobile.core.Credentials
 
 /**
  * The shell: three fixed destinations (Today, Services, Account).
@@ -70,19 +67,6 @@ class MainActivity : AppCompatActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean = when (item.itemId) {
         R.id.action_refresh -> {
             (supportFragmentManager.findFragmentById(R.id.container) as? Refreshable)?.refresh()
-            true
-        }
-        R.id.action_forget -> {
-            edu.sustech.mobile.core.Cache.clear()
-            // Forget the account AND every session: with credentials stored,
-            // clearing cookies alone would just sign back in on the next launch.
-            Credentials.clear()
-            App.cookies.clear()
-            CookieManager.getInstance().removeAllCookies(null)
-            CookieManager.getInstance().flush()
-            Toast.makeText(this, R.string.account_forgotten, Toast.LENGTH_SHORT).show()
-            startActivity(Intent(this, LoginActivity::class.java))
-            finish()
             true
         }
         else -> super.onOptionsItemSelected(item)

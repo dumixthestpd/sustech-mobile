@@ -1,79 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The widget card. RemoteViews-safe views only: LinearLayout/TextView/ImageView. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/widget_root"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@drawable/widget_background"
-    android:padding="12dp">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical">
-
-        <TextView
-            android:id="@+id/widget_title"
-            android:text="@string/widget_label"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:maxLines="1"
-            android:ellipsize="end"
-            android:textColor="@color/brand"
-            android:textSize="13sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/widget_refresh"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:paddingStart="10dp"
-            android:paddingEnd="2dp"
-            android:text="⟳"
-            android:textColor="@color/ink_muted"
-            android:textSize="15sp" />
-    </LinearLayout>
-
-    <TextView
-        android:id="@+id/widget_line1"
-        android:text="@string/desktop_widget_preview_hint"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:maxLines="1"
-        android:ellipsize="end"
-        android:textColor="@color/ink"
-        android:textSize="15sp" />
-
-    <TextView
-        android:id="@+id/widget_line2"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
-        android:maxLines="1"
-        android:ellipsize="end"
-        android:textColor="@color/ink"
-        android:textSize="14sp" />
-
-    <TextView
-        android:id="@+id/widget_line3"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
-        android:maxLines="1"
-        android:ellipsize="end"
-        android:textColor="@color/ink"
-        android:textSize="14sp" />
-
-    <TextView
-        android:id="@+id/widget_footer"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:maxLines="1"
-        android:textColor="@color/ink_muted"
-        android:textSize="11sp" />
-</LinearLayout>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_background">
+ <LinearLayout android:id="@+id/widget_body" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="4dp">
+  <TextView android:id="@+id/widget_header" android:layout_width="match_parent" android:layout_height="26dp" android:visibility="gone" />
+  <LinearLayout android:id="@+id/widget_rows" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+  <TextView android:id="@+id/widget_footer" android:layout_width="match_parent" android:layout_height="18dp" android:paddingEnd="24dp" android:gravity="center_vertical" android:textSize="9sp" android:includeFontPadding="false" android:maxLines="1" android:ellipsize="end" android:textColor="@color/ink_muted" />
+ </LinearLayout>
+ <TextView android:id="@+id/widget_title" android:layout_width="match_parent" android:layout_height="26dp" android:paddingStart="4dp" android:paddingEnd="56dp" android:gravity="center_vertical" android:maxLines="1" android:ellipsize="end" android:textColor="@color/brand" android:textStyle="bold" android:textSize="12sp" />
+ <TextView android:id="@+id/widget_refresh" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="top|end" android:layout_marginEnd="26dp" android:gravity="center" android:text="⟳" android:textSize="20sp" android:textColor="@color/ink_muted" android:contentDescription="@string/widget_refresh_action" />
+ <TextView android:id="@+id/widget_config" android:layout_width="26dp" android:layout_height="26dp" android:layout_gravity="top|end" android:gravity="center" android:text="⚙" android:textSize="20sp" android:textColor="@color/brand" android:contentDescription="@string/widget_config_action" />
+ <TextView android:id="@+id/widget_overflow" android:layout_width="wrap_content" android:layout_height="14dp" android:layout_gravity="bottom|end" android:layout_marginEnd="8dp" android:layout_marginBottom="4dp" android:includeFontPadding="false" android:singleLine="true" android:textSize="9sp" android:textStyle="bold" android:textColor="@color/ink_muted" />
+</FrameLayout>

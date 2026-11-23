@@ -45,6 +45,7 @@
             </intent-filter>
         </receiver>
         <service android:name=".reminders.ReminderSyncJob" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true" />
+        <service android:name=".widget.WidgetRefreshJob" android:permission="android.permission.BIND_JOB_SERVICE" android:exported="true" />
 
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
@@ -75,6 +76,7 @@
             android:label="@string/app_name" />
 
         <activity android:name=".ui.HomeSettingsActivity" android:exported="false" />
+        <activity android:name=".ui.AccountSettingsActivity" android:exported="false" />
 
         <activity
             android:name=".ui.ecard.RechargeActivity"
@@ -147,7 +149,7 @@
         <receiver
             android:name=".widget.InfoWidgetProvider"
             android:exported="false"
-            android:label="@string/widget_label">
+            android:label="@string/widget_info_standard_label">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -159,13 +161,29 @@
         <receiver
             android:name=".widget.CampusCardWidgetProvider"
             android:exported="false"
-            android:label="@string/widget_shortcuts_label">
+            android:label="@string/widget_quick_standard_label">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_campus_card_provider" />
+        </receiver>
+        <receiver android:name=".widget.InfoCompactWidgetProvider" android:exported="false" android:label="@string/widget_info_compact_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_compact_provider" />
+        </receiver>
+        <receiver android:name=".widget.InfoWideWidgetProvider" android:exported="false" android:label="@string/widget_info_wide_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_info_wide_provider" />
+        </receiver>
+        <receiver android:name=".widget.QuickBarWidgetProvider" android:exported="false" android:label="@string/widget_quick_bar_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_quick_bar_provider" />
+        </receiver>
+        <receiver android:name=".widget.QuickSingleWidgetProvider" android:exported="false" android:label="@string/widget_quick_single_label">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_quick_single_provider" />
         </receiver>
     </application>
 </manifest>

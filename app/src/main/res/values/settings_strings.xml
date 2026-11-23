@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_account_title">Account &amp; sign-in</string>
+    <string name="settings_display_group">Display &amp; home screen</string>
+    <string name="settings_system_group">Notifications &amp; permissions</string>
+    <string name="settings_app_group">App</string>
+    <string name="settings_appearance_title">Appearance &amp; language</string>
+    <string name="settings_appearance_summary">Theme and app language</string>
+    <string name="settings_home_summary">Card order, common services and startup page</string>
+    <string name="settings_desktop_title">Widgets &amp; shortcuts</string>
+    <string name="settings_desktop_summary">Add widgets and service shortcuts to the home screen</string>
+    <string name="settings_reminders_title">Assignment reminders</string>
+    <string name="settings_reminders_on">On · Multiple reminder times supported</string>
+    <string name="settings_reminders_off">Off · Choose several times before a deadline</string>
+    <string name="settings_permissions_title">Permissions</string>
+    <string name="settings_permissions_summary">Location and notification access</string>
+    <string name="settings_about_title">About &amp; updates</string>
+    <string name="settings_version">Version %1$s</string>
+    <string name="settings_releases">Release history</string>
+    <string name="settings_widgets_heading">Home screen widgets</string>
+    <string name="settings_widget_guide">Long-press an empty area of the home screen, open Widgets and search for SUSTech Mobile. Choose a size and drag it into place. The widget settings button changes its content.</string>
+    <string name="settings_widget_sizes">Widget sizes and adding</string>
+    <string name="settings_widget_manage">Configure added widgets</string>
+    <string name="settings_shortcuts_heading">Service shortcuts</string>
+    <string name="settings_shortcut_guide">Long-press the SUSTech Mobile app icon, then drag a service to the home screen. System pin requests below depend on launcher support.</string>
+    <string name="settings_shortcut_request">Request a service shortcut</string>
+</resources>

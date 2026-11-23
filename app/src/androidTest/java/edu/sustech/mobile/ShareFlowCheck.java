@@ -38,6 +38,7 @@ public class ShareFlowCheck extends Instrumentation {
     private boolean submittedDisplay;
     private boolean launcherShortcuts;
     private boolean phoneRegression;
+    private boolean accountSettings;
     private edu.sustech.mobile.reminders.ReminderSettings originalReminders;
 
     @Override public void onCreate(Bundle arguments) {
@@ -57,6 +58,7 @@ public class ShareFlowCheck extends Instrumentation {
         submittedDisplay = arguments != null && "submitted-display".equals(arguments.getString("suite"));
         launcherShortcuts = arguments != null && "shortcuts".equals(arguments.getString("suite"));
         phoneRegression = arguments != null && "phone-regression".equals(arguments.getString("suite"));
+        accountSettings = arguments != null && "account-settings".equals(arguments.getString("suite"));
         start();
     }
 
@@ -72,6 +74,7 @@ public class ShareFlowCheck extends Instrumentation {
     }
 
     @Override public void onStart() {
+        if (accountSettings) { new AccountSettingsCheck(this).run(); return; }
         if (phoneRegression) { new PhoneRegressionCheck(this).run(); return; }
         if (launcherShortcuts) { new LauncherShortcutCheck(this).run(); return; }
         if (submittedDisplay) { new SubmittedDisplayCheck(this).run(); return; }

@@ -163,7 +163,7 @@
     <string name="widget_stop_auto">自动选择最近站点</string>
     <string name="widget_stops_label">站点</string>
     <string name="widget_stops_failed">无法加载站点：%1$s</string>
-    <string name="widget_save">添加小组件</string>
+    <string name="widget_save">保存</string>
     <string name="widget_cancel">取消</string>
     <string name="service_library">图书馆</string>
     <string name="service_library_summary">馆内人数及图书位置</string>

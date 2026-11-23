@@ -168,7 +168,7 @@
     <string name="widget_stop_auto">Автоматически (ближайшая остановка)</string>
     <string name="widget_stops_label">Остановка</string>
     <string name="widget_stops_failed">Не удалось загрузить остановки: %1$s</string>
-    <string name="widget_save">Добавить виджет</string>
+    <string name="widget_save">Сохранить</string>
     <string name="widget_cancel">Отмена</string>
     <string name="service_library">Библиотека</string>
     <string name="service_library_summary">Число посетителей и расположение книг</string>
