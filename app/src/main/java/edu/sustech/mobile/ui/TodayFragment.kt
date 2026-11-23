@@ -246,18 +246,23 @@ class TodayFragment : Fragment(R.layout.fragment_today), Refreshable {
         root.findViewById<TextView>(R.id.today_deadline_clock).apply {
             visibility=if(entry==null)View.GONE else View.VISIBLE
             setText(when { entry?.graded==true -> R.string.home_deadline_graded;entry?.submitted==true -> R.string.home_deadline_submitted;else -> R.string.home_deadline_pending })
+            textSize=if(entry?.submitted==true)12f else 26f
+            if(entry!=null && !entry.submitted)next?.at?.let { due ->
+                val remaining=Duration.between(Instant.now(),due).seconds
+                text=when { remaining<=0 -> getString(R.string.home_deadline_past)
+                    remaining>=86400 -> getString(R.string.home_deadline_days_hours,remaining/86400,(remaining%86400)/3600)
+                    remaining>=3600 -> getString(R.string.ui_hours_left,remaining/3600)
+                    else -> getString(R.string.ui_minutes_left,(remaining+59)/60) }
+            }
         }
         root.findViewById<TextView>(R.id.today_deadline_meta).text=listOfNotNull(next?.courseName,
-            next?.due?.takeIf{it.isNotBlank()}?.let { getString(R.string.home_deadline_at,it) },
+            next?.due?.takeIf{entry?.submitted==true && it.isNotBlank()}?.let { getString(R.string.home_deadline_at,it) },
             entry?.takeIf { it.submitted }?.assessment?.let { BbAssessmentText.summary(requireContext(),it) }
         ).joinToString("\n")
-        val seconds=next?.at?.let { Duration.between(Instant.now(),it).seconds }
         root.findViewById<TextView>(R.id.today_deadline_due_hint).apply {
-            visibility=if(entry!=null && !entry.submitted && seconds!=null)View.VISIBLE else View.GONE
-            text=when { seconds==null -> "";seconds<0 -> getString(R.string.home_deadline_past)
-                seconds>=172800 -> getString(R.string.ui_days_left,seconds/86400)
-                seconds>=3600 -> getString(R.string.ui_hours_left,seconds/3600)
-                else -> getString(R.string.ui_minutes_left,(seconds+59)/60) }
+            visibility=if(entry!=null && !entry.submitted && !next?.due.isNullOrBlank())View.VISIBLE else View.GONE
+            text=next?.due?.takeIf { it.isNotBlank() }?.let { getString(R.string.home_deadline_at,it) }.orEmpty()
+            textSize=14f
         }
         root.findViewById<TextView>(R.id.today_deadline_feedback).apply {
             val feedback=entry?.assessment?.attempts?.lastOrNull { it.status in setOf("Completed","NeedsGrading","NeedsGradingAgain") }

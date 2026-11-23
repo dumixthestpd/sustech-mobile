@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="desktop_widgets_title">Добавить виджет</string>
+  <string name="desktop_pin_pending">Запрос отправлен. Подтвердите добавление на рабочем столе.</string>
+  <string name="desktop_pin_confirmed">Рабочий стол подтвердил добавление.</string>
+  <string name="desktop_pin_rejected">Система отклонила запрос. Проверьте разрешение на создание ярлыков и блокировку рабочего стола или приложения.</string>
+  <string name="desktop_pin_failed_title">Не удалось добавить</string>
+  <string name="desktop_pin_app_settings">Настройки приложения</string>
+  <string name="desktop_pin_help">Ярлыки и виджеты добавляются отдельно с подтверждением рабочего стола.</string>
+  <string name="desktop_widget_manual_help">Этот рабочий стол не поддерживает добавление виджетов из приложения. Удерживайте пустое место на рабочем столе и найдите SUSTech Mobile в списке виджетов Android.</string>
+  <string name="desktop_widget_preview_hint">Занятия, сроки, погода или автобусы</string>
+</resources>

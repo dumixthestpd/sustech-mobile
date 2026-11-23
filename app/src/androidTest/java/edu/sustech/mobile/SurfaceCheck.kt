@@ -25,7 +25,11 @@ import java.time.*
 
 /** Covers the defects missed by checking only an unscrolled service page. */
 class SurfaceCheck(private val instrument: Instrumentation) {
-    private fun ui(block: () -> Unit) = instrument.runOnMainSync(block)
+    private fun ui(block: () -> Unit) {
+        var failure:Throwable?=null
+        instrument.runOnMainSync { try{block()}catch(error:Throwable){failure=error} }
+        failure?.let{throw it}
+    }
     private fun shot(name: String) {
         instrument.waitForIdleSync(); SystemClock.sleep(700)
         val folder = instrument.targetContext.getExternalFilesDir("surface-check")!!; folder.mkdirs()
@@ -83,8 +87,15 @@ class SurfaceCheck(private val instrument: Instrumentation) {
             shot("empty-day.png")
             ui { preview.show(date,listOf(AgendaEvent(date,480,600,"Morning","A"),AgendaEvent(date,1080,1200,"Evening","B")),false,LocalTime.NOON) }
             instrument.waitForIdleSync()
-            ui { check(preview.findViewById<TextView>(R.id.home_now_pointer).text.toString()=="12:00");check(preview.height<=dp(400)) }
+            ui { check(preview.findViewById<TextView>(R.id.home_now_pointer).text.toString().contains("12:00"));check(preview.height<=dp(180)) }
             shot("populated-day.png")
+            ui { preview.show(date,listOf(AgendaEvent(date,480,600,"Morning","A"),AgendaEvent(date,1140,1215,"Evening","B")),false,LocalTime.of(19,1)) }
+            instrument.waitForIdleSync()
+            ui { val marker=preview.findViewById<TextView>(R.id.home_now_pointer);check(marker.text.toString()=="19:01");check(marker.background==null){"Current time still has an opaque masking rectangle"};check(preview.height<=dp(260)) }
+            shot("evening-window.png")
+            var resumed=false
+            repeat(100){if(!resumed){ui{resumed=activity.lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED) && !activity.supportFragmentManager.isStateSaved};if(!resumed)SystemClock.sleep(100)}}
+            check(resumed){"Fixture activity lost foreground before services check"}
             ui {
                 activity.setContentView(FrameLayout(activity).apply { id=R.id.service_container })
                 activity.supportFragmentManager.beginTransaction().replace(R.id.service_container,ServicesFragment()).commitNow()
@@ -100,7 +111,7 @@ class SurfaceCheck(private val instrument: Instrumentation) {
             shot("services-middle.png")
             ui { activity.findViewById<RecyclerView>(R.id.list).scrollToPosition(edu.sustech.mobile.service.Services.all.size) }
             shot("services-bottom.png")
-            result.putString("stream","PASS: uniform hero button pixels, collapsed empty day, complete populated day with pointer, service heading inside the scrolling catalog and last service reachable.")
+            result.putString("stream","PASS: uniform hero button pixels, compact empty/midday schedule, bounded evening window with pointer, service heading scrolls and last service remains reachable.")
         } catch (error: Throwable) { result.putString("stream","FAIL: ${error.stackTraceToString()}");runCatching { shot("failure.png") } }
         finally {
             host?.let { activity -> ui { activity.finish() } }

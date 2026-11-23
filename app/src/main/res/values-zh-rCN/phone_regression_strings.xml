@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="desktop_widgets_title">添加桌面组件</string>
+  <string name="desktop_pin_pending">已发送到桌面，请在系统提示中确认添加。</string>
+  <string name="desktop_pin_confirmed">桌面已确认添加。</string>
+  <string name="desktop_pin_rejected">系统未接受添加请求。请检查本应用的桌面快捷方式权限、桌面锁定和应用锁，再重试。</string>
+  <string name="desktop_pin_failed_title">未能添加到桌面</string>
+  <string name="desktop_pin_app_settings">应用设置</string>
+  <string name="desktop_pin_help">快捷方式与桌面组件分别添加，均需在系统提示中确认。</string>
+  <string name="desktop_widget_manual_help">当前桌面不支持从应用内添加组件。可长按桌面空白处，打开组件列表或 Android 小组件，查找 SUSTech Mobile。</string>
+  <string name="desktop_widget_preview_hint">可选择课表、截止任务、天气或校巴</string>
+</resources>

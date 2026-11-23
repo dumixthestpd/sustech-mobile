@@ -55,6 +55,12 @@ class SubmittedDisplayCheck(private val instrument: Instrumentation) {
                 instrument.waitForIdleSync()
             }
             home();await{activity.findViewById<TextView>(R.id.today_deadline_name)?.text?.toString()==pending.title}
+            ui{check(activity.findViewById<TextView>(R.id.today_deadline_clock).textSize>=24*activity.resources.displayMetrics.scaledDensity);check(activity.findViewById<TextView>(R.id.today_deadline_due_hint).text.contains(pending.due))}
+            val rawDue=pending.copy(at=null)
+            Cache.get("bb.pending",600000,force=true){BbApi.Pending(listOf(rawDue),0)}
+            home();await{activity.findViewById<TextView>(R.id.today_deadline_due_hint)?.let{it.visibility==View.VISIBLE && it.text.contains(rawDue.due)}==true}
+            Cache.get("bb.pending",600000,force=true){BbApi.Pending(listOf(pending),0)}
+            home();await{activity.findViewById<TextView>(R.id.today_deadline_name)?.text?.toString()==pending.title}
             editor();toggle();check(HomePreferences.read(context).showSubmittedDeadlines)
             context.getSharedPreferences("home_layout",0).edit().commit()
             shot("setting-on.png")

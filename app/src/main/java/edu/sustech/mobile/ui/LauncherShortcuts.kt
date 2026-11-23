@@ -11,6 +11,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import edu.sustech.mobile.R
 import edu.sustech.mobile.core.Credentials
+import edu.sustech.mobile.core.runIo
 import edu.sustech.mobile.service.Services
 
 /** Stable public entry IDs; destinations reuse the service catalog and never accept URLs. */
@@ -47,20 +48,20 @@ object LauncherShortcuts {
         val manager = context.getSystemService(ShortcutManager::class.java)
         if (manager?.isRequestPinShortcutSupported != true) {
             AlertDialog.Builder(context).setTitle(R.string.desktop_shortcuts_title)
-                .setMessage(R.string.desktop_shortcuts_unsupported).setPositiveButton(android.R.string.ok, null).show()
+                .setMessage(R.string.desktop_pin_rejected).setPositiveButton(R.string.desktop_pin_app_settings){_,_->PermissionPrompts.appSettings(fragment)}
+                .setNegativeButton(R.string.action_cancel,null).show()
             return
         }
         AlertDialog.Builder(context).setTitle(R.string.desktop_shortcuts_choose)
             .setItems(destinations.map { context.getString(it.label) }.toTypedArray()) { _, index ->
                 val destination = destinations[index]
-                val shortcut = ShortcutInfo.Builder(context, destination.id)
-                    .setActivity(ComponentName(context, LoginActivity::class.java))
-                    .setShortLabel(context.getString(destination.label))
-                    .setIcon(Icon.createWithResource(context, destination.icon))
-                    .setIntent(entryIntent(context, destination)).build()
-                // A true return only means the launcher accepted the request, not that it was pinned.
-                val requested = runCatching { manager.requestPinShortcut(shortcut, null) }.getOrDefault(false)
-                if (!requested) Toast.makeText(context, R.string.desktop_shortcuts_failed, Toast.LENGTH_LONG).show()
+                // Existing immutable manifest shortcuts need only their stable ID.
+                val shortcut = ShortcutInfo.Builder(context, destination.id).build()
+                DesktopPins.note(context,R.string.desktop_pin_pending)
+                fragment.viewLifecycleOwner.runIo(block = {
+                    check(manager.requestPinShortcut(shortcut, DesktopPins.callback(context,"shortcut",destination.id).intentSender)){"Launcher rejected pin request"}
+                }, onOk = {},
+                    onErr = { DesktopPins.failed(fragment,it) })
             }.setNegativeButton(R.string.action_cancel, null).show()
     }
 }

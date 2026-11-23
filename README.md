@@ -68,8 +68,10 @@ BB materials and incoming print sharing are included in v0.3.30 and later.
 
 Open **Account → Home layout**. Drag the right-hand handle to reorder cards or service shortcuts;
 switch an item on or off to control whether it appears. The first visible card receives green
-emphasis when enabled. Changes save automatically. Home previews today's timetable; the complete
-day/week browser remains in Courses. **Show submitted assignments** controls Home and BB Deadlines;
+emphasis when enabled. Changes save automatically. Home previews a three-hour period around now;
+an empty period shows the next class instead of a long empty grid. The complete day/week browser
+remains in Courses. Pending assignments emphasize remaining time and show the exact due date.
+**Show submitted assignments** controls Home and BB Deadlines;
 submitted work shows published grades and feedback without a deadline countdown.
 
 In the local 0.3.32 development candidate, **Account → BB deadline reminders** offers simultaneous
@@ -83,6 +85,13 @@ Drag an entry to your Android home screen, or use **Account → Home screen shor
 screen** and confirm the launcher's prompt. Launcher support varies; the app reports an unsupported
 launcher without claiming the icon was added. Campus card opens the native QR page directly. If
 an account is required on first use, sign in and continue to the requested service.
+
+**Account → Home screen shortcuts → Add a home screen widget** adds either original widget type.
+Choose information content before adding, then confirm the launcher's prompt. Both widgets also
+remain in the launcher's Android widget picker, with bitmap previews for older and OEM pickers.
+The app distinguishes a pending request from a confirmed addition. If a launcher rejects the
+request, the dialog links to app settings. The current candidate has WSA coverage; vivo Android 16
+compatibility still needs acceptance on the affected phone.
 
 ## Build and test
 

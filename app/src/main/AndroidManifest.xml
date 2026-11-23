@@ -67,6 +67,7 @@
         </activity>
 
         <activity android:name=".ui.ShortcutActivity" android:exported="true" />
+        <receiver android:name=".ui.DesktopPinReceiver" android:exported="false" />
 
         <activity
             android:name=".ui.MainActivity"

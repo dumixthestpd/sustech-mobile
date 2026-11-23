@@ -22,6 +22,7 @@ object HomeCardStyler {
             strokeColor = context.getColor(if (emphasized) R.color.hero_background else R.color.divider)
         }
         fun visit(view: View) {
+            if(view is edu.sustech.mobile.ui.tis.HomeDayPreview)view.emphasize(emphasized)
             if (view.tag == "palette_exempt") return
             if (view is TextView) {
                 val base = baselines.getOrPut(view) { Baseline(view.textColors, (view as? MaterialButton)?.backgroundTintList, view.background?.constantState, (view as? MaterialButton)?.strokeColor, (view as? MaterialButton)?.rippleColor) }

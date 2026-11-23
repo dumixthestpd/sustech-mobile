@@ -16,6 +16,7 @@
 
         <TextView
             android:id="@+id/widget_title"
+            android:text="@string/widget_label"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -38,6 +39,7 @@
 
     <TextView
         android:id="@+id/widget_line1"
+        android:text="@string/desktop_widget_preview_hint"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"

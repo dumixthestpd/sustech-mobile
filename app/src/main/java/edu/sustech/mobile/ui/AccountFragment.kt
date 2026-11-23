@@ -61,6 +61,7 @@ class AccountFragment : Fragment(R.layout.fragment_account), Refreshable {
         super.onViewCreated(view, savedInstanceState)
 
         view.findViewById<View>(R.id.account_desktop_shortcuts).setOnClickListener { LauncherShortcuts.showPicker(this) }
+        view.findViewById<View>(R.id.account_desktop_widgets).setOnClickListener { DesktopPins.widgets(this) }
 
         renderPermissions()
         view.findViewById<MaterialButton>(R.id.btn_location_permission).setOnClickListener {
@@ -175,6 +176,7 @@ class AccountFragment : Fragment(R.layout.fragment_account), Refreshable {
 
     override fun onResume() {
         super.onResume()
+        view?.findViewById<TextView>(R.id.account_desktop_status)?.text=DesktopPins.status(requireContext())
         renderLayoutSettings()
         renderThemeSetting()
         renderPermissions()

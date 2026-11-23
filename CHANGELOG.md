@@ -2,10 +2,15 @@
 
 ## Unreleased — 0.3.32-dev
 
+- Limit the Home timetable to a three-hour current period, collapse empty gaps and restore prominent
+  pending deadline times. Remove mismatched timetable/chip background blocks and time-label masks.
+- Restore portable widget previews, preserve both original providers and add an in-app widget pin
+  flow. Pin existing shortcuts by ID on a worker, report rejected requests with a Settings route,
+  and show success only after launcher confirmation. Vivo Android 16 still requires device acceptance.
 - Add launcher and pinned home-screen shortcuts for Campus card, BB deadlines, shuttle buses and
   timetable. Account offers Add to home screen; first-use login retains the requested destination.
 - Add an Account / Home layout setting to include submitted assignments in Home and BB Deadlines,
-  defaulting off. Use compact status-first Home cards with published grades/feedback previews;
+  defaulting off. Show submitted status with published grades/feedback previews;
   submitted work has no deadline countdown. Preserve assignment swiping and pending-only reminders.
 - Explain location and notification permissions before a user-triggered system request. Add
   permission status and Settings actions in Account, handle the device location switch, and keep
