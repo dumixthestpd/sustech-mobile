@@ -1,0 +1,17 @@
+<resources>
+ <string name="home_show_submitted">Show submitted assignments</string>
+ <string name="home_show_submitted_hint">Applies to Home and BB deadlines.</string>
+ <string name="home_deadlines_pending_mode">Unsubmitted only</string>
+ <string name="home_deadlines_all_mode">Including submitted</string>
+ <string name="home_assignments_title">BB assignments</string>
+ <string name="home_deadline_pending">Not submitted</string>
+ <string name="home_deadline_submitted">Submitted</string>
+ <string name="home_deadline_graded">Graded</string>
+ <string name="home_deadline_past">Deadline passed</string>
+ <string name="home_deadline_at">Due: %1$s</string>
+ <string name="home_deadline_view">View assignment</string>
+ <string name="home_deadline_view_grade">Grade and feedback</string>
+ <string name="home_deadline_empty_all">No assignments to show</string>
+ <string name="home_deadline_loading_submitted">Loading submitted work…</string>
+ <string name="home_deadline_partial">Some assignment statuses could not be confirmed.</string>
+</resources>

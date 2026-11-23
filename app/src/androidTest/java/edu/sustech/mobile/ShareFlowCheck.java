@@ -35,6 +35,7 @@ public class ShareFlowCheck extends Instrumentation {
     private boolean surface;
     private boolean appearance;
     private boolean reminders;
+    private boolean submittedDisplay;
     private edu.sustech.mobile.reminders.ReminderSettings originalReminders;
 
     @Override public void onCreate(Bundle arguments) {
@@ -51,6 +52,7 @@ public class ShareFlowCheck extends Instrumentation {
         surface = arguments != null && "surface".equals(arguments.getString("suite"));
         appearance = arguments != null && "appearance".equals(arguments.getString("suite"));
         reminders = arguments != null && "reminders".equals(arguments.getString("suite"));
+        submittedDisplay = arguments != null && "submitted-display".equals(arguments.getString("suite"));
         start();
     }
 
@@ -58,12 +60,15 @@ public class ShareFlowCheck extends Instrumentation {
         if (originalReminders != null) {
             edu.sustech.mobile.reminders.ReminderPreferences.INSTANCE.write(getTargetContext(), originalReminders);
             edu.sustech.mobile.reminders.DeadlineReminderEngine.INSTANCE.configure(getTargetContext());
+            // Instrumentation.finish kills the process without the normal Activity flush.
+            getTargetContext().getSharedPreferences("bb_deadline_reminders", 0).edit().commit();
             originalReminders = null;
         }
         super.finish(code, results);
     }
 
     @Override public void onStart() {
+        if (submittedDisplay) { new SubmittedDisplayCheck(this).run(); return; }
         if (reminders) { new ReminderCheck(this).run(); return; }
         if (appearance) { new BusAppearanceCheck(this).run(); return; }
         if (surface) { new SurfaceCheck(this).run(); return; }

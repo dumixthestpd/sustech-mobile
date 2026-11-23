@@ -212,6 +212,31 @@ class BbApi(private val http: OkHttpClient) {
             .filter { it.state == SubmissionState.SUBMITTED }
     }
 
+    /** Optional submitted-work projection; it never changes Pending or notification eligibility. */
+    fun deadlineFeed(showSubmitted: Boolean): DeadlineFeed {
+        val pending = pendingDeadlines()
+        if (!showSubmitted) return DeadlineFeed(DeadlineDisplay.select(pending.items, emptyList(), false, Instant.now()), pending.complete)
+        val cachedSubmitted = Cache.get("bb.deadlineFeed.submitted", Cache.TTL_LIVE) {
+            val report = deadlineReport()
+            var complete = pending.complete && report.complete
+            val pendingIds = pending.items.map { it.courseId to it.contentId.ifBlank { it.columnId } }.toSet()
+            val submitted = report.items.filter { (it.courseId to it.contentId.ifBlank { it.columnId }) !in pendingIds }.mapNotNull { row ->
+                try {
+                    val item = assessment(row.courseId, row.contentId, row.columnId)
+                    when (item.state) {
+                        SubmissionState.SUBMITTED -> DeadlineEntry(row, item)
+                        SubmissionState.UNKNOWN -> { complete = false; null }
+                        else -> null
+                    }
+                } catch (_: Exception) { complete = false; null }
+            }
+            DeadlineFeed(submitted, complete)
+        }
+        // Reconcile with fresh pending rows every time; never replay a cached pending status.
+        return DeadlineFeed(DeadlineDisplay.select(pending.items, cachedSubmitted.items, true, Instant.now()),
+            pending.complete && cachedSubmitted.complete)
+    }
+
     fun isSignedIn(): Boolean = runCatching {
         getJson("/learn/api/public/v1/users/me?_fields=id").has("id")
     }.getOrElse { error ->

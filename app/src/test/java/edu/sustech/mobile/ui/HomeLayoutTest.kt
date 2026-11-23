@@ -28,4 +28,10 @@ class HomeLayoutTest {
             visible = setOf("weather", "bus", "schedule"))
         assertEquals(listOf("schedule", "weather", "bus"), value.displayed())
     }
+    @Test fun `submitted deadline visibility defaults off and survives normalization and drag copies`() {
+        assertFalse(HomeLayout().showSubmittedDeadlines)
+        val enabled=HomeLayout(showSubmittedDeadlines=true)
+        val moved=enabled.copy(order=listOf("bus","ddl","schedule"),hero="")
+        assertTrue(HomeLayout.normalize(moved,listOf("tis")).showSubmittedDeadlines)
+    }
 }

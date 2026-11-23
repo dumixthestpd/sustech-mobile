@@ -62,6 +62,13 @@ class HomeSettingsFragment : Fragment(R.layout.fragment_home_settings) {
             isChecked = value.emphasis
             setOnCheckedChangeListener { _, checked -> value = value.copy(emphasis = checked); HomePreferences.write(requireContext(), value) }
         }
+        view.findViewById<SwitchMaterial>(R.id.home_show_submitted).apply {
+            isChecked = value.showSubmittedDeadlines
+            setOnCheckedChangeListener { _, checked ->
+                value = value.copy(showSubmittedDeadlines = checked)
+                HomePreferences.write(requireContext(), value)
+            }
+        }
         view.findViewById<View>(R.id.home_layout_reset).setOnClickListener {
             AlertDialog.Builder(requireContext()).setTitle(R.string.home_layout_reset).setMessage(R.string.home_layout_reset_question)
                 .setNegativeButton(android.R.string.cancel, null).setPositiveButton(android.R.string.ok) { _, _ ->
@@ -69,6 +76,7 @@ class HomeSettingsFragment : Fragment(R.layout.fragment_home_settings) {
                     HomePreferences.write(requireContext(), value)
                     view.findViewById<Spinner>(R.id.home_landing).setSelection(0)
                     view.findViewById<SwitchMaterial>(R.id.home_emphasis).isChecked = value.emphasis
+                    view.findViewById<SwitchMaterial>(R.id.home_show_submitted).isChecked = value.showSubmittedDeadlines
                     renderRows()
                 }.show()
         }

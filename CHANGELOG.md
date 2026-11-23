@@ -2,6 +2,9 @@
 
 ## Unreleased — 0.3.32-dev
 
+- Add an Account / Home layout setting to include submitted assignments in Home and BB Deadlines,
+  defaulting off. Use compact status-first Home cards with published grades/feedback previews;
+  submitted work has no deadline countdown. Preserve assignment swiping and pending-only reminders.
 - Explain location and notification permissions before a user-triggered system request. Add
   permission status and Settings actions in Account, handle the device location switch, and keep
   manual stop selection available after cancellation/denial. The transit list no longer prompts
