@@ -58,8 +58,7 @@ class LoginActivity : AppCompatActivity() {
         // No account needed to look around: the catalog, the campus weather and
         // the service screens (which say what they need) all work without one.
         findViewById<MaterialButton>(R.id.btn_skip).setOnClickListener {
-            startActivity(Intent(this, MainActivity::class.java))
-            finish()
+            openMain()
         }
 
         status.text = AppConfig.lastSignInNote
@@ -111,7 +110,8 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun openMain() {
-        startActivity(Intent(this, MainActivity::class.java))
+        val destination = LauncherShortcuts.resolve(intent.getStringExtra(LauncherShortcuts.EXTRA_DESTINATION))
+        startActivity(destination?.target(this) ?: Intent(this, MainActivity::class.java))
         finish()
     }
 

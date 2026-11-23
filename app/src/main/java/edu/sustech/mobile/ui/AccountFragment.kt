@@ -60,6 +60,8 @@ class AccountFragment : Fragment(R.layout.fragment_account), Refreshable {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        view.findViewById<View>(R.id.account_desktop_shortcuts).setOnClickListener { LauncherShortcuts.showPicker(this) }
+
         renderPermissions()
         view.findViewById<MaterialButton>(R.id.btn_location_permission).setOnClickListener {
             if (LocationProbe.granted(requireContext()) && LocationProbe.enabled(requireContext())) {

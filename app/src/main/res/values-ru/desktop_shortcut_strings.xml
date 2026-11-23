@@ -1,0 +1,10 @@
+<resources>
+    <string name="desktop_shortcuts_title">Ярлыки рабочего стола</string>
+    <string name="desktop_shortcuts_hint">Удерживайте значок приложения, чтобы открыть сервис или перенести ярлык на рабочий стол.</string>
+    <string name="desktop_shortcuts_add">Добавить на рабочий стол</string>
+    <string name="desktop_shortcuts_choose">Выберите ярлык</string>
+    <string name="desktop_shortcuts_unsupported">Этот рабочий стол не поддерживает добавление ярлыков из приложения. Если возможно, удерживайте значок приложения и перетащите нужный ярлык на рабочий стол.</string>
+    <string name="desktop_shortcuts_failed">Не удалось открыть запрос на добавление ярлыка.</string>
+    <string name="desktop_shortcut_deadlines">Сроки BB</string>
+    <string name="desktop_shortcut_timetable">Расписание</string>
+</resources>

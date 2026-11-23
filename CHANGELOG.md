@@ -2,6 +2,8 @@
 
 ## Unreleased — 0.3.32-dev
 
+- Add launcher and pinned home-screen shortcuts for Campus card, BB deadlines, shuttle buses and
+  timetable. Account offers Add to home screen; first-use login retains the requested destination.
 - Add an Account / Home layout setting to include submitted assignments in Home and BB Deadlines,
   defaulting off. Use compact status-first Home cards with published grades/feedback previews;
   submitted work has no deadline countdown. Preserve assignment swiping and pending-only reminders.

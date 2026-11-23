@@ -1,0 +1,10 @@
+<resources>
+    <string name="desktop_shortcuts_title">桌面快捷方式</string>
+    <string name="desktop_shortcuts_hint">长按应用图标可打开常用服务，也可将快捷方式添加到桌面。</string>
+    <string name="desktop_shortcuts_add">添加到桌面</string>
+    <string name="desktop_shortcuts_choose">选择快捷方式</string>
+    <string name="desktop_shortcuts_unsupported">当前桌面不支持从应用内添加快捷方式。如桌面支持，可长按应用图标后将快捷方式拖到桌面。</string>
+    <string name="desktop_shortcuts_failed">桌面未能打开快捷方式添加请求。</string>
+    <string name="desktop_shortcut_deadlines">BB 截止任务</string>
+    <string name="desktop_shortcut_timetable">课程表</string>
+</resources>

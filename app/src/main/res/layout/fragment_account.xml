@@ -20,6 +20,14 @@
          </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <com.google.android.material.card.MaterialCardView style="@style/CardBase" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/desktop_shortcuts_title" android:textStyle="bold" android:textSize="16sp" android:textColor="@color/ink" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/desktop_shortcuts_hint" android:textSize="12sp" android:textColor="@color/ink_muted" android:layout_marginTop="8dp" />
+                <com.google.android.material.button.MaterialButton android:id="@+id/account_desktop_shortcuts" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="48dp" android:text="@string/desktop_shortcuts_add" android:layout_marginTop="8dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
         <com.google.android.material.card.MaterialCardView
             style="@style/CardBase"
             android:layout_width="match_parent"

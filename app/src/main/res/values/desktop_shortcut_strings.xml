@@ -1,0 +1,11 @@
+<resources>
+    <string name="desktop_shortcuts_title">Home screen shortcuts</string>
+    <string name="desktop_shortcuts_hint">Long-press the app icon to open a service, or add a shortcut to your home screen.</string>
+    <string name="desktop_shortcuts_add">Add to home screen</string>
+    <string name="desktop_shortcuts_choose">Choose a shortcut</string>
+    <string name="desktop_shortcuts_unsupported">This launcher does not support adding shortcuts from the app. If supported, long-press the app icon and drag a shortcut to your home screen.</string>
+    <string name="desktop_shortcuts_failed">The launcher could not open the add-shortcut request.</string>
+    <string name="desktop_shortcut_deadlines">BB deadlines</string>
+    <string name="desktop_shortcut_timetable">Timetable</string>
+    <color name="desktop_shortcut_background">#006B50</color>
+</resources>

@@ -69,8 +69,20 @@ BB materials and incoming print sharing are included in v0.3.30 and later.
 Open **Account → Home layout**. Drag the right-hand handle to reorder cards or service shortcuts;
 switch an item on or off to control whether it appears. The first visible card receives green
 emphasis when enabled. Changes save automatically. Home previews today's timetable; the complete
-day/week browser remains in Courses. Configurable deadline reminder alarms remain a separate demo
-and are not included in this release.
+day/week browser remains in Courses. **Show submitted assignments** controls Home and BB Deadlines;
+submitted work shows published grades and feedback without a deadline countdown.
+
+In the local 0.3.32 development candidate, **Account → BB deadline reminders** offers simultaneous
+24/6/2/1-hour reminders and custom lead times. Enable reminders and allow notifications to use them;
+changes made elsewhere in BB are reflected after the next successful sync.
+
+## Desktop shortcuts
+
+Long-press the app icon for **Campus card**, **BB deadlines**, **Campus shuttle** and **Timetable**.
+Drag an entry to your Android home screen, or use **Account → Home screen shortcuts → Add to home
+screen** and confirm the launcher's prompt. Launcher support varies; the app reports an unsupported
+launcher without claiming the icon was added. Campus card opens the native QR page directly. If
+an account is required on first use, sign in and continue to the requested service.
 
 ## Build and test
 
