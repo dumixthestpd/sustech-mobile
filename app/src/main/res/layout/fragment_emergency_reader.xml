@@ -15,9 +15,15 @@
         android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal" android:orientation="vertical"
         android:paddingHorizontal="18dp" android:paddingTop="4dp" android:paddingBottom="8dp">
-        <com.google.android.material.button.MaterialButton android:id="@+id/emergency_primary_call"
-            android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:minHeight="54dp" android:textSize="16sp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton android:id="@+id/emergency_primary_call"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:minHeight="54dp" android:textSize="17sp" android:backgroundTint="@color/bad" android:textColor="@color/on_error" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/emergency_talk"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="8dp"
+                android:minHeight="54dp" android:textSize="16sp" android:text="@string/emergency_large_speech" />
+        </LinearLayout>
         <LinearLayout android:id="@+id/emergency_navigation" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:orientation="horizontal">
             <com.google.android.material.button.MaterialButton android:id="@+id/emergency_previous"

@@ -2,17 +2,14 @@
 
 ## Unreleased — 0.3.32-dev
 
-- Rebuild Emergency as paginated reading for 29 situations and 19 handbook topics. Keep exact
-  Previous/Back history, observation-specific spoken reports and the enlarged report when dialing.
-  Separate emergency calls, campus coordination, dorm/property faults and snake sightings/bites.
-  Copy readable addresses; share confirmed map pins or labelled text search, never bare coordinates
-  in place of an address. Partial indoor clues remain usable without inventing a building.
+- Replace dense emergency pages with short Mobile-owned action cards, a maximum of eight default
+  choices and a separate official call checklist. Remove keyboard/address forms and all emergency
+  dependence on Survival. Add offline nearby building selection, optional floor/entrance buttons,
+  immediate contextual dialing and optional campus-bus equipment assistance.
 
 - Compact Services into shorter cards with inline icons, shorter summaries and status only when useful.
-- Add offline Emergency help for first aid, fire, police and natural disasters, backed by Survival's
-  shared source-attributed dataset. Start foreground location on entry without an extra app consent
-  step; keep instructions/dialing available during location requests or failures. Add manual indoor
-  details, dial/map/share handoffs, offline zoomable historical maps and account-free quick entries.
+- Preserve contextual campus/dorm assistance, offline zoomable historical maps and account-free
+  entry points. Share readable selected locations or explicit phone pins without keyboard input.
 
 - Organize Account into category rows for appearance/language, Home layout, widgets/shortcuts,
   deadline reminders, permissions, account sign-in and About/updates. Move controls and diagnostics

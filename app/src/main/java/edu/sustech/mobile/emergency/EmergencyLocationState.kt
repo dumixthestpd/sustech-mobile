@@ -42,6 +42,7 @@ class EmergencyLocationState(private val saved: SavedStateHandle) : ViewModel() 
             this.details=details
             this.event=event
             this.observation=observation
+            selectedContact=""
             searchQuery = ""
             scrollPosition=0
         }
@@ -52,6 +53,9 @@ class EmergencyLocationState(private val saved: SavedStateHandle) : ViewModel() 
     var speechContact: String
         get() = saved["speechContact"] ?: ""
         set(value) { saved["speechContact"] = value }
+    var selectedContact: String
+        get() = saved["selectedContact:$visit"] ?: ""
+        set(value) { saved["selectedContact:$visit"] = value }
     var speechScroll: Int
         get() = saved["speechScroll"] ?: 0
         set(value) { saved["speechScroll"] = value }
@@ -61,6 +65,24 @@ class EmergencyLocationState(private val saved: SavedStateHandle) : ViewModel() 
     var editorOpen: Boolean
         get() = saved["editor"] ?: false
         set(value) { saved["editor"] = value }
+    var shareAfterPlace: Boolean
+        get() = saved["shareAfterPlace"] ?: false
+        set(value) { saved["shareAfterPlace"] = value }
+    var placeId:String
+        get() = saved["placeId"] ?: ""
+        set(value) { saved["placeId"] = value }
+    var floor:String
+        get() = saved["floor"] ?: ""
+        set(value) { saved["floor"] = value }
+    var entrance:String
+        get() = saved["entrance"] ?: ""
+        set(value) { saved["entrance"] = value }
+    var pickerRoute:String
+        get() = saved["pickerRoute"] ?: "nearby"
+        set(value) { saved["pickerRoute"] = value }
+    var pickerHistory:ArrayList<String>
+        get() = saved["pickerHistory"] ?: arrayListOf()
+        set(value) { saved["pickerHistory"] = value }
     var scrollPosition: Int
         get() = saved["scroll:$visit"] ?: 0
         set(value) { saved["scroll:$visit"] = value }

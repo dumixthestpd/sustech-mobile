@@ -2,516 +2,364 @@ package edu.sustech.mobile.ui.emergency
 
 import android.Manifest
 import android.app.Dialog
-import android.content.ActivityNotFoundException
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Intent
+import android.content.*
 import android.content.res.ColorStateList
 import android.graphics.Typeface
-import android.location.Geocoder
 import android.location.Location
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import android.view.View
-import android.widget.EditText
+import android.view.KeyEvent
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.ComponentDialog
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
-import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.*
 import com.google.android.material.appbar.MaterialToolbar
-import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.button.MaterialButton
 import edu.sustech.mobile.R
 import edu.sustech.mobile.emergency.*
 import edu.sustech.mobile.transit.LocationProbe
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
-import java.util.Locale
 
-/** One action at a time, truthful spoken reports, and one reversible navigation history. */
+/** Short native action cards, and a separate tap-only incident-location picker. */
 class EmergencyFragment : Fragment(R.layout.fragment_emergency_reader) {
-    private lateinit var catalog: EmergencyCatalog
-    private lateinit var state: EmergencyLocationState
-    private var editor: BottomSheetDialog? = null
-    private var editorStatus: TextView? = null
-    private var suggestionButton: MaterialButton? = null
-    private var addressView: EditText? = null
-    private var speechView: TextView? = null
-    private var shownRoute = ""
-    private var shownVisit = ""
-    private var speechDialog: Dialog? = null
-    private var callsDialog: AlertDialog? = null
-    private var bindingAddress = false
-    private val permission = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-        if (isAdded) locate(false)
+    private lateinit var catalog:EmergencyCatalog
+    private lateinit var places:EmergencyPlaces
+    private lateinit var state:EmergencyLocationState
+    private var picker:ComponentDialog?=null
+    private var pickerContent:LinearLayout?=null
+    private var talk:Dialog?=null
+    private var calls:AlertDialog?=null
+    private var shownVisit=""
+    private val permission=registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { if(isAdded)locate(false) }
+    private val chinese get()=resources.configuration.locales[0].language=="zh"
+    private fun dp(n:Int)=(n*resources.displayMetrics.density).toInt()
+    private fun tr(row:JSONObject,key:String)=EmergencyCatalog.text(requireContext(),row,key)
+    private fun column()=LinearLayout(requireContext()).apply { orientation=LinearLayout.VERTICAL }
+    private fun label(value:String,size:Float=19f,bold:Boolean=false)=TextView(requireContext()).apply {
+        text=value;textSize=size;setTextColor(requireContext().getColor(R.color.ink));background=null
+        setPadding(0,dp(7),0,dp(7));setLineSpacing(dp(3).toFloat(),1f)
+        if(bold)setTypeface(typeface,Typeface.BOLD)
     }
-    private fun dp(n: Int) = (n * resources.displayMetrics.density).toInt()
-    private fun text(row: JSONObject, field: String) = EmergencyCatalog.text(requireContext(), row, field)
-    private fun root() = requireView().findViewById<LinearLayout>(R.id.emergency_content)
-    private fun scroll() = requireView().findViewById<ScrollView>(R.id.emergency_scroll)
-    private fun guideId() = state.route.takeIf { '#' in it }?.substringBefore('#')
-    private fun selectedPage() = state.route.takeIf { '#' in it }?.let(catalog::page)
-    private fun callId(): String? = selectedPage()?.optString("call")?.takeIf(String::isNotBlank)
-        ?: guideId()?.let { catalog.guide(it).optString("urgent").takeIf(String::isNotBlank) }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        catalog = EmergencyCatalog.load(requireContext())
-        state = ViewModelProvider(requireActivity())[EmergencyLocationState::class.java]
-        view.keepScreenOn = true
-        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, object : OnBackPressedCallback(true) {
-            override fun handleOnBackPressed() {
-                rememberScroll()
-                if (state.back()) render() else {
-                    isEnabled = false
-                    requireActivity().onBackPressedDispatcher.onBackPressed()
-                }
-            }
+    private fun button(value:String,tagValue:String="",action:()->Unit)=MaterialButton(requireContext()).apply {
+        text=value;tag=tagValue;isAllCaps=false;minHeight=dp(52);textSize=17f;insetTop=dp(3);insetBottom=dp(3)
+        setPadding(dp(12),dp(10),dp(12),dp(10))
+        backgroundTintList=ColorStateList.valueOf(requireContext().getColor(R.color.surface))
+        setTextColor(requireContext().getColor(R.color.ink));strokeWidth=dp(1)
+        strokeColor=ColorStateList.valueOf(requireContext().getColor(R.color.divider));setOnClickListener { action() }
+    }
+    private fun LinearLayout.add(child:View)=addView(child,LinearLayout.LayoutParams(-1,-2).apply { bottomMargin=dp(6) })
+    private fun callButton(contact:String,tagValue:String="")=button(getString(R.string.emergency_call_short,catalog.contact(contact).getString("phone")),tagValue){
+        state.selectedContact=contact;dial(catalog.contact(contact).getString("phone"))
+    }.apply{
+        backgroundTintList=ColorStateList.valueOf(requireContext().getColor(R.color.bad))
+        setTextColor(requireContext().getColor(R.color.on_error))
+    }
+    private fun LinearLayout.grid(items:List<Pair<String,()->Unit>>,cols:Int=2) {
+        items.chunked(cols).forEach { cells ->
+            val row=LinearLayout(requireContext())
+            cells.forEachIndexed { i,(name,action) ->row.addView(button(name,action=action),LinearLayout.LayoutParams(0,-2,1f).apply { if(i>0)marginStart=dp(6) }) }
+            repeat(cols-cells.size){row.addView(View(requireContext()),LinearLayout.LayoutParams(0,1,1f))};add(row)
+        }
+    }
+    private fun guideId()=state.route.takeIf { '#' in it }?.substringBefore('#')
+    private fun page()=guideId()?.let { catalog.page(state.route) }
+    private fun callId()=page()?.optString("call")?.takeIf(String::isNotBlank)
+        ?:guideId()?.let { catalog.guide(it).optString("urgent").takeIf(String::isNotBlank) }
+    private fun rememberScroll() { if(view!=null && shownVisit==state.visit)state.scrollPosition=requireView().findViewById<ScrollView>(R.id.emergency_scroll).scrollY }
+    override fun onViewCreated(view:View,savedInstanceState:Bundle?) {
+        catalog=EmergencyCatalog.load(requireContext());places=EmergencyPlaces(requireContext())
+        state=ViewModelProvider(requireActivity())[EmergencyLocationState::class.java];view.keepScreenOn=true
+        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner,object:OnBackPressedCallback(true){
+            override fun handleOnBackPressed(){rememberScroll();if(state.back())render() else {isEnabled=false;requireActivity().onBackPressedDispatcher.onBackPressed()}}
         })
-        requireActivity().findViewById<MaterialToolbar>(R.id.toolbar).setNavigationOnClickListener {
-            requireActivity().onBackPressedDispatcher.onBackPressed()
-        }
-        view.findViewById<View>(R.id.emergency_previous).setOnClickListener {
-            requireActivity().onBackPressedDispatcher.onBackPressed()
-        }
-        state.status.observe(viewLifecycleOwner) { renderLocation() }
-        state.location.observe(viewLifecycleOwner) { fix -> renderLocation(); if (fix != null) geocode(fix) }
-        render()
-        locate()
-        viewLifecycleOwner.lifecycleScope.launch {
-            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                while (true) { delay(30_000); locate(false); renderLocation() }
-            }
-        }
-        if (state.editorOpen) view.post { showAddress() }
-        if (state.speechContact.isNotBlank()) view.post { largeSpeech(state.speechContact) }
-        if (state.callsOpen) view.post { directCalls() }
+        requireActivity().findViewById<MaterialToolbar>(R.id.toolbar).setNavigationOnClickListener { requireActivity().onBackPressedDispatcher.onBackPressed() }
+        view.findViewById<View>(R.id.emergency_previous).setOnClickListener { requireActivity().onBackPressedDispatcher.onBackPressed() }
+        state.location.observe(viewLifecycleOwner){if(picker?.isShowing==true && state.pickerRoute=="nearby")renderPicker()}
+        render();locate()
+        viewLifecycleOwner.lifecycleScope.launch {viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED){while(true){delay(30_000);locate(false)}}}
+        if(state.editorOpen)view.post { showAddress() } else if(state.speechContact.isNotBlank())view.post { largeSpeech(state.speechContact) }
     }
-
-    override fun onResume() {
-        super.onResume()
-        if (::state.isInitialized) { locate(false); renderLocation() }
-    }
-
-    override fun onDestroyView() {
-        rememberScroll()
-        editor?.setOnDismissListener(null)
-        editor?.dismiss()
-        speechDialog?.setOnDismissListener(null); speechDialog?.dismiss(); speechDialog=null
-        callsDialog?.setOnDismissListener(null); callsDialog?.dismiss(); callsDialog=null
-        editor = null; editorStatus = null; suggestionButton = null; addressView = null; speechView = null
+    override fun onResume(){super.onResume();if(::state.isInitialized)locate(false)}
+    override fun onDestroyView(){
+        rememberScroll();picker?.setOnDismissListener(null);picker?.dismiss();picker=null;pickerContent=null
+        talk?.setOnDismissListener(null);talk?.dismiss();talk=null;calls?.dismiss();calls=null
         super.onDestroyView()
     }
-
-    private fun rememberScroll() {
-        if(shownVisit==state.visit)view?.findViewById<ScrollView>(R.id.emergency_scroll)?.let { state.scrollPosition = it.scrollY }
-    }
-    private fun go(route: String, observation: String = "", appendObservation: String = "", carryDetails: Boolean = false) {
-        rememberScroll()
-        val same=route.substringBefore('#')==guideId()
-        val details=if(same || appendObservation.isNotBlank() || carryDetails)state.details else ""
-        var event=""
-        var currentObservation=""
-        val incident=if('#' in route) {
-            val id=route.substringBefore('#')
-            val target=catalog.page(route)
-            fun joined(vararg parts:String)=parts.filter(String::isNotBlank).joinToString("; ")
-            val priorEvent=state.event.ifBlank { state.incident }
-            event=if(same || appendObservation.isNotBlank() || (id=="collapse" && guideId()!=null))priorEvent else text(catalog.guide(id),"incident")
-            if(appendObservation.isNotBlank() && id!="collapse" && !same)event=joined(priorEvent,appendObservation)
-            val observed=observation.ifBlank { if(target.has("incident"))text(target,"incident") else "" }
-            currentObservation=observed.ifBlank { appendObservation.ifBlank { if(same)state.observation else event } }
-            when {
-                observed.isNotBlank() -> if(id=="collapse" && event!=text(catalog.guide(id),"incident"))joined(event,observed) else observed
-                appendObservation.isNotBlank() -> if(id=="collapse")joined(event,appendObservation) else event
-                same -> state.incident
-                else -> event
-            }
-        } else ""
-        state.navigate(route,incident,details,event,currentObservation); render()
-    }
-
-    private fun label(value: String, size: Float = 16f, bold: Boolean = false): TextView = TextView(requireContext()).apply {
-        text = value; textSize = size; setTextColor(requireContext().getColor(R.color.ink))
-        if (bold) setTypeface(typeface, Typeface.BOLD)
-        setPadding(0, dp(6), 0, dp(6)); setLineSpacing(dp(2).toFloat(), 1f)
-        background = null
-    }
-    private fun button(value: String, tagValue: String = "", action: () -> Unit) = MaterialButton(requireContext()).apply {
-        text = value; tag = tagValue; isAllCaps = false; minHeight = dp(48); textSize = 15f
-        insetTop = dp(3); insetBottom = dp(3)
-        setPadding(dp(14), dp(10), dp(14), dp(10))
-        backgroundTintList = ColorStateList.valueOf(requireContext().getColor(R.color.surface))
-        setTextColor(requireContext().getColor(R.color.ink))
-        strokeColor = ColorStateList.valueOf(requireContext().getColor(R.color.divider)); strokeWidth = dp(1)
-        setOnClickListener { action() }
-    }
-    private fun LinearLayout.add(child: View) = addView(child, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(5) })
-
-    private fun render() {
-        val content = root(); content.removeAllViews(); speechView = null
-        shownRoute = state.route
-        shownVisit = state.visit
-        val footer = requireView().findViewById<View>(R.id.emergency_footer)
-        footer.visibility = if ('#' in state.route) View.VISIBLE else View.GONE
-        when {
-            state.route == "index" -> index(content)
-            state.route.startsWith("group:") -> group(content, state.route.substringAfter(':'))
-            state.route == "sources" -> sources(content)
-            else -> instruction(content)
+    private fun go(target:String,decision:JSONObject?=null) {
+        rememberScroll();val id=target.substringBefore('#');val same=id==guideId()
+        val appended=decision?.takeIf{it.has("append_incident")}?.let{tr(it,"append_incident")}.orEmpty()
+        val details=if(same || appended.isNotBlank() || decision?.optBoolean("carry_details")==true)state.details else ""
+        var event="";var observed="";var report=""
+        if('#' in target){
+            val p=catalog.page(target);val base=tr(catalog.guide(id),"incident");val prior=state.event.ifBlank{state.incident}
+            fun join(a:String,b:String)=listOf(a,b).filter(String::isNotBlank).joinToString("; ")
+            event=if(same || appended.isNotBlank() || id=="collapse" && guideId()!=null)prior else base
+            if(appended.isNotBlank() && id!="collapse" && !same)event=join(prior,appended)
+            observed=decision?.takeIf{it.has("incident")}?.let{tr(it,"incident")}
+                ?:p.takeIf{it.has("incident")}?.let{tr(it,"incident")}.orEmpty()
+            report=when{observed.isNotBlank()->if(id=="collapse" && event!=base)join(event,observed) else observed
+                appended.isNotBlank()->if(id=="collapse")join(event,appended) else event
+                same->state.incident;else->event}
+            observed=observed.ifBlank{appended.ifBlank{if(same)state.observation else event}}
         }
-        val visit=shownVisit
-        scroll().post { if (isAdded && view != null && shownVisit==visit) scroll().scrollTo(0, state.scrollPosition) }
+        state.navigate(target,report,details,event,observed);render()
     }
-
-    private fun index(content: LinearLayout) {
-        content.add(label(getString(R.string.emergency_choose_situation), 24f, true))
-        val quick = catalog.data.getJSONArray("quick_starts").strings()
-        quick.forEach { id -> content.add(button(text(catalog.guide(id), "title"), "emergency_quick_$id") { go(catalog.start(id)) }) }
-        content.add(button(getString(R.string.emergency_direct_calls), "emergency_direct_calls") { directCalls() })
-        val search = EditText(requireContext()).apply {
-            tag="emergency_search_field"
-            hint = getString(R.string.emergency_search); minHeight = dp(48); textSize = 16f
-            isSingleLine = true; importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
-            setTextColor(requireContext().getColor(R.color.ink)); setHintTextColor(requireContext().getColor(R.color.ink_muted))
+    private fun render(){
+        val content=requireView().findViewById<LinearLayout>(R.id.emergency_content);content.removeAllViews();shownVisit=state.visit
+        val footer=requireView().findViewById<View>(R.id.emergency_footer);footer.visibility=if(guideId()!=null)View.VISIBLE else View.GONE
+        when{state.route=="index"->index(content);state.route=="categories"->categories(content);state.route.startsWith("group:")->group(content);state.route=="sources"->sources(content);else->instruction(content)}
+        val visit=state.visit;requireView().findViewById<ScrollView>(R.id.emergency_scroll).post {
+            if(isAdded && view!=null && state.visit==visit)requireView().findViewById<ScrollView>(R.id.emergency_scroll).scrollTo(0,state.scrollPosition)
         }
-        content.add(search)
-        val results = LinearLayout(requireContext()).apply { orientation = LinearLayout.VERTICAL }
-        content.add(results)
-        fun showResults(query: String) {
-            results.removeAllViews()
-            if (query.isBlank()) catalog.categories.chunked(2).forEach { pair ->
-                val row=LinearLayout(requireContext()).apply { orientation=LinearLayout.HORIZONTAL }
-                pair.forEachIndexed { index,category ->
-                    row.addView(button(text(category,"title"),"emergency_category_${category.getString("id")}") { go("group:${category.getString("id")}") },
-                        LinearLayout.LayoutParams(0,-2,1f).apply { if(index>0)marginStart=dp(6) })
+    }
+    private fun index(content:LinearLayout){
+        content.add(label(getString(R.string.emergency_choose_situation),25f,true))
+        catalog.data.getJSONArray("quick_starts").strings().forEach { id->content.add(button(tr(catalog.guide(id),"title"),"emergency_quick_$id"){go(catalog.start(id))}) }
+        content.add(button(getString(R.string.emergency_other_situation),"emergency_categories"){go("categories")})
+        content.add(button(getString(R.string.emergency_direct_calls),"emergency_direct_calls"){directCalls()})
+        content.add(button(getString(R.string.emergency_sources),"emergency_sources"){go("sources")})
+    }
+    private fun categories(content:LinearLayout){
+        catalog.categories.forEach{c->content.add(button(tr(c,"title"),"emergency_category_${c.getString("id")}"){go("group:${c.getString("id")}:0")})}
+        content.add(button(getString(R.string.emergency_previous)){requireActivity().onBackPressedDispatcher.onBackPressed()})
+    }
+    private fun group(content:LinearLayout){
+        val parts=state.route.split(':');val id=parts[1];val n=parts.getOrNull(2)?.toIntOrNull()?:0
+        content.add(label(tr(catalog.categories.first{it.getString("id")==id},"title"),25f,true))
+        val rows=catalog.situations.filter{it.getString("category")==id || id in (it.optJSONArray("also_in")?.strings()?:emptyList())}
+        rows.drop(n*6).take(6).forEach { g->content.add(button(tr(g,"title"),"emergency_case_${g.getString("id")}"){go(catalog.start(g.getString("id")))}) }
+        if((n+1)*6<rows.size)content.add(button(getString(R.string.emergency_more)){go("group:$id:${n+1}")})
+        content.add(button(getString(R.string.emergency_previous)){requireActivity().onBackPressedDispatcher.onBackPressed()})
+    }
+    private fun instruction(content:LinearLayout){
+        val g=guideId()!!;val p=page()!!
+        content.add(label(getString(R.string.emergency_step_number,state.history.takeLastWhile{it.startsWith("$g#")}.size),13f))
+        content.add(label(tr(p,"title"),27f,true).apply{id=R.id.emergency_guide_title})
+        fun choices(){p.optJSONArray("choices")?.rows()?.forEach { c->content.add(button(tr(c,"label"),"emergency_choice_${c.getString("target")}"){go(c.getString("target"),c)}) }}
+        if(p.optBoolean("choices_first"))choices()
+        if(tr(p,"body").isNotBlank())content.add(label(tr(p,"body"),21f).apply{tag="emergency_current_body"})
+        if(!p.optBoolean("choices_first"))choices()
+        p.optJSONArray("calls")?.rows()?.forEach { c->val contact=c.getString("contact")
+            content.add(button(tr(c,"label"),"emergency_context_call_$contact"){
+                if(c.optBoolean("delegated"))helperContact(c,contact) else {
+                    c.optString("target").takeIf(String::isNotBlank)?.let{go(it,c)}
+                    state.selectedContact=contact;render();dial(catalog.contact(contact).getString("phone"))
                 }
-                if(pair.size==1)row.addView(View(requireContext()),LinearLayout.LayoutParams(0,1,1f))
-                results.add(row)
-            } else catalog.situations.filter {
-                (text(it, "title") + " " + text(it, "summary") + " " + it.getString("id")).contains(query.trim(), true)
-            }.forEach { item -> results.add(button(text(item, "title"), "emergency_search_${item.getString("id")}") { go(catalog.start(item.getString("id"))) }) }
-        }
-        search.setText(state.searchQuery); showResults(state.searchQuery)
-        search.doAfterTextChanged { state.searchQuery=it?.toString().orEmpty(); showResults(state.searchQuery) }
-        content.add(button(getString(R.string.emergency_sources), "emergency_sources") { go("sources") })
-    }
-
-    private fun group(content: LinearLayout, id: String) {
-        val category = catalog.categories.first { it.getString("id") == id }
-        content.add(label(text(category, "title"), 24f, true))
-        catalog.situations.filter { it.getString("category") == id || id in (it.optJSONArray("also_in")?.strings() ?: emptyList()) }
-            .forEach { item -> content.add(button(text(item, "title"), "emergency_case_${item.getString("id")}") { go(catalog.start(item.getString("id"))) }) }
-        content.add(button(getString(R.string.emergency_direct_calls)) { directCalls() })
-        content.add(button(getString(R.string.emergency_previous)) { requireActivity().onBackPressedDispatcher.onBackPressed() })
-    }
-
-    private fun instruction(content: LinearLayout) {
-        val id = guideId()!!; val guide = catalog.guide(id); val page = selectedPage()!!
-        content.add(label(text(guide, "title"), 14f).apply { setTextColor(requireContext().getColor(R.color.ink_muted)) })
-        content.add(label(getString(R.string.emergency_step_number, state.history.takeLastWhile { it.startsWith("$id#") }.size), 12f))
-        content.add(label(text(page, "title"), 25f, true).apply { this.id = R.id.emergency_guide_title })
-        fun choices() {
-            page.optJSONArray("choices")?.rows()?.forEach { choice ->
-                content.add(button(text(choice, "label"), "emergency_choice_${choice.getString("target")}") {
-                    go(choice.getString("target"),if(choice.has("incident"))text(choice,"incident") else "",
-                        if(choice.has("append_incident"))text(choice,"append_incident") else "",choice.optBoolean("carry_details"))
-                })
-            }
-        }
-        if(page.optBoolean("choices_first"))choices()
-        if(id=="collapse" && page.getString("id")=="cpr")
-            content.add(label(getString(R.string.emergency_observation,state.observation.ifBlank { state.incident }),16f,true).apply { tag="emergency_current_observation" })
-        content.add(label(text(page, "body"), 18f).apply { tag = "emergency_current_body" })
-        if(!page.optBoolean("choices_first"))choices()
-        page.optJSONArray("calls")?.rows()?.forEach { extra ->
-            val recipient=extra.getString("contact")
-            content.add(button(text(extra,"label"),"emergency_context_call_$recipient") {
-                extra.optString("target").takeIf(String::isNotBlank)?.let { target ->
-                    go(target,if(extra.has("incident"))text(extra,"incident") else "",
-                        if(extra.has("append_incident"))text(extra,"append_incident") else "",extra.optBoolean("carry_details"))
-                }
-                largeSpeech(recipient)
             })
         }
-        val contact = callId()
-        if (contact != null) {
-            content.add(label(getString(R.string.emergency_say_this), 14f, true))
-            val callPage = page.getString("id") in listOf("call", "report", "consult", "rescue")
-            speechView = label(speech(), 16f).apply {
-                this.id = R.id.emergency_speech; setTextIsSelectable(true)
-                if (!callPage) { maxLines=3;ellipsize=android.text.TextUtils.TruncateAt.END }
-            }
-            content.add(speechView!!)
-            content.add(button(getString(R.string.emergency_edit_scene), "emergency_edit_scene") { showAddress() })
-            val row = LinearLayout(requireContext()).apply { orientation = LinearLayout.HORIZONTAL }
-            if (callPage) row.addView(button(getString(R.string.emergency_copy_speech), "emergency_copy_speech") { copy(speech()) }, LinearLayout.LayoutParams(0,-2,1f))
-            row.addView(button(getString(R.string.emergency_large_speech), "emergency_large_speech") { largeSpeech() }, LinearLayout.LayoutParams(0,-2,1f))
-            content.add(row)
-        } else content.add(button(getString(R.string.emergency_edit_scene)) { showAddress() })
-        page.optJSONArray("resources")?.strings()?.forEach { map -> resourceButton(content, map) }
-        content.add(button(getString(R.string.emergency_other_situation), "emergency_change_situation") { go("index") })
-        // Source details remain available from the index; action pages carry only relevant aids.
-        val call = requireView().findViewById<MaterialButton>(R.id.emergency_primary_call)
-        call.visibility = if (contact == null) View.GONE else View.VISIBLE
-        if (contact != null) {
-            val who = catalog.contact(contact)
-            call.text = getString(R.string.emergency_dial_named, text(who,"name"), who.getString("phone"))
-            val urgent = contact in listOf("ambulance","fire","police")
-            call.backgroundTintList = ColorStateList.valueOf(requireContext().getColor(if (urgent) R.color.bad else R.color.brand))
-            call.setTextColor(requireContext().getColor(if (urgent) R.color.on_error else R.color.on_brand))
-            call.setOnClickListener { dial(who.getString("phone")) }
+        if(p.optBoolean("driver_message"))content.add(button(getString(R.string.emergency_show_driver),"emergency_show_driver"){driverMessage()})
+        p.optJSONArray("resources")?.strings()?.forEach { resourceButton(content,it) }
+        val contact=callId()
+        requireView().findViewById<MaterialButton>(R.id.emergency_primary_call).apply {
+            visibility=if(contact==null)View.GONE else View.VISIBLE
+            if(contact!=null){val c=catalog.contact(contact);text=getString(R.string.emergency_call_short,c.getString("phone"));setOnClickListener{state.selectedContact=contact;dial(c.getString("phone"))}}
         }
-        val urgent=guide.optString("urgent")
-        requireView().findViewById<MaterialButton>(R.id.emergency_urgent_again).apply {
-            visibility=if(urgent.isNotBlank() && urgent!=contact)View.VISIBLE else View.GONE
-            if(urgent.isNotBlank()) {
-                val who=catalog.contact(urgent)
-                this.text=getString(R.string.emergency_dial_named,text(who,"name"),who.getString("phone"))
-                setOnClickListener { largeSpeech(urgent) }
-            }
+        requireView().findViewById<MaterialButton>(R.id.emergency_talk).apply {
+            visibility=if(contact==null && state.selectedContact.isBlank())View.GONE else View.VISIBLE;setOnClickListener{largeSpeech()}
         }
-        val next = requireView().findViewById<MaterialButton>(R.id.emergency_next)
-        val target = page.optString("next")
-        next.visibility = if (target.isBlank() && page.has("choices")) View.GONE else View.VISIBLE
-        next.setText(if (target.isNotBlank()) R.string.emergency_next else R.string.emergency_other_situation)
-        next.setOnClickListener { go(target.ifBlank { "index" }) }
-    }
-
-    private fun spokenPlace(): String {
-        val clue=state.indoor.trim()
-        if(state.place.isBlank() && clue.isNotBlank())return getString(R.string.emergency_building_unknown,clue)
-        return listOf(state.place.trim(),clue).filter(String::isNotEmpty).joinToString("，")
-    }
-    private fun speech(contactOverride: String? = null): String {
-        val id = guideId() ?: return ""
-        val contact = contactOverride ?: callId() ?: return ""
-        return catalog.speech(requireContext(), id, contact, spokenPlace(), state.details,state.incident)
-    }
-    private fun largeSpeech(contactOverride: String? = null) {
-        if(speechDialog?.isShowing==true)return
-        val contact=contactOverride ?: callId() ?: return
-        state.speechContact=contact
-        val savedScroll=state.speechScroll
-        val area = LinearLayout(requireContext()).apply { orientation=LinearLayout.VERTICAL;setPadding(dp(20),dp(8),dp(20),dp(12)) }
-        area.add(label(speech(contact), 25f, true).apply { tag="emergency_large_report" })
-        guideId()?.let { area.add(label(text(catalog.guide(it),"details_prompt"),15f)) }
-        area.add(label(getString(R.string.emergency_call_return_note),14f))
-        val scroll=ScrollView(requireContext()).apply { addView(area) }
-        scroll.setOnScrollChangeListener { _,_,y,_,_->state.speechScroll=y }
-        val who=catalog.contact(contact)
-        val dialog=Dialog(requireContext())
-        val panel=LinearLayout(requireContext()).apply {
-            orientation=LinearLayout.VERTICAL;setPadding(dp(18),dp(12),dp(18),dp(12))
-            setBackgroundColor(requireContext().getColor(R.color.background))
+        val next=p.optString("next")
+        requireView().findViewById<MaterialButton>(R.id.emergency_next).apply {
+            visibility=if(next.isBlank())View.GONE else View.VISIBLE;setOnClickListener{go(next)}
         }
-        panel.add(label(getString(R.string.emergency_large_speech),22f,true))
-        panel.addView(scroll,LinearLayout.LayoutParams(-1,0,1f))
-        panel.add(button(getString(R.string.emergency_dial_named,text(who,"name"),who.getString("phone"))) {
-            dial(who.getString("phone"))
-        }.apply {
-            minHeight=dp(54)
-            val urgent=contact in listOf("ambulance","fire","police")
-            backgroundTintList=ColorStateList.valueOf(requireContext().getColor(if(urgent)R.color.bad else R.color.brand))
-            setTextColor(requireContext().getColor(if(urgent)R.color.on_error else R.color.on_brand))
+        requireView().findViewById<View>(R.id.emergency_urgent_again).visibility=View.GONE
+    }
+    private fun spokenPlace():String=if(state.place.isBlank())"" else listOf(getString(R.string.emergency_campus_short),state.place,state.floor,state.entrance).filter(String::isNotBlank).joinToString(if(chinese)"，" else ", ")
+    private fun speech(contact:String):String {
+        val guide=catalog.data.getJSONObject("call_guides").getJSONObject(contact)
+        return listOf(
+            spokenPlace().takeIf{it.isNotBlank()}?.let{getString(R.string.emergency_call_location)+"\n"+it},
+            getString(R.string.emergency_call_incident)+"\n"+state.incident,
+            getString(R.string.emergency_call_others)+"\n"+tr(guide,if(contact=="fire" && guideId()=="drowning")"rescue_fields" else "fields")
+        ).filterNotNull().joinToString("\n\n")
+    }
+    private fun fullDialog(title:String):Pair<Dialog,LinearLayout>{
+        val dialog=Dialog(requireContext());val panel=column().apply{setPadding(dp(18),dp(12),dp(18),dp(12));keepScreenOn=true;setBackgroundColor(requireContext().getColor(R.color.background))}
+        panel.add(label(title,23f,true));dialog.setContentView(panel);return dialog to panel
+    }
+    private fun showFull(dialog:Dialog){dialog.show();dialog.window?.apply{
+        setBackgroundDrawable(android.graphics.drawable.ColorDrawable(requireContext().getColor(R.color.background)));decorView.setPadding(0,0,0,0)
+        setLayout(-1,-1)
+    }}
+    private fun largeSpeech(contactOverride:String?=null){
+        if(talk?.isShowing==true)return
+        val contact=contactOverride?:state.selectedContact.takeIf(String::isNotBlank)?:callId()?:return;state.speechContact=contact
+        val (dialog,panel)=fullDialog(getString(R.string.emergency_large_speech));talk=dialog
+        panel.add(button(getString(if(state.place.isBlank())R.string.emergency_pick_place else R.string.emergency_change_place),"emergency_edit_scene"){
+            dialog.setOnDismissListener(null);dialog.dismiss();talk=null;showAddress()
         })
-        val actions=LinearLayout(requireContext()).apply { orientation=LinearLayout.HORIZONTAL }
-        actions.addView(button(getString(R.string.emergency_return_reading)) { dialog.dismiss() },LinearLayout.LayoutParams(0,-2,1f))
-        actions.addView(button(getString(R.string.emergency_copy_speech)) { copy(speech(contact)) },LinearLayout.LayoutParams(0,-2,1f).apply { marginStart=dp(6) })
-        panel.add(actions)
-        dialog.setContentView(panel)
-        speechDialog=dialog
-        dialog.setOnDismissListener { state.speechContact="";state.speechScroll=0;speechDialog=null }
-        dialog.show()
-        dialog.window?.apply {
-            setBackgroundDrawable(android.graphics.drawable.ColorDrawable(requireContext().getColor(R.color.background)))
-            decorView.setPadding(0,0,0,0)
-            setLayout(android.view.WindowManager.LayoutParams.MATCH_PARENT,android.view.WindowManager.LayoutParams.MATCH_PARENT)
-        }
-        scroll.post { scroll.scrollTo(0,savedScroll) }
-    }
-
-    private fun showAddress() {
-        if (editor?.isShowing == true) return
-        state.editorOpen = true
-        val dialog = BottomSheetDialog(requireContext()); editor = dialog
-        val panel = LinearLayout(requireContext()).apply { orientation=LinearLayout.VERTICAL;setPadding(dp(18),dp(12),dp(18),dp(20)) }
-        panel.add(label(getString(R.string.emergency_location_title),22f,true))
-        editorStatus = label("",14f).apply { id=R.id.emergency_location_status }; panel.add(editorStatus!!)
-        suggestionButton = button(getString(R.string.emergency_use_suggestion),"emergency_use_suggestion") {
-            if (state.suggestion.isNotBlank() && currentFix()?.let(::pointKey)==state.suggestionPoint) {
-                bindingAddress=true; addressView?.setText(state.suggestion); bindingAddress=false
-                state.place=state.suggestion; state.acceptedPoint=state.suggestionPoint; renderLocation()
-            }
-        };panel.add(suggestionButton!!)
-        addressView=EditText(requireContext()).apply {
-            id=R.id.emergency_place;hint=getString(R.string.emergency_place_hint);setText(state.place)
-            minHeight=dp(48);textSize=16f;setTextColor(requireContext().getColor(R.color.ink))
-            setHintTextColor(requireContext().getColor(R.color.ink_muted));importantForAutofill=View.IMPORTANT_FOR_AUTOFILL_NO
-            doAfterTextChanged { state.place=it?.toString().orEmpty();if(!bindingAddress)state.acceptedPoint="";updateSpeech() }
-        };panel.add(addressView!!)
-        panel.add(button(getString(R.string.emergency_on_campus)) {
-            val campus=getString(R.string.emergency_campus_address)
-            val existing=state.place.trim()
-            addressView?.setText(if(existing.contains(campus))existing else listOf(campus,existing).filter(String::isNotBlank).joinToString("，"))
-            addressView?.requestFocus()
+        if(state.place.isNotBlank())panel.grid(listOf(
+            getString(R.string.emergency_change_floor) to {dialog.setOnDismissListener(null);dialog.dismiss();talk=null;showAddress("floor:0")},
+            getString(R.string.emergency_change_entrance) to {dialog.setOnDismissListener(null);dialog.dismiss();talk=null;showAddress("entrance:0")}
+        ))
+        val report=label(speech(contact),24f,true).apply{tag="emergency_large_report";id=R.id.emergency_speech}
+        val reading=ScrollView(requireContext()).apply{addView(report)}
+        val saved=state.speechScroll;reading.setOnScrollChangeListener{_,_,y,_,_->state.speechScroll=y}
+        panel.addView(reading,LinearLayout.LayoutParams(-1,0,1f))
+        panel.add(button(getString(R.string.emergency_call_guide_source),"emergency_call_guide_source"){
+            open(Intent(Intent.ACTION_VIEW,Uri.parse(catalog.data.getJSONObject("call_guides").getJSONObject(contact).getString("url"))))
         })
-        fun field(id: Int, hint: Int, value: String, update:(String)->Unit) = EditText(requireContext()).apply {
-            this.id=id;setHint(hint);setText(value);minHeight=dp(48);textSize=16f
-            setTextColor(requireContext().getColor(R.color.ink));setHintTextColor(requireContext().getColor(R.color.ink_muted))
-            importantForAutofill=View.IMPORTANT_FOR_AUTOFILL_NO;doAfterTextChanged { update(it?.toString().orEmpty());updateSpeech() }
-        }
-        panel.add(field(R.id.emergency_indoor,R.string.emergency_indoor_hint,state.indoor) { state.indoor=it })
-        panel.add(field(R.id.emergency_details,R.string.emergency_details_hint,state.details) { state.details=it })
-        panel.add(button(getString(R.string.emergency_copy_address),"emergency_copy_address") { readableAddress()?.let(::copy) })
-        panel.add(button(getString(R.string.emergency_share_helper),"emergency_share_helper") { shareHelper() })
-        panel.add(button(getString(R.string.emergency_open_map),"emergency_open_map") { openMap() })
-        panel.add(button(getString(R.string.emergency_retry_location),"emergency_locate") {
-            when {
-                !LocationProbe.enabled(requireContext()) -> open(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
-                needsPermissionSettings() -> open(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:${requireContext().packageName}")))
-                else -> { state.permissionRequested=false; locate(force=true) }
+        panel.add(callButton(contact,"emergency_script_call"))
+        val actions=column();actions.grid(listOf(getString(R.string.emergency_return_reading) to {dialog.dismiss()},getString(R.string.emergency_share_helper) to {shareHelper()}))
+        panel.add(actions);dialog.setOnDismissListener{state.speechContact="";state.speechScroll=0;talk=null}
+        showFull(dialog);reading.post{reading.scrollTo(0,saved)}
+    }
+    private fun showAddress(startRoute:String?=null){
+        if(picker?.isShowing==true)return
+        if(!state.editorOpen){state.pickerRoute="nearby";state.pickerHistory=arrayListOf()}
+        if(startRoute!=null)state.pickerRoute=startRoute
+        state.editorOpen=true
+        val dialog=ComponentDialog(requireContext());picker=dialog
+        val outer=column().apply{setPadding(dp(18),dp(10),dp(18),dp(12));setBackgroundColor(requireContext().getColor(R.color.background));keepScreenOn=true}
+        val scroll=ScrollView(requireContext());pickerContent=column();scroll.addView(pickerContent)
+        outer.addView(scroll,LinearLayout.LayoutParams(-1,0,1f))
+        outer.add(button(getString(R.string.emergency_use_place),"emergency_use_place"){dialog.dismiss()})
+        val contact=state.speechContact.ifBlank{callId().orEmpty()}
+        if(contact.isNotBlank())outer.add(callButton(contact))
+        outer.add(button(getString(R.string.emergency_previous),"emergency_picker_back"){pickerBack()})
+        dialog.setContentView(outer)
+        dialog.onBackPressedDispatcher.addCallback(object:OnBackPressedCallback(true){override fun handleOnBackPressed(){pickerBack()}})
+        dialog.setOnDismissListener{state.editorOpen=false;picker=null;pickerContent=null;if(state.speechContact.isNotBlank() && isAdded)view?.post{
+            largeSpeech(state.speechContact)
+            if(state.shareAfterPlace && state.place.isNotBlank()){state.shareAfterPlace=false;shareHelper()} else state.shareAfterPlace=false
+        }}
+        showFull(dialog);renderPicker()
+    }
+    private fun pickRoute(route:String){state.pickerHistory=ArrayList(state.pickerHistory+state.pickerRoute);state.pickerRoute=route;renderPicker()}
+    private fun pickerBack(){if(state.pickerHistory.isEmpty())picker?.dismiss() else {state.pickerRoute=state.pickerHistory.last();state.pickerHistory=ArrayList(state.pickerHistory.dropLast(1));renderPicker()}}
+    private fun choosePlace(p:EmergencyPlaces.Place){
+        if(state.placeId!=p.id){state.floor="";state.entrance=""}
+        state.placeId=p.id;state.place=p.name(chinese);picker?.dismiss()
+    }
+    private fun renderPicker(){
+        val content=pickerContent?:return;content.removeAllViews()
+        content.add(label(getString(R.string.emergency_incident_place),25f,true))
+        if(state.place.isNotBlank())content.add(label(spokenPlace(),17f,true).apply{tag="emergency_selected_place"})
+        val route=state.pickerRoute
+        picker?.findViewById<View>(android.R.id.content)?.findViewWithTag<View>("emergency_use_place")?.visibility=
+            if(route=="nearby" && state.place.isNotBlank())View.VISIBLE else View.GONE
+        when{
+            route=="nearby"->{
+                val nearby=places.nearby(currentFix()).take(3)
+                if(nearby.isNotEmpty()){
+                    content.add(label(getString(R.string.emergency_nearby_places),16f))
+                    nearby.forEach{p->val metres=p.metres(currentFix()!!.latitude,currentFix()!!.longitude)
+                        content.add(button("${p.name(chinese)}  ${metres}m","emergency_place_${p.id}"){choosePlace(p)})}
+                }
+                content.add(button(getString(R.string.emergency_other_places),"emergency_place_groups"){pickRoute("groups:0")})
+                if(nearby.isEmpty()){
+                content.add(button(getString(R.string.emergency_campus_outdoors),"emergency_place_outdoors"){
+                    state.place=getString(R.string.emergency_outdoors);state.placeId="outdoors";state.floor="";state.entrance="";picker?.dismiss()
+                })
+                }
+                if(currentFix()!=null)content.add(button(getString(R.string.emergency_share_phone_point),"emergency_share_point"){sharePhonePoint()})
+                if(nearby.isEmpty()){
+                content.add(button(getString(R.string.emergency_retry_location),"emergency_locate"){
+                    if(!LocationProbe.enabled(requireContext()))open(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
+                    else if(!LocationProbe.granted(requireContext()) && state.permissionRequested && !shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_COARSE_LOCATION))
+                        open(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:${requireContext().packageName}")))
+                    else {state.permissionRequested=false;locate(true,true)}
+                })
+                }
             }
-        })
-        panel.add(button(getString(R.string.emergency_return_reading)) { dialog.dismiss() })
-        dialog.setContentView(ScrollView(requireContext()).apply { addView(panel) })
-        dialog.setOnDismissListener {
-            if (activity?.isChangingConfigurations != true) state.editorOpen=false
-            editor=null;editorStatus=null;suggestionButton=null;addressView=null;updateSpeech()
-        }
-        dialog.show();renderLocation()
-    }
-
-    private fun updateSpeech() { if (isAdded) speechView?.text=speech() }
-    private fun readableAddress(): String? {
-        val value=spokenPlace()
-        if(value.isNotBlank())return value
-        addressView?.apply { error=getString(R.string.emergency_enter_place);requestFocus() }
-        return null
-    }
-    private fun usablePoint(): Location? = currentFix()?.takeIf { state.acceptedPoint.isNotBlank() && state.acceptedPoint==pointKey(it) }
-    private fun shareHelper() {
-        val place=readableAddress() ?: return
-        val fix=usablePoint()
-        val link=if(state.place.isNotBlank() || fix!=null)EmergencyActions.browserMap(state.place,fix?.latitude,fix?.longitude).data.toString() else ""
-        val incident=state.incident
-        val value=listOf(place,incident,state.details.trim(),if(link.isBlank())"" else getString(if(fix==null)R.string.emergency_map_search_label else R.string.emergency_map_pin_label),link).filter(String::isNotBlank).joinToString("\n")
-        open(Intent.createChooser(EmergencyActions.share(value),getString(R.string.emergency_share_helper)))
-    }
-    private fun openMap() {
-        val fix=if(state.place.isBlank())currentFix() else usablePoint()
-        if(fix==null && state.place.isBlank()) {
-            addressView?.apply { error=getString(R.string.emergency_map_needs_place);requestFocus() };return
-        }
-        // Explicit WGS84 on a map supporting this coordinate system; manual corrections use search.
-        open(EmergencyActions.browserMap(state.place,fix?.latitude,fix?.longitude))
-    }
-
-    private fun pointKey(fix: Location) = "${fix.latitude},${fix.longitude},${fix.elapsedRealtimeNanos}"
-    private fun currentFix() = state.location.value?.takeIf {
-        LocationProbe.enabled(requireContext()) && LocationProbe.granted(requireContext()) && LocationProbe.fresh(it) &&
-            it.latitude.isFinite() && it.longitude.isFinite() && it.latitude in -90.0..90.0 && it.longitude in -180.0..180.0
-    }
-    private fun geocode(fix: Location) {
-        val key=pointKey(fix)
-        if (state.geocodingPoint==key || state.suggestionPoint==key || !Geocoder.isPresent())return
-        state.geocodingPoint=key
-        val context=requireContext().applicationContext;val locale=resources.configuration.locales[0]
-        requireActivity().lifecycleScope.launch {
-            val address=withContext(Dispatchers.IO) { withTimeoutOrNull(8_000) {
-                runCatching { @Suppress("DEPRECATION") Geocoder(context,locale).getFromLocation(fix.latitude,fix.longitude,1)?.firstOrNull()?.getAddressLine(0) }.getOrNull()
-            } }
-            if (state.location.value?.let(::pointKey)==key && !address.isNullOrBlank()) {
-                state.suggestion=address;state.suggestionPoint=key
+            route.startsWith("groups:")->{
+                val groups=listOf("dorm" to R.string.emergency_group_dorm,"lychee" to R.string.emergency_group_lychee,"hui" to R.string.emergency_group_hui,"joy" to R.string.emergency_group_joy,"study" to R.string.emergency_group_study,"gates" to R.string.emergency_group_gates,"housing" to R.string.emergency_group_housing)
+                val n=route.substringAfter(':').toInt()
+                groups.drop(n*5).take(5).forEach{(id,title)->content.add(button(getString(title),"emergency_place_group_$id"){
+                    pickRoute(if(places.group(id).size>10 && id=="dorm")"ranges:$id" else "places:$id:0")
+                })}
+                if((n+1)*5<groups.size)content.add(button(getString(R.string.emergency_more)){pickRoute("groups:${n+1}")})
             }
-            state.geocodingPoint=""
-            if(isAdded)renderLocation()
+            route.startsWith("ranges:")->{
+                val group=route.substringAfter(':');val rows=places.group(group)
+                rows.chunked(6).forEachIndexed { n,chunk->
+                    val first=Regex("\\d+").find(chunk.first().zh)?.value.orEmpty()
+                    val last=Regex("\\d+").find(chunk.last().zh)?.value.orEmpty()
+                    content.add(button(if(chinese)"${first}—${last}栋" else "Blocks $first–$last"){pickRoute("range:$group:$n")})
+                }
+            }
+            route.startsWith("range:")->{
+                val bits=route.split(':');places.group(bits[1]).drop(bits[2].toInt()*6).take(6).forEach{p->
+                    content.add(button(p.name(chinese),"emergency_place_${p.id}"){choosePlace(p)})
+                }
+            }
+            route.startsWith("places:")->{
+                val bits=route.split(':');val group=bits[1];val page=bits[2].toInt();val rows=places.group(group)
+                rows.drop(page*5).take(5).forEach{p->content.add(button(p.name(chinese),"emergency_place_${p.id}"){choosePlace(p)})}
+                if((page+1)*5<rows.size)content.add(button(getString(R.string.emergency_more),"emergency_more_places"){pickRoute("places:$group:${page+1}")})
+            }
+            route.startsWith("floor:")->{
+                content.add(label(getString(R.string.emergency_which_floor),22f,true));val n=route.substringAfter(':').toInt()
+                content.grid((n*5+1..n*5+5).map{f->getString(R.string.emergency_floor,f) to {state.floor=getString(R.string.emergency_floor,f);picker?.dismiss()}},3)
+                content.add(button(getString(R.string.emergency_more_floors)){pickRoute("floor:${n+1}")})
+            }
+            route.startsWith("entrance:")->{
+                content.add(label(getString(R.string.emergency_choose_landmark),22f,true))
+                val all=listOf(R.string.emergency_entrance_main,R.string.emergency_entrance_east,R.string.emergency_entrance_west,R.string.emergency_entrance_south,R.string.emergency_entrance_north,R.string.emergency_lift,R.string.emergency_stairs,R.string.emergency_corridor)
+                val n=route.substringAfter(':').toInt()
+                content.grid(all.drop(n*5).take(5).map { id->getString(id) to {state.entrance=getString(id);picker?.dismiss()} })
+                if((n+1)*5<all.size)content.add(button(getString(R.string.emergency_more)){pickRoute("entrance:${n+1}")})
+            }
         }
     }
-    private fun locate(allowPermission: Boolean=true,force:Boolean=false) {
+    private fun shareHelper(){
+        val p=places.find(state.placeId);val fix=currentFix()
+        if(state.place.isBlank() && fix==null){
+            state.shareAfterPlace=true;talk?.setOnDismissListener(null);talk?.dismiss();talk=null;showAddress();return
+        }
+        val description=spokenPlace().ifBlank{getString(R.string.emergency_phone_point)}
+        val location=if(p!=null)EmergencyActions.browserMap(getString(R.string.emergency_campus_address)+state.place,null,null)
+            else EmergencyActions.browserMap(description,fix?.latitude,fix?.longitude)
+        open(Intent.createChooser(EmergencyActions.share(listOf(description,state.incident,location.data.toString()).filter(String::isNotBlank).joinToString("\n")),getString(R.string.emergency_share_helper)))
+    }
+    private fun sharePhonePoint(){
+        val fix=currentFix();if(fix==null){Toast.makeText(requireContext(),R.string.emergency_locating,Toast.LENGTH_SHORT).show();locate(true,true);return}
+        val link=EmergencyActions.browserMap(getString(R.string.emergency_phone_point),fix.latitude,fix.longitude).data.toString()
+        open(Intent.createChooser(EmergencyActions.share(getString(R.string.emergency_phone_point)+"\n"+link),getString(R.string.emergency_share_helper)))
+    }
+    private fun driverMessage(){
+        val(dialog,panel)=fullDialog(getString(R.string.emergency_show_driver));panel.addView(label(getString(R.string.emergency_driver_message),29f,true),LinearLayout.LayoutParams(-1,0,1f))
+        panel.add(button(getString(R.string.emergency_return_reading)){dialog.dismiss()});showFull(dialog)
+    }
+    private fun helperContact(action:JSONObject,contact:String){
+        val(dialog,panel)=fullDialog(tr(action,"label"));val c=catalog.contact(contact)
+        panel.addView(label(tr(c,"name")+"\n"+c.getString("phone"),32f,true),LinearLayout.LayoutParams(-1,0,1f))
+        panel.add(button(getString(R.string.emergency_return_reading)){dialog.dismiss()});showFull(dialog)
+    }
+    private fun currentFix()=state.location.value?.takeIf{LocationProbe.granted(requireContext()) && LocationProbe.enabled(requireContext()) && LocationProbe.fresh(it) && it.latitude.isFinite() && it.longitude.isFinite()}
+    private fun locate(allowPermission:Boolean=true,force:Boolean=false){
         val context=requireContext().applicationContext
-        if(!LocationProbe.enabled(context)) { state.location.value=null;state.status.value=R.string.emergency_location_off;return }
-        if(!LocationProbe.granted(context)) {
-            state.location.value=null;state.status.value=R.string.emergency_location_denied
-            if(allowPermission && !state.permissionRequested) { state.permissionRequested=true;permission.launch(LocationProbe.permissions) }
-            return
-        }
+        if(!LocationProbe.enabled(context)){state.location.value=null;state.status.value=R.string.emergency_location_off;return}
+        if(!LocationProbe.granted(context)){state.location.value=null;state.status.value=R.string.emergency_location_denied
+            if(allowPermission && !state.permissionRequested){state.permissionRequested=true;permission.launch(LocationProbe.permissions)};return}
         if(state.locating || !force && currentFix()!=null)return
         state.locating=true;state.status.value=R.string.emergency_locating
-        requireActivity().lifecycleScope.launch {
-            try { state.location.value=LocationProbe.current(context);state.status.value=if(state.location.value==null)R.string.emergency_location_missing else R.string.emergency_location_ready }
-            finally { state.locating=false }
-        }
+        requireActivity().lifecycleScope.launch{try{state.location.value=LocationProbe.current(context);state.status.value=if(state.location.value==null)R.string.emergency_location_missing else R.string.emergency_location_ready}finally{state.locating=false}}
     }
-    private fun needsPermissionSettings() = !LocationProbe.granted(requireContext()) && state.permissionRequested &&
-        !shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_COARSE_LOCATION)
-    private fun renderLocation() {
-        if(!isAdded || !::state.isInitialized)return
-        val fix=currentFix()
-        val suggestion=state.suggestion.takeIf { fix?.let(::pointKey)==state.suggestionPoint }
-        val status=when {
-            !suggestion.isNullOrBlank() -> getString(R.string.emergency_suggested_address,suggestion)
-            fix!=null -> getString(R.string.emergency_fix_without_address)
-            else -> getString(state.status.value ?: R.string.emergency_location_missing)
-        }
-        editorStatus?.text=status+if(fix?.hasAccuracy()==true)"\n"+getString(R.string.emergency_location_accuracy,fix.accuracy.toInt()) else ""
-        suggestionButton?.visibility=if(suggestion.isNullOrBlank())View.GONE else View.VISIBLE
-        updateSpeech()
+    private fun directCalls(){
+        val panel=column();catalog.contacts.forEach{c->panel.add(button("${tr(c,"name")}  ${c.getString("phone")}"){dial(c.getString("phone"))})}
+        calls=AlertDialog.Builder(requireContext()).setTitle(R.string.emergency_direct_calls).setView(ScrollView(requireContext()).apply{addView(panel)}).setNegativeButton(android.R.string.cancel,null).create().apply{show()}
     }
-
-    private fun directCalls() {
-        if(callsDialog?.isShowing==true)return
-        state.callsOpen=true
-        val ids=listOf("ambulance","fire","police","campus_dispatch","security","campus_service","campus_medical")
-        val panel=LinearLayout(requireContext()).apply { orientation=LinearLayout.VERTICAL;setPadding(dp(16),0,dp(16),0) }
-        ids.forEach { id -> val who=catalog.contact(id)
-            panel.add(button("${text(who,"name")}  ${who.getString("phone")}") { dial(who.getString("phone")) })
-        }
-        callsDialog=AlertDialog.Builder(requireContext()).setTitle(R.string.emergency_direct_calls)
-            .setView(ScrollView(requireContext()).apply { addView(panel) }).setNegativeButton(android.R.string.cancel,null).create().apply {
-                setOnDismissListener { state.callsOpen=false;callsDialog=null };show()
-            }
-    }
-    private fun resourceButton(content: LinearLayout,id:String) {
-        val item=catalog.resource(id)
-        content.add(button(text(item,"title"),"emergency_resource_$id") {
-            rememberScroll()
-            parentFragmentManager.beginTransaction().replace(R.id.service_container,EmergencyMapFragment().apply { arguments=Bundle().apply { putString("map",id) } })
-                .addToBackStack("emergency/map/$id").commit()
+    private fun resourceButton(content:LinearLayout,id:String){val r=catalog.resource(id)
+        content.add(button(tr(r,"title"),"emergency_resource_$id"){
+            rememberScroll();parentFragmentManager.beginTransaction().replace(R.id.service_container,EmergencyMapFragment().apply{arguments=Bundle().apply{putString("map",id)}}).addToBackStack("emergency/map/$id").commit()
         })
     }
-    private fun sources(content:LinearLayout) {
-        content.add(label(getString(R.string.emergency_sources),24f,true))
-        content.add(label(getString(R.string.emergency_source_details,catalog.data.getString("checked_on")),14f))
-        listOf("aed","first_aid").forEach { resourceButton(content,it) }
-        catalog.sources.forEach { item ->
-            content.add(button(item.getString("title")+item.optString("updated").let { if(it.isBlank())"" else " · $it" }) { open(Intent(Intent.ACTION_VIEW,Uri.parse(item.getString("url")))) })
-        }
-        content.add(button(getString(R.string.emergency_previous)) { requireActivity().onBackPressedDispatcher.onBackPressed() })
+    private fun sources(content:LinearLayout){
+        content.add(label(getString(R.string.emergency_sources),24f,true));content.add(label(getString(R.string.emergency_source_details,catalog.data.getString("checked_on")),15f))
+        listOf("aed","first_aid").forEach{resourceButton(content,it)}
+        catalog.sources.forEach{r->content.add(button(r.getString("title")){open(Intent(Intent.ACTION_VIEW,Uri.parse(r.getString("url"))))})}
+        content.add(button(getString(R.string.emergency_previous)){requireActivity().onBackPressedDispatcher.onBackPressed()})
     }
-    private fun dial(phone:String) {
-        rememberScroll()
-        if(!open(EmergencyActions.dial(phone),true))AlertDialog.Builder(requireContext()).setTitle(R.string.emergency_no_dialer)
-            .setMessage(phone).setPositiveButton(R.string.emergency_copy_number) { _,_->copy(phone) }.setNegativeButton(android.R.string.cancel,null).show()
-    }
-    private fun copy(value:String) {
-        requireContext().getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(getString(R.string.service_emergency),value))
-        Toast.makeText(requireContext(),R.string.emergency_copied,Toast.LENGTH_SHORT).show()
-    }
-    private fun open(intent:Intent,quiet:Boolean=false):Boolean = try { startActivity(intent);true }
-        catch (_:ActivityNotFoundException) { if(!quiet)Toast.makeText(requireContext(),R.string.emergency_no_handler,Toast.LENGTH_SHORT).show();false }
-        catch (_:SecurityException) { if(!quiet)Toast.makeText(requireContext(),R.string.emergency_no_handler,Toast.LENGTH_SHORT).show();false }
+    private fun dial(phone:String){rememberScroll();if(!open(EmergencyActions.dial(phone),true))AlertDialog.Builder(requireContext()).setTitle(R.string.emergency_no_dialer).setMessage(phone).setPositiveButton(android.R.string.ok,null).show()}
+    private fun open(intent:Intent,quiet:Boolean=false):Boolean=try{startActivity(intent);true}catch(_:ActivityNotFoundException){if(!quiet)Toast.makeText(requireContext(),R.string.emergency_no_handler,Toast.LENGTH_SHORT).show();false}catch(_:SecurityException){false}
 }

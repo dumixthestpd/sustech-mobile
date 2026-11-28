@@ -25,17 +25,15 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 ## Testing
 
-Use `-e suite emergency` with the native runner for five categories, all29 situations/88 reading pages,
-exact decision/back history and observation-aware reports, automatic location attempt, intercepted
-dial/map/share actions, readable address/floor-only sharing, enlarged script recreation, search
-restoration and offline maps. The native map check samples the painted old-phone mask and verifies
-one-thumb zoom. It never
-connects calls or sends messages. Inspect and remove `files/emergency-check` captures afterwards.
-Exercise actual Android location permission denial/retry, disabled system location and a controlled
-test-provider fix separately, restoring original state. Inspect the compact Services grid and the
-Emergency screens at phone width in light/dark themes and font1.3. The required platform permission
-dialog is the only initial consent step; no app explanation or network request may gate guidance.
-Check shared asset parity with `tools/sync_emergency.py --source <survival-checkout> --check`.
+Use `-e suite emergency` with the native runner. It exercises a lone caller with uncertain
+breathing, immediate120, a trapped119 caller, snake bite, tap-only nearest dorm/floor/entrance
+selection, official call-source links, sharing, recreation, optional bus help and every reading
+transition. It checks the eight-action limit and absence of text inputs, masks old printed map
+phones in actual pixels, and checks one-thumb zoom. All calls/messages are intercepted.
+Inspect390dp portrait light/dark and font1.3; use actual taps to check reach and the absence of a
+keyboard. Test location denial/off separately and restore original permissions/settings.
+Emergency is Mobile-only: run `python tools/check_emergency.py` and
+`python tools/test_emergency_data.py`; no Survival checkout or synchronization is required.
 
 No campus network needed — print flows run against a local mock that speaks the same wire format
 (including the RSA login):

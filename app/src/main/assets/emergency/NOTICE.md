@@ -23,3 +23,8 @@ This separate data license does not change the application/package code license.
 The reading display masks obsolete printed phone blocks using the catalog image coordinates; the
 source JPEGs and their hashes remain unchanged. Map geometry, logos, author credits and attribution
 remain visible. Current call actions come from the source-attributed contact catalog, not the poster.
+
+Offline campus building/gate points are adapted from the SUSTech campus transit GeoJSON
+(sustech_bldg.json, sustech_gate.json); stop groups come from buseta.sustcra.com/stops.
+Exact source URLs and collection date are recorded in places.json. These are selectable place
+references, not an emergency dispatch, shelter inventory or equipment-availability service.

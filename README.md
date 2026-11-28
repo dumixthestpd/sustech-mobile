@@ -4,9 +4,9 @@ A clean Android app for SUSTech campus services. Anywhere, anytime.
 
 ## Features
 
-- **Emergency** — 29 offline situations with one-action reading pages, reversible decisions and
-  observation-aware call scripts. Includes snake bites, dorm/property and lab incidents; contextual
-  calls, automatic foreground location, readable building/floor reports and map sharing.
+- **Emergency** — short action cards with at most eight choices, immediate contextual calling and
+  a separate official call checklist. Offline campus building/floor/entrance selection uses buttons,
+  with nearby places ranked by location; no typing is needed. Includes optional campus-bus help.
 
 - **Printing** (`pms`) — 联创 cloud print: upload with all five options, queue + delete, scans, usage report, stations
 - **Courses & grades** (`tis`) — this week's timetable on its real period grid, enrolled courses, grades + GPA, exams
@@ -118,15 +118,13 @@ Emergency help is available from the top-bar shield, the first Services card, th
 and configurable shortcut widgets, without a saved account or campus connection. Entering starts
 foreground location immediately; only Android's required permission dialog is shown. Calls and
 instructions never wait for GPS. If permissions, the location switch or a current fix are unavailable,
-building/floor/room text remains usable. Dial actions open the system dialer; they never place a call
+offline building selection and optional floor/entrance buttons remain usable. Dial actions open the system dialer; they never place a call
 automatically. Sharing opens Android's chooser and does not send anything until the user chooses.
 
-The emergency dataset is maintained and tested first in Survival, then copied with
-`tools/sync_emergency.py --source <survival-checkout>`; `--check` verifies exact parity. It includes
-source/date records, official supplementary references and two unmodified historical rescue-team maps.
-The reading view hides obsolete printed telephone blocks and provides one-thumb zoom. The maps
-do not represent live equipment availability or nearest-device routing. Attribution and the
-separate CC BY-SA 4.0 data license are available under Sources and in
+Emergency data is owned by this Android project. Validate short cards, the eight-choice limit,
+phone actions, official call-guide sources, campus points and historical map masks with
+`python tools/check_emergency.py` and `python tools/test_emergency_data.py`.
+Original map attribution and CC BY-SA4.0 data licensing remain in
 [`app/src/main/assets/emergency/NOTICE.md`](app/src/main/assets/emergency/NOTICE.md).
 
 ## Build and test

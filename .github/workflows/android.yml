@@ -27,6 +27,8 @@ jobs:
         with:
           gradle-version: 8.7
       - name: Run unit tests
+        run: python3 tools/check_emergency.py && python3 tools/test_emergency_data.py
+      - name: Run Android unit tests
         run: ./gradlew testDebugUnitTest --no-daemon
       - name: Build debug APK
         run: ./gradlew assembleDebug --no-daemon
