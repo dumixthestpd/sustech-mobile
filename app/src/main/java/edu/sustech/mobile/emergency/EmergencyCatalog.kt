@@ -14,12 +14,28 @@ class EmergencyCatalog private constructor(val data: JSONObject) {
 
     init {
         require(data.getInt("schema") == 1)
-        require(categories.map { it.getString("id") }.toSet() == setOf("aid", "fire", "police", "disaster"))
+        require(categories.map { it.getString("id") }.toSet().containsAll(setOf("aid", "fire", "police", "disaster", "campus")))
+        require(data.getInt("flow_schema") == 1)
     }
 
     fun guide(id: String) = situations.first { it.getString("id") == id }
     fun contact(id: String) = contacts.first { it.getString("id") == id }
     fun resource(id: String) = resources.first { it.getString("id") == id }
+    fun pages(id: String) = guide(id).getJSONArray("flow").rows()
+    fun page(target: String): JSONObject {
+        val (guide, page) = target.split('#', limit = 2)
+        return pages(guide).first { it.getString("id") == page }
+    }
+    fun start(id: String) = "$id#${pages(id).first().getString("id")}"
+    fun speech(context: Context, id: String, contact: String, place: String, details: String, incident: String = ""): String {
+        val templates = data.getJSONObject("speech")
+        val location = if (place.isBlank()) text(context, templates, "unknown_location")
+            else text(context, templates, "known_location").replace("{place}", place.trim())
+        return text(context, templates, contact)
+            .replace("{location}", location)
+            .replace("{incident}", incident.ifBlank { text(context, guide(id), "incident") })
+            .replace("{details}", details.trim().ifEmpty { text(context, templates, "unknown_details") })
+    }
 
     companion object {
         fun load(context: Context) = EmergencyCatalog(JSONObject(context.assets.open("emergency/catalog.json").bufferedReader().use { it.readText() }))

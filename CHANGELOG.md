@@ -2,6 +2,12 @@
 
 ## Unreleased — 0.3.32-dev
 
+- Rebuild Emergency as paginated reading for 29 situations and 19 handbook topics. Keep exact
+  Previous/Back history, observation-specific spoken reports and the enlarged report when dialing.
+  Separate emergency calls, campus coordination, dorm/property faults and snake sightings/bites.
+  Copy readable addresses; share confirmed map pins or labelled text search, never bare coordinates
+  in place of an address. Partial indoor clues remain usable without inventing a building.
+
 - Compact Services into shorter cards with inline icons, shorter summaries and status only when useful.
 - Add offline Emergency help for first aid, fire, police and natural disasters, backed by Survival's
   shared source-attributed dataset. Start foreground location on entry without an extra app consent

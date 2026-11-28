@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
  <string name="service_emergency">Экстренная помощь</string>
  <string name="service_emergency_summary">Первая помощь, пожар, полиция, бедствия</string>
@@ -8,8 +8,8 @@
  <string name="emergency_location_denied">Нет доступа к геолокации. Указать корпус и этаж.</string>
  <string name="emergency_location_missing">Нет текущих координат. Указать корпус и этаж.</string>
  <string name="emergency_location_ready">Местоположение определено</string>
- <string name="emergency_place_hint">Корпус, этаж, комната или вход</string>
- <string name="emergency_enter_place">Указать корпус, этаж или ориентир</string>
+ <string name="emergency_place_hint">Здание, улица, магазин или ориентир</string>
+ <string name="emergency_enter_place">Укажите здание или ориентир, а не только координаты</string>
  <string name="emergency_retry_location">Обновить позицию</string>
  <string name="emergency_enable_location">Включить геолокацию</string>
  <string name="emergency_permission_settings">Доступ к геолокации</string>
@@ -26,6 +26,38 @@
  <string name="emergency_no_handler">Нет приложения для этого действия</string>
  <string name="emergency_sources">Источники и авторы карт</string>
  <string name="emergency_community">Источник сообщества</string>
- <string name="emergency_source_details">Источники проверены: %1$s. Номера для материкового Китая. Страница SUSTech Online обновлена в 2022 году; контакты кампуса приведены по указанным документам университета. Исторические карты — SUSTech Emergency Rescue Team. Данные и карты: CC BY-SA 4.0.</string>
- <string name="emergency_map_history">Историческая карта · Проверить на месте · Масштаб двумя пальцами</string>
+ <string name="emergency_source_details">Источники проверены: %1$s. Роли служб сверены с материалами университета, Красного Креста и экстренных служб. Старые сведения не гарантируют круглосуточный приём. Карты исторические; оборудование проверяйте на месте. Новые страницы на китайском/английском; при отсутствии русского текста используется английский. Сохранены источники и CC BY-SA4.0.</string>
+ <string name="emergency_map_history">Историческая карта; старые телефоны скрыты. Проверьте оборудование на месте.</string>
+ <string name="emergency_choose_situation">Что случилось?</string>
+ <string name="emergency_search">Поиск: змея, ожог, общежитие…</string>
+ <string name="emergency_direct_calls">Позвонить за помощью</string>
+ <string name="emergency_previous">Назад</string>
+ <string name="emergency_next">Далее</string>
+ <string name="emergency_other_situation">Другая ситуация</string>
+ <string name="emergency_step_number">Шаг %1$d</string>
+ <string name="emergency_dial_named">Позвонить: %1$s · %2$s</string>
+ <string name="emergency_say_this">Скажите при звонке</string>
+ <string name="emergency_copy_speech">Скопировать текст</string>
+ <string name="emergency_large_speech">Читать при звонке</string>
+ <string name="emergency_edit_scene">Указать место и детали</string>
+ <string name="emergency_return_reading">Вернуться к инструкции</string>
+ <string name="emergency_use_suggestion">Использовать адрес и добавить этаж</string>
+ <string name="emergency_indoor_hint">Этаж, комната, вход или ориентир</string>
+ <string name="emergency_details_hint">Подтверждённые детали (необязательно)</string>
+ <string name="emergency_copy_address">Скопировать адрес</string>
+ <string name="emergency_share_helper">Поделиться с помощником</string>
+ <string name="emergency_map_search_label">Поиск по адресу, проверьте результат:</string>
+ <string name="emergency_map_pin_label">Точка на карте (этаж и вход указаны текстом):</string>
+ <string name="emergency_suggested_address">Примерный адрес, проверьте:
+%1$s</string>
+ <string name="emergency_fix_without_address">Точка есть, адрес не определён. Укажите здание или ориентир.</string>
+ <string name="emergency_call_return_note">Вернитесь сюда, чтобы читать во время звонка. Отвечайте диспетчеру и не завершайте звонок первыми.</string>
+ <string name="emergency_building_unknown">Здание пока неизвестно; видимый ориентир: %1$s</string>
+ <string name="emergency_map_needs_place">Укажите здание, улицу или ориентир для поиска на карте.</string>
+ <string name="emergency_on_campus">Я в кампусе SUSTech</string>
+ <string name="emergency_campus_address">Southern University of Science and Technology, 1088 Xueyuan Avenue, Nanshan, Shenzhen</string>
+ <string name="emergency_location_accuracy">Погрешность геолокации телефона: около %1$d м.</string>
+ <string name="emergency_map_zoom_in">+ Увеличить</string>
+ <string name="emergency_map_zoom_out">− Уменьшить</string>
+ <string name="emergency_observation">Наблюдение: %1$s</string>
 </resources>

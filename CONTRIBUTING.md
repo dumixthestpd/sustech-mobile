@@ -25,9 +25,11 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 ## Testing
 
-Use `-e suite emergency` with the native runner for the four categories, all ten three-step guides,
-real navigation/back behavior, automatic location attempt, dial/map/share intent interception,
-manual indoor details, expired-coordinate exclusion and offline image assets/viewer. It never
+Use `-e suite emergency` with the native runner for five categories, all29 situations/88 reading pages,
+exact decision/back history and observation-aware reports, automatic location attempt, intercepted
+dial/map/share actions, readable address/floor-only sharing, enlarged script recreation, search
+restoration and offline maps. The native map check samples the painted old-phone mask and verifies
+one-thumb zoom. It never
 connects calls or sends messages. Inspect and remove `files/emergency-check` captures afterwards.
 Exercise actual Android location permission denial/retry, disabled system location and a controlled
 test-provider fix separately, restoring original state. Inspect the compact Services grid and the

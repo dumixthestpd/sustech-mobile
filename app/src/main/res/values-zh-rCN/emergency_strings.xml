@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
  <string name="service_emergency">紧急求助</string>
  <string name="service_emergency_summary">急救、火灾、警情、灾害</string>
@@ -8,8 +8,8 @@
  <string name="emergency_location_denied">无法获取定位权限，可填写楼栋和楼层。</string>
  <string name="emergency_location_missing">暂未获取位置，可填写楼栋和楼层。</string>
  <string name="emergency_location_ready">已获取位置</string>
- <string name="emergency_place_hint">楼栋、楼层、房间或入口</string>
- <string name="emergency_enter_place">填写楼栋、楼层或附近地标</string>
+ <string name="emergency_place_hint">能看到的楼栋、街道、店名或地标</string>
+ <string name="emergency_enter_place">先写下能看到的楼栋或标志，不能只复制坐标</string>
  <string name="emergency_retry_location">重新定位</string>
  <string name="emergency_enable_location">开启系统定位</string>
  <string name="emergency_permission_settings">定位权限设置</string>
@@ -26,6 +26,38 @@
  <string name="emergency_no_handler">没有可打开此操作的应用</string>
  <string name="emergency_sources">资料来源与地图署名</string>
  <string name="emergency_community">社区资料</string>
- <string name="emergency_source_details">资料核对：%1$s。电话适用于中国大陆。南科手册标注更新于2022年；校内辅助电话来自所列校方文件。两张历史地图保留南科大应急救援队原始署名，数据与地图采用CC BY-SA 4.0许可。</string>
- <string name="emergency_map_history">历史分布图 · 向现场人员核对设备 · 双指缩放</string>
+ <string name="emergency_source_details">资料核对：%1$s。新流程优先核对校方、红十字会和急救机构资料；电话用途按情景区分。校社康旧文件不代表当前24小时接诊。两张地图是历史参考，设备情况需现场确认。新阅读页提供中英文，俄文缺译时回退英语。资料与地图保留来源和CC BY-SA 4.0署名。</string>
+ <string name="emergency_map_history">历史地图，旧电话已隐藏；设备以现场为准。</string>
+ <string name="emergency_choose_situation">发生了什么？</string>
+ <string name="emergency_search">搜索：蛇、烫伤、宿舍…</string>
+ <string name="emergency_direct_calls">直接拨打求助电话</string>
+ <string name="emergency_previous">上一步</string>
+ <string name="emergency_next">下一步</string>
+ <string name="emergency_other_situation">选择其他情景</string>
+ <string name="emergency_step_number">第%1$d步</string>
+ <string name="emergency_dial_named">拨打%1$s · %2$s</string>
+ <string name="emergency_say_this">通话时这样说</string>
+ <string name="emergency_copy_speech">复制话术</string>
+ <string name="emergency_large_speech">通话时照读</string>
+ <string name="emergency_edit_scene">补充现场位置与情况</string>
+ <string name="emergency_return_reading">返回指引</string>
+ <string name="emergency_use_suggestion">采用这个附近地址，再补充楼层</string>
+ <string name="emergency_indoor_hint">补充：楼层、房间、入口或明显标志</string>
+ <string name="emergency_details_hint">已确认的现场情况（可留空）</string>
+ <string name="emergency_copy_address">复制可读地址</string>
+ <string name="emergency_share_helper">分享给来帮忙的人</string>
+ <string name="emergency_map_search_label">地图按文字搜索，接收方需核对：</string>
+ <string name="emergency_map_pin_label">地图定位点（楼层/入口以文字为准）：</string>
+ <string name="emergency_suggested_address">手机识别的附近地址，需核对：
+%1$s</string>
+ <string name="emergency_fix_without_address">已取得地图点，尚未识别可读地址。可填写眼前的楼栋或标志。</string>
+ <string name="emergency_call_return_note">拨号后可切回本页照读；按接线员询问回答，不先挂断。</string>
+ <string name="emergency_building_unknown">楼栋尚不清楚，目前能看到：%1$s</string>
+ <string name="emergency_map_needs_place">填写楼栋、街道或地标后可搜索地图。</string>
+ <string name="emergency_on_campus">我在南科大校内</string>
+ <string name="emergency_campus_address">广东省深圳市南山区学苑大道1088号南方科技大学</string>
+ <string name="emergency_location_accuracy">手机定位误差约%1$d米。</string>
+ <string name="emergency_map_zoom_in">＋ 放大地图</string>
+ <string name="emergency_map_zoom_out">－ 缩小地图</string>
+ <string name="emergency_observation">当前观察：%1$s</string>
 </resources>

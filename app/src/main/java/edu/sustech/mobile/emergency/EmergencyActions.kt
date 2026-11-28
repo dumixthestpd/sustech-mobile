@@ -7,7 +7,7 @@ import java.util.Locale
 /** Explicit user handoffs only: the app never places calls or sends coordinates itself. */
 object EmergencyActions {
     fun dial(phone: String): Intent {
-        require(phone.matches(Regex("(?:\\d{3}|0755\\d{8})")))
+        require(phone.matches(Regex("(?:\\d{3}|0755\\d{8}|1[3-9]\\d{9})")))
         return Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", phone, null))
     }
 
@@ -25,8 +25,8 @@ object EmergencyActions {
         val coordinates = coordinates(latitude, longitude)
         val uri = if (coordinates != null) {
             val (lat, lon) = coordinates.split(",")
-            "https://www.openstreetmap.org/?mlat=$lat&mlon=$lon#map=18/$lat/$lon"
-        } else "https://www.openstreetmap.org/search?query=${Uri.encode(place)}"
+            "https://uri.amap.com/marker?position=$lon,$lat&name=${Uri.encode(place)}&coordinate=wgs84&src=SUSTechMobile&callnative=0"
+        } else "https://uri.amap.com/search?keyword=${Uri.encode(place)}&src=SUSTechMobile"
         require(coordinates != null || place.isNotBlank())
         return Intent(Intent.ACTION_VIEW, Uri.parse(uri))
     }

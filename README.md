@@ -4,8 +4,9 @@ A clean Android app for SUSTech campus services. Anywhere, anytime.
 
 ## Features
 
-- **Emergency** — offline first aid, fire, police and disaster instructions, three steps per situation;
-  dialer handoffs, automatic foreground location, manual building/floor details, maps and location sharing.
+- **Emergency** — 29 offline situations with one-action reading pages, reversible decisions and
+  observation-aware call scripts. Includes snake bites, dorm/property and lab incidents; contextual
+  calls, automatic foreground location, readable building/floor reports and map sharing.
 
 - **Printing** (`pms`) — 联创 cloud print: upload with all five options, queue + delete, scans, usage report, stations
 - **Courses & grades** (`tis`) — this week's timetable on its real period grid, enrolled courses, grades + GPA, exams
@@ -123,7 +124,8 @@ automatically. Sharing opens Android's chooser and does not send anything until 
 The emergency dataset is maintained and tested first in Survival, then copied with
 `tools/sync_emergency.py --source <survival-checkout>`; `--check` verifies exact parity. It includes
 source/date records, official supplementary references and two unmodified historical rescue-team maps.
-The maps do not represent live equipment availability or nearest-device routing. Attribution and the
+The reading view hides obsolete printed telephone blocks and provides one-thumb zoom. The maps
+do not represent live equipment availability or nearest-device routing. Attribution and the
 separate CC BY-SA 4.0 data license are available under Sources and in
 [`app/src/main/assets/emergency/NOTICE.md`](app/src/main/assets/emergency/NOTICE.md).
 
