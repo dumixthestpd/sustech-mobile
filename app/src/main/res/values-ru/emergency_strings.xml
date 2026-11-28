@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="service_emergency">Экстренная помощь</string>
+ <string name="service_emergency_summary">Первая помощь, пожар, полиция, бедствия</string>
+ <string name="emergency_location_title">Место происшествия</string>
+ <string name="emergency_locating">Определение местоположения…</string>
+ <string name="emergency_location_off">Геолокация выключена. Указать корпус и этаж.</string>
+ <string name="emergency_location_denied">Нет доступа к геолокации. Указать корпус и этаж.</string>
+ <string name="emergency_location_missing">Нет текущих координат. Указать корпус и этаж.</string>
+ <string name="emergency_location_ready">Местоположение определено</string>
+ <string name="emergency_place_hint">Корпус, этаж, комната или вход</string>
+ <string name="emergency_enter_place">Указать корпус, этаж или ориентир</string>
+ <string name="emergency_retry_location">Обновить позицию</string>
+ <string name="emergency_enable_location">Включить геолокацию</string>
+ <string name="emergency_permission_settings">Доступ к геолокации</string>
+ <string name="emergency_allow_location">Разрешить геолокацию</string>
+ <string name="emergency_open_map">Открыть карту</string>
+ <string name="emergency_share_location">Поделиться местом</string>
+ <string name="emergency_copy_location">Копировать место</string>
+ <string name="emergency_share_prefix">Экстренная помощь · SUSTech Mobile</string>
+ <string name="emergency_report_prompt">Сообщить корпус, этаж, комнату, происшествие и число людей.</string>
+ <string name="emergency_coordinates">Координаты (WGS84): %1$s · ±%2$s м</string>
+ <string name="emergency_no_dialer">На устройстве нет приложения для звонков</string>
+ <string name="emergency_copy_number">Копировать номер</string>
+ <string name="emergency_copied">Скопировано</string>
+ <string name="emergency_no_handler">Нет приложения для этого действия</string>
+ <string name="emergency_sources">Источники и авторы карт</string>
+ <string name="emergency_community">Источник сообщества</string>
+ <string name="emergency_source_details">Источники проверены: %1$s. Номера для материкового Китая. Страница SUSTech Online обновлена в 2022 году; контакты кампуса приведены по указанным документам университета. Исторические карты — SUSTech Emergency Rescue Team. Данные и карты: CC BY-SA 4.0.</string>
+ <string name="emergency_map_history">Историческая карта · Проверить на месте · Масштаб двумя пальцами</string>
+</resources>

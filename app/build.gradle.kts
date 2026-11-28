@@ -40,8 +40,8 @@ android {
         applicationId = "edu.sustech.mobile"
         minSdk = 26
         targetSdk = 34
-        versionCode = 49
-        versionName = "0.3.32-dev.9"
+        versionCode = 50
+        versionName = "0.3.32-dev.10"
         testInstrumentationRunner = "edu.sustech.mobile.ShareFlowCheck"
         buildConfigField("String", "DEFAULT_SERVER_URL", "\"$defaultServerUrl\"")
     }

@@ -25,6 +25,16 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 ## Testing
 
+Use `-e suite emergency` with the native runner for the four categories, all ten three-step guides,
+real navigation/back behavior, automatic location attempt, dial/map/share intent interception,
+manual indoor details, expired-coordinate exclusion and offline image assets/viewer. It never
+connects calls or sends messages. Inspect and remove `files/emergency-check` captures afterwards.
+Exercise actual Android location permission denial/retry, disabled system location and a controlled
+test-provider fix separately, restoring original state. Inspect the compact Services grid and the
+Emergency screens at phone width in light/dark themes and font1.3. The required platform permission
+dialog is the only initial consent step; no app explanation or network request may gate guidance.
+Check shared asset parity with `tools/sync_emergency.py --source <survival-checkout> --check`.
+
 No campus network needed — print flows run against a local mock that speaks the same wire format
 (including the RSA login):
 

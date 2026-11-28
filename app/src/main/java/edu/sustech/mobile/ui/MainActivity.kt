@@ -61,10 +61,15 @@ class MainActivity : AppCompatActivity() {
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.menu_main, menu)
         for (i in 0 until menu.size()) menu.getItem(i).icon?.setTint(getColor(R.color.brand))
+        menu.findItem(R.id.action_emergency).icon?.setTint(getColor(R.color.bad))
         return true
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean = when (item.itemId) {
+        R.id.action_emergency -> {
+            startActivity(ServiceActivity.intent(this, edu.sustech.mobile.service.Services.emergency))
+            true
+        }
         R.id.action_refresh -> {
             (supportFragmentManager.findFragmentById(R.id.container) as? Refreshable)?.refresh()
             true

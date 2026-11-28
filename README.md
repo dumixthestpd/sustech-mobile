@@ -4,6 +4,9 @@ A clean Android app for SUSTech campus services. Anywhere, anytime.
 
 ## Features
 
+- **Emergency** — offline first aid, fire, police and disaster instructions, three steps per situation;
+  dialer handoffs, automatic foreground location, manual building/floor details, maps and location sharing.
+
 - **Printing** (`pms`) — 联创 cloud print: upload with all five options, queue + delete, scans, usage report, stations
 - **Courses & grades** (`tis`) — this week's timetable on its real period grid, enrolled courses, grades + GPA, exams
 - **Course reviews** (牛娃社区) — search a course, code or teacher and read the community's evaluation ratings
@@ -22,7 +25,7 @@ A clean Android app for SUSTech campus services. Anywhere, anytime.
 - **Account settings** — a compact directory for appearance/language, Home layout, deadline reminders,
   desktop widgets/shortcuts, permissions, account/session state and About/updates.
 
-The Services tab combines native campus-service screens with official pages where needed.
+The Services tab uses compact cards and combines native campus-service screens with official pages where needed.
 Exchange combines the native project catalog with official application pages. Language tutoring
 opens the E-Hall booking system through the existing sign-in handoff. Faculty search uses a
 bilingual snapshot of the public roster, so name, title, and
@@ -107,6 +110,22 @@ Long-press the app icon for **Campus card**, **BB deadlines**, **Campus shuttle*
 drag an entry onto the home screen. The app also offers system pin requests as a secondary route.
 These depend on launcher support: a pending request is not proof that an icon/widget was placed.
 Campus card opens the native QR page directly; first-use sign-in retains the requested destination.
+
+## Emergency help
+
+Emergency help is available from the top-bar shield, the first Services card, the sign-in screen,
+and configurable shortcut widgets, without a saved account or campus connection. Entering starts
+foreground location immediately; only Android's required permission dialog is shown. Calls and
+instructions never wait for GPS. If permissions, the location switch or a current fix are unavailable,
+building/floor/room text remains usable. Dial actions open the system dialer; they never place a call
+automatically. Sharing opens Android's chooser and does not send anything until the user chooses.
+
+The emergency dataset is maintained and tested first in Survival, then copied with
+`tools/sync_emergency.py --source <survival-checkout>`; `--check` verifies exact parity. It includes
+source/date records, official supplementary references and two unmodified historical rescue-team maps.
+The maps do not represent live equipment availability or nearest-device routing. Attribution and the
+separate CC BY-SA 4.0 data license are available under Sources and in
+[`app/src/main/assets/emergency/NOTICE.md`](app/src/main/assets/emergency/NOTICE.md).
 
 ## Build and test
 

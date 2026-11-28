@@ -2,6 +2,12 @@
 
 ## Unreleased — 0.3.32-dev
 
+- Compact Services into shorter cards with inline icons, shorter summaries and status only when useful.
+- Add offline Emergency help for first aid, fire, police and natural disasters, backed by Survival's
+  shared source-attributed dataset. Start foreground location on entry without an extra app consent
+  step; keep instructions/dialing available during location requests or failures. Add manual indoor
+  details, dial/map/share handoffs, offline zoomable historical maps and account-free quick entries.
+
 - Organize Account into category rows for appearance/language, Home layout, widgets/shortcuts,
   deadline reminders, permissions, account sign-in and About/updates. Move controls and diagnostics
   into their category pages; preserve existing preferences and all configuration entry points.

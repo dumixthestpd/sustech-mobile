@@ -124,6 +124,7 @@ enum class QuickShortcut(
     BLACKBOARD("blackboard", R.string.shortcut_blackboard, R.drawable.ic_doc, "blackboard"),
     EXCHANGE("exchange", R.string.shortcut_exchange, R.drawable.ic_school, "exchange"),
     FACULTY("faculty", R.string.shortcut_faculty, R.drawable.ic_person, "faculty"),
+    EMERGENCY("emergency", R.string.service_emergency, R.drawable.ic_emergency, "emergency"),
     ;
 
     fun intent(context: Context): Intent = if (portalUrl != null) {

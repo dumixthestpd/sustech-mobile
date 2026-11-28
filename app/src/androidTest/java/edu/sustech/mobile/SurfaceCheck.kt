@@ -104,6 +104,14 @@ class SurfaceCheck(private val instrument: Instrumentation) {
             ui {
                 val list=activity.findViewById<RecyclerView>(R.id.list)
                 check(list.adapter!!.itemCount==edu.sustech.mobile.service.Services.all.size+1)
+                // Compact cards can fit entirely in a wide WSA window. Keep the scrolling
+                // regression meaningful by exercising an actual constrained-height viewport.
+                list.layoutParams=list.layoutParams.apply { height=minOf(list.height,dp(360)) }
+            }
+            instrument.waitForIdleSync()
+            ui {
+                val list=activity.findViewById<RecyclerView>(R.id.list)
+                check(list.canScrollVertically(1)) { "Small catalog viewport must be scrollable" }
                 list.scrollBy(0,dp(220))
             }
             instrument.waitForIdleSync()

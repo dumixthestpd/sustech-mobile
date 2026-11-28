@@ -56,6 +56,7 @@ class ServicesFragment : Fragment(R.layout.fragment_services), Refreshable {
         row.findViewById<TextView>(R.id.service_title).text = getString(module.title)
         row.findViewById<TextView>(R.id.service_summary).text = getString(module.summary)
         row.findViewById<TextView>(R.id.service_status).apply {
+            visibility = if (module.id == Services.printing.id || !module.available) View.VISIBLE else View.GONE
             val status = if (module.id == Services.printing.id) {
                 when (printingReachable) {
                     true -> R.string.services_reachable

@@ -35,6 +35,9 @@ class LoginActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         App.init(applicationContext)
         setContentView(R.layout.activity_login)
+        findViewById<View>(R.id.login_emergency).setOnClickListener {
+            startActivity(ServiceActivity.intent(this, edu.sustech.mobile.service.Services.emergency))
+        }
 
         val inputSid = findViewById<TextInputEditText>(R.id.input_username)
         val inputPassword = findViewById<TextInputEditText>(R.id.input_password)

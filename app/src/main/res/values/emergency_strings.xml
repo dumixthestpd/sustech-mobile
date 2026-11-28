@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="service_emergency">Emergency</string>
+ <string name="service_emergency_summary">First aid, fire, police, disasters</string>
+ <string name="emergency_location_title">Report the location</string>
+ <string name="emergency_locating">Locating…</string>
+ <string name="emergency_location_off">Location is off. Enter the building and floor.</string>
+ <string name="emergency_location_denied">Location access unavailable. Enter the building and floor.</string>
+ <string name="emergency_location_missing">No current fix. Enter the building and floor.</string>
+ <string name="emergency_location_ready">Location acquired</string>
+ <string name="emergency_place_hint">Building, floor, room or entrance</string>
+ <string name="emergency_enter_place">Enter a building, floor or landmark</string>
+ <string name="emergency_retry_location">Locate again</string>
+ <string name="emergency_enable_location">Enable location</string>
+ <string name="emergency_permission_settings">Location access settings</string>
+ <string name="emergency_allow_location">Allow location</string>
+ <string name="emergency_open_map">Open map</string>
+ <string name="emergency_share_location">Share location</string>
+ <string name="emergency_copy_location">Copy location</string>
+ <string name="emergency_share_prefix">Emergency assistance · SUSTech Mobile</string>
+ <string name="emergency_report_prompt">Report the building, floor, room, incident and number of people affected.</string>
+ <string name="emergency_coordinates">Coordinates (WGS84): %1$s · ±%2$s m</string>
+ <string name="emergency_no_dialer">No dialer on this device</string>
+ <string name="emergency_copy_number">Copy number</string>
+ <string name="emergency_copied">Copied</string>
+ <string name="emergency_no_handler">No app can open this action</string>
+ <string name="emergency_sources">Sources &amp; map credits</string>
+ <string name="emergency_community">Community source</string>
+ <string name="emergency_source_details">Sources checked: %1$s. Numbers apply to mainland China. SUSTech Online records a 2022 update; campus supplementary contacts come from the cited school documents. The unmodified historical maps are credited to the SUSTech Emergency Rescue Team. Dataset and map license: CC BY-SA 4.0.</string>
+ <string name="emergency_map_history">Historical map · Confirm equipment on site · Pinch to zoom</string>
+ <item type="id" name="emergency_call_120" />
+ <item type="id" name="emergency_call_110" />
+ <item type="id" name="emergency_call_119" />
+ <item type="id" name="emergency_guide_title" />
+ <item type="id" name="emergency_map_view" />
+</resources>

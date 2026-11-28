@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+ <string name="service_emergency">紧急求助</string>
+ <string name="service_emergency_summary">急救、火灾、警情、灾害</string>
+ <string name="emergency_location_title">说明现场位置</string>
+ <string name="emergency_locating">正在定位…</string>
+ <string name="emergency_location_off">系统定位已关闭，可填写楼栋和楼层。</string>
+ <string name="emergency_location_denied">无法获取定位权限，可填写楼栋和楼层。</string>
+ <string name="emergency_location_missing">暂未获取位置，可填写楼栋和楼层。</string>
+ <string name="emergency_location_ready">已获取位置</string>
+ <string name="emergency_place_hint">楼栋、楼层、房间或入口</string>
+ <string name="emergency_enter_place">填写楼栋、楼层或附近地标</string>
+ <string name="emergency_retry_location">重新定位</string>
+ <string name="emergency_enable_location">开启系统定位</string>
+ <string name="emergency_permission_settings">定位权限设置</string>
+ <string name="emergency_allow_location">允许定位</string>
+ <string name="emergency_open_map">打开地图</string>
+ <string name="emergency_share_location">分享位置</string>
+ <string name="emergency_copy_location">复制位置</string>
+ <string name="emergency_share_prefix">紧急求助 · SUSTech Mobile</string>
+ <string name="emergency_report_prompt">请说明楼栋、楼层、房间、现场情况和涉及人数。</string>
+ <string name="emergency_coordinates">坐标（WGS84）：%1$s · 误差约%2$s米</string>
+ <string name="emergency_no_dialer">此设备没有拨号应用</string>
+ <string name="emergency_copy_number">复制号码</string>
+ <string name="emergency_copied">已复制</string>
+ <string name="emergency_no_handler">没有可打开此操作的应用</string>
+ <string name="emergency_sources">资料来源与地图署名</string>
+ <string name="emergency_community">社区资料</string>
+ <string name="emergency_source_details">资料核对：%1$s。电话适用于中国大陆。南科手册标注更新于2022年；校内辅助电话来自所列校方文件。两张历史地图保留南科大应急救援队原始署名，数据与地图采用CC BY-SA 4.0许可。</string>
+ <string name="emergency_map_history">历史分布图 · 向现场人员核对设备 · 双指缩放</string>
+</resources>
