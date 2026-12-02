@@ -65,16 +65,22 @@ class LoginCheck(private val instrument: Instrumentation) {
                 instrument.waitForIdleSync()
                 SystemClock.sleep(400)
                 ui {
+                    val width = (390 * themed.resources.displayMetrics.density).toInt()
+                    val height = (844 * themed.resources.displayMetrics.density).toInt()
+                    root.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                        View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY))
+                    root.layout(0, 0, width, height)
                     val status = root.findViewById<TextView>(R.id.login_status)
                     check(status.lineCount <= 3) { "Sign-in error is too dense" }
-                    root.findViewById<View>(R.id.login_school_sign_in).requestRectangleOnScreen(
-                        android.graphics.Rect(0, 0, root.width, 60), true)
-                }
-                SystemClock.sleep(300)
-                val screenshot = instrument.uiAutomation.takeScreenshot() ?: error("No native screenshot")
-                screenshot.useBitmap { bitmap ->
-                    File(output, "login-${if (night) "dark" else "light"}-$font.png").outputStream().use {
-                        check(bitmap.compress(Bitmap.CompressFormat.PNG, 100, it))
+                    check(kotlin.math.abs(root.width / themed.resources.displayMetrics.density - 390) < 1)
+                    // Render the actual native view at phone width. WSA's desktop task
+                    // coordinates are independent of its overridden display size.
+                    val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+                    bitmap.useBitmap {
+                        root.draw(android.graphics.Canvas(it))
+                        File(output, "login-${if (night) "dark" else "light"}-$font.png").outputStream().use { file ->
+                            check(it.compress(Bitmap.CompressFormat.PNG, 100, file))
+                        }
                     }
                 }
             }
