@@ -25,6 +25,8 @@ import java.io.IOException
  * branch, the numbers carry the order).
  */
 object UpdateChecker {
+    @Volatile var latest: Update? = null
+        private set
 
     /** Where the release metadata comes from; the public API needs no auth. */
     private const val LATEST_URL =
@@ -60,7 +62,7 @@ object UpdateChecker {
             .build()
         val body = try {
             http.newCall(request).execute().use { response ->
-                if (response.code == 404) return null // no release published yet
+                if (response.code == 404) { latest = null; return null }
                 if (response.code >= 400) {
                     throw ApiException("releases answered HTTP ${response.code}")
                 }
@@ -74,10 +76,10 @@ object UpdateChecker {
         } catch (_: Exception) {
             throw ApiException("releases returned a non-JSON reply")
         }
-        if (release.optBoolean("draft") || release.optBoolean("prerelease")) return null
+        if (release.optBoolean("draft") || release.optBoolean("prerelease")) { latest = null; return null }
         val tag = release.optString("tag_name").removePrefix("v")
-        if (tag.isEmpty()) return null
-        if (compareVersions(BuildConfig.VERSION_NAME, tag) >= 0) return null
+        if (tag.isEmpty()) { latest = null; return null }
+        if (compareVersions(BuildConfig.VERSION_NAME, tag) >= 0) { latest = null; return null }
         val assets = release.optJSONArray("assets") ?: JSONArray_EMPTY
         var apkUrl: String? = null
         var apkSize: Long? = null
@@ -96,7 +98,7 @@ object UpdateChecker {
             pageUrl = release.optString("html_url").ifEmpty { RELEASES_PAGE },
             apkUrl = apkUrl,
             apkSize = apkSize,
-        )
+        ).also { latest = it }
     }
 
     /**

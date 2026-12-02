@@ -40,7 +40,7 @@ class ServicesFragment : Fragment(R.layout.fragment_services), Refreshable {
             }
             adapter = ConcatAdapter(heading, this@ServicesFragment.adapter)
         }
-        adapter.submit(Services.all)
+        adapter.submit(Services.visible(requireContext()))
     }
 
     override fun onResume() {
@@ -88,24 +88,24 @@ class ServicesFragment : Fragment(R.layout.fragment_services), Refreshable {
 
     private fun checkPrintingReachability() {
         printingReachable = null
-        adapter.submit(Services.all)
+        adapter.submit(Services.visible(requireContext()))
         viewLifecycleOwner.runIo(
             block = { App.api.reachability() == PmsApi.Reachability.AVAILABLE },
             onOk = { reachable ->
                 if (!isAdded) return@runIo
                 printingReachable = reachable
-                adapter.submit(Services.all)
+                adapter.submit(Services.visible(requireContext()))
             },
             onErr = {
                 if (!isAdded) return@runIo
                 printingReachable = false
-                adapter.submit(Services.all)
+                adapter.submit(Services.visible(requireContext()))
             },
         )
     }
 
     override fun refresh() {
-        adapter.submit(Services.all)
+        adapter.submit(Services.visible(requireContext()))
         checkPrintingReachability()
     }
 }

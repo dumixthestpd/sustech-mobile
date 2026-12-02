@@ -34,6 +34,9 @@ class AccountFragment : Fragment(R.layout.fragment_account), Refreshable {
             R.drawable.ic_settings_notifications) { startActivity(Intent(requireContext(), DeadlineReminderActivity::class.java)) }
         row(R.id.settings_permissions, R.string.settings_permissions_title, getString(R.string.settings_permissions_summary),
             R.drawable.ic_settings_shield, AccountSettingsSection.PERMISSIONS)
+        row(R.id.settings_experimental, R.string.settings_experimental_title,
+            getString(if (edu.sustech.mobile.core.ExperimentalFeatures.enabled(requireContext())) R.string.experimental_on else R.string.experimental_off),
+            R.drawable.ic_settings_info, AccountSettingsSection.EXPERIMENTAL)
         row(R.id.settings_about, R.string.settings_about_title,
             getString(R.string.settings_version, edu.sustech.mobile.BuildConfig.VERSION_NAME), R.drawable.ic_settings_info, AccountSettingsSection.ABOUT)
     }

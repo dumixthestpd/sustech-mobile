@@ -14,6 +14,7 @@ enum class AccountSettingsSection(val title: Int, val content: Int) {
     APPEARANCE(R.string.settings_appearance_title, R.layout.settings_appearance_content),
     DESKTOP(R.string.settings_desktop_title, R.layout.settings_desktop_content),
     PERMISSIONS(R.string.settings_permissions_title, R.layout.settings_permissions_content),
+    EXPERIMENTAL(R.string.settings_experimental_title, R.layout.settings_experimental_content),
     ABOUT(R.string.settings_about_title, R.layout.settings_about_content);
     companion object { fun from(key: String?) = entries.firstOrNull { it.name == key } ?: ACCOUNT }
 }

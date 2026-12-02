@@ -623,4 +623,14 @@
     <plurals name="reminder_lead_days">
         <item quantity="other">提前 %d 天</item>
     </plurals>
+    <string name="settings_experimental_title">实验性内容</string>
+    <string name="experimental_description">实验性内容在稳定性和使用体验方面尚不完善，欢迎反馈。可加入 QQ 群「sustech-vibecoding」讨论。</string>
+    <string name="experimental_services">开启后将增加以下服务：</string>
+    <string name="experimental_on">已开启</string>
+    <string name="experimental_off">未开启</string>
+    <string name="experimental_join_group">用 QQ 打开群</string>
+    <string name="experimental_copy_group">复制群号 980133038</string>
+    <string name="experimental_group_copied">已复制群号</string>
+    <string name="experimental_qq_unavailable">无法打开 QQ，请复制群号后在 QQ 中搜索。</string>
+    <string name="action_update_available">更新至 %1$s</string>
 </resources>

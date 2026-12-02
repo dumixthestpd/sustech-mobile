@@ -43,14 +43,19 @@ class QuickAccessWidgetConfigActivity : AppCompatActivity() {
             R.id.widget_shortcut_select_1, R.id.widget_shortcut_select_2,
             R.id.widget_shortcut_select_3, R.id.widget_shortcut_select_4,
         ).map { findViewById(it) }
-        val labels = QuickShortcut.entries.map { getString(it.label) }
-        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, labels).also {
-            it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        }
         val selected = QuickAccessWidgetPrefs.actions(this, widgetId)
+        slotChoices = selected.map { saved ->
+            if (saved == QuickShortcut.EMERGENCY && saved !in choices) listOf(saved) + choices else choices
+        }
         selectors.forEachIndexed { slot, spinner ->
-            spinner.adapter = adapter
-            spinner.setSelection(QuickShortcut.entries.indexOf(selected[slot]).coerceAtLeast(0))
+            val labels = slotChoices[slot].map { action ->
+                if (action == QuickShortcut.EMERGENCY && action !in choices)
+                    getString(action.label) + " · " + getString(R.string.experimental_off) else getString(action.label)
+            }
+            spinner.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, labels).also {
+                it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            }
+            spinner.setSelection(slotChoices[slot].indexOf(selected[slot]).coerceAtLeast(0))
             spinner.visibility = if (slot < slots) View.VISIBLE else View.GONE
         }
         listOf(R.id.widget_shortcut_slot_label_1, R.id.widget_shortcut_slot_label_2,
@@ -63,9 +68,12 @@ class QuickAccessWidgetConfigActivity : AppCompatActivity() {
         findViewById<Button>(R.id.widget_save).setOnClickListener { save() }
     }
 
+    private val choices get() = QuickShortcut.entries.filter { it != QuickShortcut.EMERGENCY || edu.sustech.mobile.core.ExperimentalFeatures.enabled(this) }
+    private lateinit var slotChoices: List<List<QuickShortcut>>
+
     private fun save() {
         val actions = QuickAccessWidgetPrefs.actions(this, widgetId).toMutableList()
-        repeat(slots) { actions[it] = QuickShortcut.entries[selectors[it].selectedItemPosition] }
+        repeat(slots) { actions[it] = slotChoices[it][selectors[it].selectedItemPosition] }
         QuickAccessWidgetPrefs.save(this, widgetId, actions)
         CampusCardWidgetProvider.updateWidget(this, widgetId)
         setResult(Activity.RESULT_OK, intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId))

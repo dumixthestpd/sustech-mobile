@@ -663,4 +663,14 @@
         <item quantity="one">%d day before</item>
         <item quantity="other">%d days before</item>
     </plurals>
+    <string name="settings_experimental_title">Experimental features</string>
+    <string name="experimental_description">Experimental features may have stability and usability issues. Feedback is welcome in the sustech-vibecoding QQ group.</string>
+    <string name="experimental_services">Enabling adds these services:</string>
+    <string name="experimental_on">Enabled</string>
+    <string name="experimental_off">Disabled</string>
+    <string name="experimental_join_group">Open group in QQ</string>
+    <string name="experimental_copy_group">Copy group number 980133038</string>
+    <string name="experimental_group_copied">Group number copied</string>
+    <string name="experimental_qq_unavailable">Unable to open QQ. Copy the group number and search in QQ.</string>
+    <string name="action_update_available">Update to %1$s</string>
 </resources>

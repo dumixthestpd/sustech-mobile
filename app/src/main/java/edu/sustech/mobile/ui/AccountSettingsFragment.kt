@@ -64,6 +64,21 @@ class AccountSettingsFragment : Fragment(R.layout.fragment_account_settings), Re
         super.onViewCreated(view, savedInstanceState)
         layoutInflater.inflate(section.content, view.findViewById<android.view.ViewGroup>(R.id.account_settings_content), true)
         when (section) {
+            AccountSettingsSection.EXPERIMENTAL -> {
+                val toggle = view.findViewById<com.google.android.material.switchmaterial.SwitchMaterial>(R.id.experimental_enabled)
+                toggle.isChecked = edu.sustech.mobile.core.ExperimentalFeatures.enabled(requireContext())
+                toggle.setOnCheckedChangeListener { _, enabled ->
+                    edu.sustech.mobile.core.ExperimentalFeatures.setEnabled(requireContext(), enabled)
+                    val manager = android.appwidget.AppWidgetManager.getInstance(requireContext())
+                    manager.installedProviders.filter { it.provider.packageName == requireContext().packageName }.forEach { provider ->
+                        manager.getAppWidgetIds(provider.provider).forEach { id ->
+                            edu.sustech.mobile.widget.CampusCardWidgetProvider.updateWidget(requireContext(), id)
+                        }
+                    }
+                }
+                view.findViewById<View>(R.id.experimental_join_group).setOnClickListener { FeedbackGroup.open(requireActivity()) }
+                view.findViewById<View>(R.id.experimental_copy_group).setOnClickListener { FeedbackGroup.copy(requireContext()) }
+            }
             AccountSettingsSection.APPEARANCE -> bindAppearance(view)
             AccountSettingsSection.DESKTOP -> {
                 view.findViewById<View>(R.id.account_desktop_shortcuts).setOnClickListener { LauncherShortcuts.showPicker(this) }
@@ -167,6 +182,7 @@ class AccountSettingsFragment : Fragment(R.layout.fragment_account_settings), Re
                 requireView().findViewById<TextView>(R.id.account_language).setText(languageNames()[selectedLanguageIndex()])
             }
             AccountSettingsSection.DESKTOP -> requireView().findViewById<TextView>(R.id.account_desktop_status).text = DesktopPins.status(requireContext())
+            AccountSettingsSection.EXPERIMENTAL -> Unit
             AccountSettingsSection.PERMISSIONS -> renderPermissions()
             AccountSettingsSection.ACCOUNT -> load()
             AccountSettingsSection.ABOUT -> checkForUpdate()

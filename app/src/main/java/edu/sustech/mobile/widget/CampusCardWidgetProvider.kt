@@ -59,7 +59,10 @@ open class CampusCardWidgetProvider : AppWidgetProvider() {
             selected: List<QuickShortcut>): RemoteViews {
             val single = variant == WidgetVariant.QUICK_SINGLE
             val bar = WidgetLayoutPolicy.quickBar(width, height, single)
-            val actions = selected.take(variant.slots)
+            val actions = selected.take(variant.slots).mapIndexed { index, action ->
+                if (action == QuickShortcut.EMERGENCY && !edu.sustech.mobile.core.ExperimentalFeatures.enabled(context))
+                    QuickShortcut.defaults[index] else action
+            }
             val views = RemoteViews(context.packageName, when {
                 single -> R.layout.widget_quick_single
                 bar -> R.layout.widget_quick_bar

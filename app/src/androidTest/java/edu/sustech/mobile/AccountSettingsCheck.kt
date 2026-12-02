@@ -41,7 +41,7 @@ class AccountSettingsCheck(private val instrument: Instrumentation) {
             val root = activity.supportFragmentManager.findFragmentById(R.id.container)!!.requireView()
             ui {
                 val children = descendants(root)
-                check(children.count { it is SettingsRow } == 7)
+                check(children.count { it is SettingsRow } == 8)
                 check(children.none { it is SwitchMaterial || it is EditText }) { "Controls leaked into the settings directory" }
                 check(root.findViewById<View>(R.id.btn_forget) == null)
                 check(root.findViewById<View>(R.id.account_desktop_widgets) == null)
@@ -53,6 +53,7 @@ class AccountSettingsCheck(private val instrument: Instrumentation) {
                 Triple(R.id.settings_reminders, DeadlineReminderActivity::class.java, R.id.reminder_enabled),
                 Triple(R.id.settings_permissions, AccountSettingsActivity::class.java, R.id.btn_location_permission),
                 Triple(R.id.settings_about, AccountSettingsActivity::class.java, R.id.account_version),
+                Triple(R.id.settings_experimental, AccountSettingsActivity::class.java, R.id.experimental_enabled),
                 Triple(R.id.settings_account, AccountSettingsActivity::class.java, R.id.btn_forget),
             )
             for ((row, target, expectedView) in entries) {
@@ -80,7 +81,7 @@ class AccountSettingsCheck(private val instrument: Instrumentation) {
                 } finally { instrument.removeMonitor(monitor) }
             }
             check(HomePreferences.read(context) == originalHome) { "Opening settings changed Home preferences" }
-            result.putString("stream", "PASS: seven category destinations open through real Account rows; directory has no loose switches/forms; appearance, Home, desktop, reminders, permissions, version and sign-in controls remain reachable; back returns to Account and Home preferences remain unchanged.")
+            result.putString("stream", "PASS: eight category destinations open through real Account rows; directory has no loose switches/forms; appearance, Home, desktop, reminders, permissions, experimental, version and sign-in controls remain reachable; back returns to Account and Home preferences remain unchanged.")
         } catch (error: Throwable) { result.putString("stream", "FAIL: ${error.stackTraceToString()}") }
         finally {
             detail?.let { ui { it.finish() } }

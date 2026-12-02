@@ -65,6 +65,7 @@ class TodayFragment : Fragment(R.layout.fragment_today), Refreshable {
     private var cards = emptyMap<String, View>()
     private var busCard: HomeBusCard? = null
     private var applied: HomeLayout? = null
+    private var appliedExperimental: Boolean? = null
     private var busTicker: Job? = null
     private lateinit var busLocationPermission: ActivityResultLauncher<Array<String>>
 
@@ -147,8 +148,10 @@ class TodayFragment : Fragment(R.layout.fragment_today), Refreshable {
     private fun applyHomeLayout() {
         val root = view ?: return
         val layout = HomePreferences.read(requireContext())
-        if (layout == applied) return
+        val experimental = edu.sustech.mobile.core.ExperimentalFeatures.enabled(requireContext())
+        if (layout == applied && experimental == appliedExperimental) return
         applied = layout
+        appliedExperimental = experimental
         val column = root.findViewById<LinearLayout>(R.id.today_cards)
         cards.values.forEach { column.removeView(it) }
         (layout.displayed() + layout.order).distinct().forEach { id ->
@@ -173,7 +176,7 @@ class TodayFragment : Fragment(R.layout.fragment_today), Refreshable {
     private fun buildShortcuts(grid: GridLayout) {
         fun dp(n: Int) = (n * resources.displayMetrics.density).toInt()
         grid.removeAllViews()
-        val modules = HomePreferences.read(requireContext()).services.mapNotNull { Services.byId(it) }
+        val modules = HomePreferences.read(requireContext()).services.mapNotNull { Services.byId(it) }.filter { edu.sustech.mobile.core.ExperimentalFeatures.allows(requireContext(), it.id) }
         view?.findViewById<View>(R.id.today_shortcuts_empty)?.visibility = if (modules.isEmpty()) View.VISIBLE else View.GONE
         modules.forEachIndexed { index, module ->
             val tile = LinearLayout(requireContext()).apply {

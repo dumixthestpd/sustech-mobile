@@ -31,10 +31,17 @@ import edu.sustech.mobile.sso.Session
  */
 class LoginActivity : AppCompatActivity() {
 
+    override fun onResume() {
+        super.onResume()
+        findViewById<View>(R.id.login_emergency).visibility =
+            if (edu.sustech.mobile.core.ExperimentalFeatures.enabled(this)) View.VISIBLE else View.GONE
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         App.init(applicationContext)
         setContentView(R.layout.activity_login)
+        findViewById<View>(R.id.login_emergency).visibility = if (edu.sustech.mobile.core.ExperimentalFeatures.enabled(this)) View.VISIBLE else View.GONE
         findViewById<View>(R.id.login_emergency).setOnClickListener {
             startActivity(ServiceActivity.intent(this, edu.sustech.mobile.service.Services.emergency))
         }

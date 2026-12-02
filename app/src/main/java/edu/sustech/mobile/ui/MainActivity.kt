@@ -1,6 +1,7 @@
 package edu.sustech.mobile.ui
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -10,6 +11,9 @@ import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import edu.sustech.mobile.R
 import edu.sustech.mobile.core.App
+import edu.sustech.mobile.core.UpdateChecker
+import edu.sustech.mobile.core.ExperimentalFeatures
+import edu.sustech.mobile.core.runIo
 
 /**
  * The shell: three fixed destinations (Today, Services, Account).
@@ -22,6 +26,25 @@ import edu.sustech.mobile.core.App
 class MainActivity : AppCompatActivity() {
 
     private val tabs = LinkedHashMap<Int, Fragment>()
+    private var update: UpdateChecker.Update? = null
+    private var checkingUpdate = false
+    private var lastCheck = 0L
+
+    override fun onResume() {
+        super.onResume()
+        update = UpdateChecker.latest
+        invalidateOptionsMenu()
+        if (!checkingUpdate && (lastCheck == 0L || android.os.SystemClock.elapsedRealtime() - lastCheck > 300_000)) checkUpdate()
+    }
+
+    private fun checkUpdate() {
+        if (checkingUpdate) return
+        checkingUpdate = true
+        lastCheck = android.os.SystemClock.elapsedRealtime()
+        runIo(block = { UpdateChecker.check(App.http.newBuilder().callTimeout(10, java.util.concurrent.TimeUnit.SECONDS).build()) },
+            onOk = { update = it; checkingUpdate = false; invalidateOptionsMenu() },
+            onErr = { checkingUpdate = false })
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -66,14 +89,28 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean = when (item.itemId) {
+        R.id.action_update -> {
+            update?.let { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(it.pageUrl))) }
+            true
+        }
         R.id.action_emergency -> {
             startActivity(ServiceActivity.intent(this, edu.sustech.mobile.service.Services.emergency))
             true
         }
         R.id.action_refresh -> {
+            checkUpdate()
             (supportFragmentManager.findFragmentById(R.id.container) as? Refreshable)?.refresh()
             true
         }
         else -> super.onOptionsItemSelected(item)
+    }
+
+    override fun onPrepareOptionsMenu(menu: Menu): Boolean {
+        menu.findItem(R.id.action_emergency)?.isVisible = ExperimentalFeatures.enabled(this)
+        menu.findItem(R.id.action_update)?.apply {
+            isVisible = update?.apkUrl != null
+            title = getString(R.string.action_update_available, update?.tag.orEmpty())
+        }
+        return super.onPrepareOptionsMenu(menu)
     }
 }

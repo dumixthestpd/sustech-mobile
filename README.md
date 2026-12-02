@@ -4,7 +4,7 @@ A clean Android app for SUSTech campus services. Anywhere, anytime.
 
 ## Features
 
-- **Emergency** — short action cards with at most eight choices, immediate contextual calling and
+- **Emergency (experimental, off by default)** — enable Account → Experimental features for short action cards with at most eight choices, immediate contextual calling and
   a separate official call checklist. Offline campus building/floor/entrance selection uses buttons,
   with nearby places ranked by location; no typing is needed. Includes optional campus-bus help.
 
@@ -24,7 +24,11 @@ A clean Android app for SUSTech campus services. Anywhere, anytime.
 - **Exchange programs** — searchable WS catalog with combined filters and access to the application platform
 - **Widgets** — one shows the next class, the next bus, campus weather or Blackboard deadlines (you pick); the other is a 2×2 grid of four campus shortcuts you configure
 - **Account settings** — a compact directory for appearance/language, Home layout, deadline reminders,
-  desktop widgets/shortcuts, permissions, account/session state and About/updates.
+  desktop widgets/shortcuts, permissions, account/session state, Experimental features and About/updates.
+- **Feedback** — Experimental features opens the official sustech-vibecoding QQ group invitation,
+  with a browser fallback and a separate copy action for group 980133038.
+- **Updates** — the main toolbar shows an update icon when a newer stable release includes an APK;
+  tapping opens that release page. Checks run asynchronously and failures do not interrupt services.
 
 The Services tab uses compact cards and combines native campus-service screens with official pages where needed.
 Exchange combines the native project catalog with official application pages. Language tutoring
@@ -47,6 +51,10 @@ existing copy, so you will not have to uninstall anything to update.
 ## Sign-in
 
 Your CAS credentials are **stored on your device**. Sessions renew themselves silently.
+
+Devices on which CAS requires human verification may still fail native sign-in. This remains
+tracked in [issue #9](https://github.com/dumixthestpd/sustech-mobile/issues/9);
+shorter sign-in feedback does not resolve that challenge.
 
 **Forget account** on the Account tab clears credentials and sessions.
 
@@ -114,7 +122,8 @@ Campus card opens the native QR page directly; first-use sign-in retains the req
 
 ## Emergency help
 
-Emergency help is available from the top-bar shield, the first Services card, the sign-in screen,
+Enable **Account → Experimental features** first (off by default). Emergency help then becomes
+available from the top-bar shield, the first Services card, the sign-in screen,
 and configurable shortcut widgets, without a saved account or campus connection. Entering starts
 foreground location immediately; only Android's required permission dialog is shown. Calls and
 instructions never wait for GPS. If permissions, the location switch or a current fix are unavailable,

@@ -614,4 +614,14 @@
         <item quantity="many">За %d дней</item>
         <item quantity="other">За %d дня</item>
     </plurals>
+    <string name="settings_experimental_title">Экспериментальные функции</string>
+    <string name="experimental_description">Стабильность и удобство этих функций ещё улучшаются. Отзывы — в группе QQ sustech-vibecoding.</string>
+    <string name="experimental_services">После включения появятся:</string>
+    <string name="experimental_on">Включено</string>
+    <string name="experimental_off">Выключено</string>
+    <string name="experimental_join_group">Открыть группу в QQ</string>
+    <string name="experimental_copy_group">Скопировать номер 980133038</string>
+    <string name="experimental_group_copied">Номер группы скопирован</string>
+    <string name="experimental_qq_unavailable">Не удалось открыть QQ. Найдите группу по номеру.</string>
+    <string name="action_update_available">Обновить до %1$s</string>
 </resources>

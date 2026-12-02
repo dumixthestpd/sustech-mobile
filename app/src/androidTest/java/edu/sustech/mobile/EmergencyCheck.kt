@@ -25,6 +25,8 @@ class EmergencyCheck(private val instrument:Instrumentation){
     private fun descendants(root:View):List<View> = listOf(root)+(if(root is ViewGroup)(0 until root.childCount).flatMap{descendants(root.getChildAt(it))}else emptyList())
     fun run(){
         val context=instrument.targetContext;val result=Bundle();var host:AppCompatActivity?=null
+        val experimental = edu.sustech.mobile.core.ExperimentalFeatures.enabled(context)
+        edu.sustech.mobile.core.ExperimentalFeatures.setEnabled(context, true)
         val phones=mutableListOf<String>();var viewed:Intent?=null;var shared=""
         val monitor=object:Instrumentation.ActivityMonitor(){override fun onStartActivity(intent:Intent):Instrumentation.ActivityResult?{
             when(intent.action){Intent.ACTION_DIAL->phones+=intent.data!!.schemeSpecificPart;Intent.ACTION_VIEW->viewed=intent
@@ -179,7 +181,9 @@ class EmergencyCheck(private val instrument:Instrumentation){
             back();back();route("index")
             result.putString("stream","PASS: Mobile-only ${catalog.situations.size} situations/${visited.size} short cards; max8 actions and no text fields; lone caller immediate120→known-unresponsive→uncertain breathing→compressions; cancel/Back; offline nearest dorm→floor→entrance by taps; official call source; share/recreation; optional bus helper; all decisions and offline map return. Calls/messages intercepted, none connected/sent.")
         }catch(t:Throwable){result.putString("stream","FAIL: ${t.stackTraceToString()}")}
-        finally{host?.let{ui{it.finish()}};instrument.removeMonitor(monitor)}
+        finally{host?.let{ui{it.finish()}};instrument.removeMonitor(monitor)
+            edu.sustech.mobile.core.ExperimentalFeatures.setEnabled(context,experimental)
+            context.getSharedPreferences("experimental_features",0).edit().commit()}
         instrument.finish(if(result.getString("stream")!!.startsWith("PASS"))Activity.RESULT_OK else Activity.RESULT_CANCELED,result)
     }
 }

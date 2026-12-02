@@ -2,6 +2,14 @@
 
 ## Unreleased — 0.3.32-dev
 
+- Add Account / Experimental features, off by default, gating Emergency in the service catalog,
+  toolbar, Home shortcuts, login and direct entries without deleting saved Home/widget choices.
+- Open the supplied official sustech-vibecoding QQ group invitation in QQ, fall back to its web
+  invitation, and retain a separate copy-number action for 980133038.
+- Show a main-toolbar update icon when a newer stable GitHub release has an APK; open its release
+  page on tap. Check asynchronously, retain a known update during transient network failures.
+- Defer CAS human-verification completion to issue #9; existing feedback changes do not solve it.
+
 - Distinguish explicit school-account rejection from verification challenges, request
   throttling and incomplete CAS sign-in. Keep form tokens/cookies together, prevent
   automatic credential-POST replay, retain service-specific authcenter relays, and

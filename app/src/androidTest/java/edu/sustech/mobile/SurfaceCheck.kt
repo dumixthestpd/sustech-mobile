@@ -103,7 +103,7 @@ class SurfaceCheck(private val instrument: Instrumentation) {
             instrument.waitForIdleSync();SystemClock.sleep(500)
             ui {
                 val list=activity.findViewById<RecyclerView>(R.id.list)
-                check(list.adapter!!.itemCount==edu.sustech.mobile.service.Services.all.size+1)
+                check(list.adapter!!.itemCount==edu.sustech.mobile.service.Services.visible(activity).size+1)
                 // Compact cards can fit entirely in a wide WSA window. Keep the scrolling
                 // regression meaningful by exercising an actual constrained-height viewport.
                 list.layoutParams=list.layoutParams.apply { height=minOf(list.height,dp(360)) }
@@ -117,7 +117,7 @@ class SurfaceCheck(private val instrument: Instrumentation) {
             instrument.waitForIdleSync()
             ui { check(activity.findViewById<RecyclerView>(R.id.list).findViewHolderForAdapterPosition(0)==null) }
             shot("services-middle.png")
-            ui { activity.findViewById<RecyclerView>(R.id.list).scrollToPosition(edu.sustech.mobile.service.Services.all.size) }
+            ui { activity.findViewById<RecyclerView>(R.id.list).scrollToPosition(edu.sustech.mobile.service.Services.visible(activity).size) }
             shot("services-bottom.png")
             result.putString("stream","PASS: uniform hero button pixels, compact empty/midday schedule, bounded evening window with pointer, service heading scrolls and last service remains reachable.")
         } catch (error: Throwable) { result.putString("stream","FAIL: ${error.stackTraceToString()}");runCatching { shot("failure.png") } }

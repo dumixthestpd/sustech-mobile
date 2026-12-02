@@ -147,6 +147,8 @@ object Services {
         languageHelp, wifi,
     )
 
+    fun visible(context: android.content.Context) = all.filter { edu.sustech.mobile.core.ExperimentalFeatures.allows(context, it.id) }
+
     val available: List<ServiceModule> = all.filter { it.available }
 
     fun byId(id: String?): ServiceModule? =

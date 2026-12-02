@@ -23,6 +23,7 @@
             <TextView style="@style/FieldLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="26dp" android:layout_marginTop="20dp" android:layout_marginBottom="2dp" android:textColor="@color/brand" android:textStyle="bold" android:text="@string/settings_app_group" />
             <com.google.android.material.card.MaterialCardView style="@style/CardBase" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:clipToOutline="true">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                    <edu.sustech.mobile.ui.SettingsRow android:id="@+id/settings_experimental" android:layout_width="match_parent" android:layout_height="wrap_content" />
                     <edu.sustech.mobile.ui.SettingsRow android:id="@+id/settings_about" android:layout_width="match_parent" android:layout_height="wrap_content" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
