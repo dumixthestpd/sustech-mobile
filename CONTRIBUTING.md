@@ -1,7 +1,61 @@
 # Contributing
 
-Issues and PRs are welcome — a bug report with what you saw and what you expected is worth more
-than anything.
+Issues are open to everyone. Pull requests are accepted from SUSTech-related contributors
+after first-contribution affiliation review. Unaffiliated issues have lower default priority.
+
+## First contribution: affiliation review
+
+Before your first PR, identify your relationship to SUSTech. There are two routes:
+
+- **Public GitHub statement:** your profile clearly states your SUSTech identity
+  and role. Ask the maintainer to review that statement; a GitHub contributor
+  badge or a previous unverified merge does not establish campus affiliation.
+- **Private verification:** if you do not want your identity public, contact
+  [the maintainer](mailto:dumixthestpd@hotmail.com) with your GitHub handle and
+  campus ID or other affiliation evidence. Do not publish your student/staff ID,
+  ID card, admission/visit documents, or personal contact details in a PR or issue.
+
+Current students and staff should state their role. Visitors should give their
+host/department, visit dates, purpose, and relevant services; alumni should state
+their graduation affiliation and current connection to SUSTech. Visitors/alumni
+must supply supporting evidence privately or link suitable public evidence.
+Being a visitor or alumnus does not itself authorize use of a campus account.
+
+The maintainer records an opaque verification reference after review. Put only
+that reference in your PR. Accepted contributors do not repeat identity proof
+for each PR; report a change in affiliation or authorized service access. A
+maintainer can revoke acceptance if the relationship or account scope changes.
+No passwords, cookies, tokens, or account access are ever requested as proof.
+
+## Logged-in stability
+
+For each functional PR, explicitly confirm that the affected behavior stays
+stable while signed in to your own authorized SUSTech account. State the tested
+commit, date, services, steps, repeated results, and adjacent behavior checked.
+Do not describe mocked tests, public-only requests, or an expired session as
+logged-in verification. Never perform real bookings, submissions, or other
+account mutations solely to satisfy this requirement without authorization.
+
+The maintainer reviews the evidence and records validation against the exact PR
+head. A new commit needs renewed behavioral validation, not renewed identity
+proof. Documentation/CI-only changes can receive an explicit maintainer-recorded
+`not-applicable` validation with a reason; they must not claim a live test.
+Owner-authored administrative changes use the owner exception in the gate.
+Functional changes still need the appropriate account verification before release.
+
+Unaffiliated PRs are not accepted. Issues remain open to everyone. Verified campus
+reports are normally prioritized, followed by unverified reports and unaffiliated
+requests. Security, data loss, severity, and reproducibility can override that
+default. Authentication bugs should describe the failed state honestly; reporters
+are not required to claim successful sign-in to report a broken login.
+
+AI assistance must be disclosed, and the author remains responsible for the
+change, its tests, and its evidence. Affiliation review is separate from code
+review: both are required. These rules govern future acceptance, not historical
+authorship. See [.github/MAINTAINER-REVIEW.md](.github/MAINTAINER-REVIEW.md)
+for the gate and private-record procedure.
+
+
 
 ## Ground rules
 
@@ -24,6 +78,17 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
 ## Testing
+
+The `login` native suite renders synthetic sign-in outcomes in Chinese at both
+font sizes (1.0/1.3) and light/dark appearance. It changes no credentials and sends
+no account requests. The JVM CAS fixtures cover cookies/form tokens, existing SSO,
+explicit rejection versus incomplete sign-in, challenges, throttling, and relays.
+Use `adb shell am instrument -w -e suite login
+edu.sustech.mobile.test/edu.sustech.mobile.ShareFlowCheck`, then visually inspect
+the captures in the app's external `files/login-check` directory.
+`-e suite login-live` separately uses the device's configured authorized account
+for native CAS sign-in and two TIS reads. It sends no bookings, submissions or
+other account mutations; do not run it with unverified or deliberately wrong credentials.
 
 Use `-e suite emergency` with the native runner. It exercises a lone caller with uncertain
 breathing, immediate120, a trapped119 caller, snake bite, tap-only nearest dorm/floor/entrance

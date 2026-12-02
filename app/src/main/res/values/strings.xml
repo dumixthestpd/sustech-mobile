@@ -12,6 +12,10 @@
     <string name="login_skip_hint">Courses and printing ask for the account again when you open them.</string>
     <string name="login_note">Your account is stored on this phone only and reused for every service, so this is the one time you sign in. Sessions renew themselves; nothing is sent anywhere except the university\'s own sign-in.</string>
     <string name="login_missing_fields">Enter your student ID and password.</string>
+    <string name="login_interactive">School sign-in needs extra verification. Open the official page to check your account.</string>
+    <string name="login_school_sign_in">Open school sign-in</string>
+    <string name="login_throttled">School sign-in is temporarily limited. Wait before retrying.</string>
+    <string name="login_incomplete">School sign-in did not complete. Retry, or check sign-in on the official page.</string>
     <string name="login_rejected">Sign-in was refused — check your student ID and password.</string>
     <string name="login_unreachable">Nothing answered — check your connection. Printing needs the campus network, so it stays signed out off campus.</string>
     <string name="session_expired">Session expired — sign in again.</string>

@@ -40,6 +40,8 @@ public class ShareFlowCheck extends Instrumentation {
     private boolean phoneRegression;
     private boolean accountSettings;
     private boolean emergency;
+    private boolean login;
+    private boolean loginLive;
     private edu.sustech.mobile.reminders.ReminderSettings originalReminders;
 
     @Override public void onCreate(Bundle arguments) {
@@ -61,6 +63,8 @@ public class ShareFlowCheck extends Instrumentation {
         phoneRegression = arguments != null && "phone-regression".equals(arguments.getString("suite"));
         accountSettings = arguments != null && "account-settings".equals(arguments.getString("suite"));
         emergency = arguments != null && "emergency".equals(arguments.getString("suite"));
+        login = arguments != null && "login".equals(arguments.getString("suite"));
+        loginLive = arguments != null && "login-live".equals(arguments.getString("suite"));
         start();
     }
 
@@ -76,6 +80,8 @@ public class ShareFlowCheck extends Instrumentation {
     }
 
     @Override public void onStart() {
+        if (loginLive) { new LoginLiveCheck(this).run(); return; }
+        if (login) { new LoginCheck(this).run(); return; }
         if (emergency) { new EmergencyCheck(this).run(); return; }
         if (accountSettings) { new AccountSettingsCheck(this).run(); return; }
         if (phoneRegression) { new PhoneRegressionCheck(this).run(); return; }

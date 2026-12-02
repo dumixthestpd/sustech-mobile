@@ -44,6 +44,10 @@ class LoginActivity : AppCompatActivity() {
         val progress = findViewById<ProgressBar>(R.id.login_progress)
         val button = findViewById<MaterialButton>(R.id.btn_login)
         val status = findViewById<TextView>(R.id.login_status)
+        val schoolSignIn = findViewById<MaterialButton>(R.id.login_school_sign_in)
+        schoolSignIn.setOnClickListener {
+            startActivity(ServicePortalActivity.intent(this, "https://cas.sustech.edu.cn/cas/login"))
+        }
 
         inputSid.setText(Credentials.sid)
 
@@ -77,6 +81,7 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun signIn(progress: ProgressBar, button: MaterialButton, status: TextView) {
+        val schoolSignIn = findViewById<MaterialButton>(R.id.login_school_sign_in)
         progress.visibility = View.VISIBLE
         button.isEnabled = false
         runIo(
@@ -85,8 +90,8 @@ class LoginActivity : AppCompatActivity() {
                 progress.visibility = View.GONE
                 button.isEnabled = true
                 // Show (and remember) the reason, not just the verdict.
-                status.text = report.detail
-                AppConfig.lastSignInNote = report.detail
+                LoginFeedback.show(report, status, schoolSignIn)
+                AppConfig.lastSignInNote = report.userMessage(this)
                 if (report.detail.isNotEmpty()) Log.w(TAG, "sign-in: $report.detail")
                 when (report.access) {
                     Session.Access.ACCEPTED -> openMain()
@@ -99,6 +104,7 @@ class LoginActivity : AppCompatActivity() {
                     // network fact, not a credential fact: let the user in and
                     // say what happened.
                     Session.Access.UNREACHABLE -> {
+                        if (report.issue != null) return@runIo
                         Toast.makeText(this, R.string.login_unreachable, Toast.LENGTH_LONG).show()
                         openMain()
                     }

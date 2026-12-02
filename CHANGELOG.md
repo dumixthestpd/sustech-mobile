@@ -2,6 +2,13 @@
 
 ## Unreleased — 0.3.32-dev
 
+- Distinguish explicit school-account rejection from verification challenges, request
+  throttling and incomplete CAS sign-in. Keep form tokens/cookies together, prevent
+  automatic credential-POST replay, retain service-specific authcenter relays, and
+  show short localized feedback with an official sign-in entry instead of HTML/scripts.
+- Apply first-contribution SUSTech affiliation review, private verification, current-head
+  logged-in stability evidence and affiliation-aware issue triage to future contributions.
+
 - Replace dense emergency pages with short Mobile-owned action cards, a maximum of eight default
   choices and a separate official call checklist. Remove keyboard/address forms and all emergency
   dependence on Survival. Add offline nearby building selection, optional floor/entrance buttons,

@@ -98,11 +98,20 @@
 
         <TextView
             android:id="@+id/login_status"
+            android:accessibilityLiveRegion="polite"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:textColor="@color/bad"
             android:textSize="12sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/login_school_sign_in"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/login_school_sign_in"
+            android:visibility="gone" />
 
         <TextView
             android:layout_width="match_parent"

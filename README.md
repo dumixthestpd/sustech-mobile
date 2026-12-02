@@ -164,8 +164,10 @@ and sent nowhere else.
 ## About the dev
 
 I am [dumixthestpd](https://github.com/dumixthestpd), same maintainer as `sustech_survival` — a
-non-CS undergrad at SUSTech. This repo is also Agent-written code, known and accepted. Issues and PRs
-welcome.
+non-CS undergrad at SUSTech. This repo is also Agent-written code, known and accepted.
+Anyone can report issues. First-time PR authors need SUSTech affiliation review
+through a clear GitHub statement or private verification; functional changes need
+authorized logged-in stability evidence. See [Contributing](CONTRIBUTING.md).
 
 ## License & funding
 

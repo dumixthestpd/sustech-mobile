@@ -9,6 +9,10 @@
     <string name="login_skip_hint">打开课程或打印服务时，系统会再次请求登录。</string>
     <string name="login_note">账号仅保存在此设备上，供各项服务使用。登录状态会自动续期；凭据仅发送至学校的登录服务。</string>
     <string name="login_missing_fields">请输入学号和密码。</string>
+    <string name="login_interactive">学校登录需要额外验证。请打开学校登录页检查账号状态。</string>
+    <string name="login_school_sign_in">打开学校登录页</string>
+    <string name="login_throttled">学校暂时限制了登录请求，请稍后重试。</string>
+    <string name="login_incomplete">学校登录未完成。请重试，或打开学校登录页检查。</string>
     <string name="login_rejected">登录被拒绝，请检查学号和密码。</string>
     <string name="login_unreachable">无法连接，请检查网络。打印服务需要校园网络，校外无法登录。</string>
     <string name="session_expired">登录已过期，请重新登录。</string>
