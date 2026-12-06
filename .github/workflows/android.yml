@@ -27,6 +27,13 @@ jobs:
         with:
           gradle-version: 8.7
       - name: Run unit tests
+        run: python3 tools/check_emergency.py && python3 tools/test_emergency_data.py
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Check contribution eligibility policy
+        run: node --test .github/policy/contribution-policy.test.cjs
+      - name: Run Android unit tests
         run: ./gradlew testDebugUnitTest --no-daemon
       - name: Build debug APK
         run: ./gradlew assembleDebug --no-daemon

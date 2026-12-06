@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+ <string name="service_emergency">Emergency</string>
+ <string name="service_emergency_summary">First aid, fire, police, disasters</string>
+ <string name="emergency_location_title">Report the location</string>
+ <string name="emergency_locating">Locating…</string>
+ <string name="emergency_location_off">Location is off. Enter the building and floor.</string>
+ <string name="emergency_location_denied">Location access unavailable. Enter the building and floor.</string>
+ <string name="emergency_location_missing">No current fix. Enter the building and floor.</string>
+ <string name="emergency_location_ready">Location acquired</string>
+ <string name="emergency_place_hint">Visible building, street, shop or landmark</string>
+ <string name="emergency_enter_place">Enter a visible building or landmark; coordinates alone are not an address</string>
+ <string name="emergency_retry_location">Locate again</string>
+ <string name="emergency_enable_location">Enable location</string>
+ <string name="emergency_permission_settings">Location access settings</string>
+ <string name="emergency_allow_location">Allow location</string>
+ <string name="emergency_open_map">Open map</string>
+ <string name="emergency_share_location">Share location</string>
+ <string name="emergency_copy_location">Copy location</string>
+ <string name="emergency_share_prefix">Emergency assistance · SUSTech Mobile</string>
+ <string name="emergency_report_prompt">Report the building, floor, room, incident and number of people affected.</string>
+ <string name="emergency_coordinates">Coordinates (WGS84): %1$s · ±%2$s m</string>
+ <string name="emergency_no_dialer">No dialer on this device</string>
+ <string name="emergency_copy_number">Copy number</string>
+ <string name="emergency_copied">Copied</string>
+ <string name="emergency_no_handler">No app can open this action</string>
+ <string name="emergency_sources">Sources &amp; map credits</string>
+ <string name="emergency_community">Community source</string>
+ <string name="emergency_source_details">Checked: %1$s. Mobile owns the scenarios and place list. Call checklists follow official emergency, fire and police advice. Map attribution is preserved.</string>
+ <string name="emergency_map_history">Historical map; old printed phone numbers hidden. Confirm equipment on site.</string>
+ <item type="id" name="emergency_call_120" />
+ <item type="id" name="emergency_call_110" />
+ <item type="id" name="emergency_call_119" />
+ <item type="id" name="emergency_guide_title" />
+ <item type="id" name="emergency_map_view" />
+ <string name="emergency_choose_situation">What happened?</string>
+ <string name="emergency_search">Search: snake, burn, dorm…</string>
+ <string name="emergency_direct_calls">Call for help directly</string>
+ <string name="emergency_previous">Previous</string>
+ <string name="emergency_next">Next</string>
+ <string name="emergency_other_situation">Choose another situation</string>
+ <string name="emergency_step_number">Step %1$d</string>
+ <string name="emergency_dial_named">Call %1$s · %2$s</string>
+ <string name="emergency_say_this">Say this on the call</string>
+ <string name="emergency_copy_speech">Copy call script</string>
+ <string name="emergency_large_speech">Call checklist</string>
+ <string name="emergency_edit_scene">Add location and details</string>
+ <string name="emergency_return_reading">Return to the guide</string>
+ <string name="emergency_use_suggestion">Use this nearby address, then add the floor</string>
+ <string name="emergency_indoor_hint">Floor, room, entrance or visible landmark</string>
+ <string name="emergency_details_hint">Confirmed details (optional)</string>
+ <string name="emergency_copy_address">Copy readable address</string>
+ <string name="emergency_share_helper">Share with helper</string>
+ <string name="emergency_map_search_label">Map search by address; receiver should confirm:</string>
+ <string name="emergency_map_pin_label">Map point (use text for floor/entrance):</string>
+ <string name="emergency_suggested_address">Approximate nearby address; please check:
+%1$s</string>
+ <string name="emergency_fix_without_address">Map point available; no readable address yet. Enter a building or landmark you can see.</string>
+ <string name="emergency_call_return_note">Switch back here to read during the call. Answer the dispatcher’s questions and do not hang up first.</string>
+ <item type="id" name="emergency_speech" />
+ <item type="id" name="emergency_indoor" />
+ <item type="id" name="emergency_details" />
+ <item type="id" name="emergency_place" />
+ <item type="id" name="emergency_location_status" />
+ <string name="emergency_building_unknown">The building is not yet known; the visible clue is: %1$s</string>
+ <string name="emergency_map_needs_place">Enter a building, street or landmark to search the map.</string>
+ <string name="emergency_on_campus">I am on the SUSTech campus</string>
+ <string name="emergency_campus_address">Southern University of Science and Technology, 1088 Xueyuan Avenue, Nanshan, Shenzhen</string>
+ <string name="emergency_location_accuracy">Phone location uncertainty: about %1$d m.</string>
+ <string name="emergency_map_zoom_in">+ Zoom in</string>
+ <string name="emergency_map_zoom_out">− Zoom out</string>
+ <string name="emergency_observation">Current observation: %1$s</string>
+ <string name="emergency_more">More</string>
+ <string name="emergency_call_short">Call %1$s</string>
+ <string name="emergency_pick_place">Choose incident location</string>
+ <string name="emergency_incident_place">Where is the incident?</string>
+ <string name="emergency_nearby_places">Nearby places</string>
+ <string name="emergency_use_place">Use this place</string>
+ <string name="emergency_group_dorm">Student dorms</string>
+ <string name="emergency_group_lychee">Lychee Hills</string>
+ <string name="emergency_group_hui">Hui Yuan</string>
+ <string name="emergency_group_joy">Joy Highland</string>
+ <string name="emergency_group_study">Teaching / research</string>
+ <string name="emergency_group_gates">Gates / stops</string>
+ <string name="emergency_group_housing">Staff housing</string>
+ <string name="emergency_campus_outdoors">Outdoors on campus</string>
+ <string name="emergency_outdoors">Outdoors</string>
+ <string name="emergency_share_phone_point">Share phone position with helper</string>
+ <string name="emergency_phone_point">My phone position</string>
+ <string name="emergency_which_floor">Which floor?</string>
+ <string name="emergency_floor">Floor %1$d</string>
+ <string name="emergency_more_floors">Other floors</string>
+ <string name="emergency_ground_outside">Outside / skip floor</string>
+ <string name="emergency_choose_landmark">Which entrance or landmark?</string>
+ <string name="emergency_entrance_main">Main entrance</string>
+ <string name="emergency_entrance_east">East side</string>
+ <string name="emergency_entrance_west">West side</string>
+ <string name="emergency_entrance_south">South side</string>
+ <string name="emergency_entrance_north">North side</string>
+ <string name="emergency_lift">By the lift</string>
+ <string name="emergency_stairs">By the stairs</string>
+ <string name="emergency_corridor">Corridor</string>
+ <string name="emergency_show_driver">Show the campus bus driver</string>
+ <string name="emergency_driver_message">Please stop and help!
+Someone needs first aid. Please help fetch an AED or first-aid kit.</string>
+ <string name="emergency_campus_short">SUSTech</string>
+ <string name="emergency_other_places">Choose by campus area</string>
+ <string name="emergency_call_guide_source">Official call guidance</string>
+ <string name="emergency_call_location">Incident location</string>
+ <string name="emergency_call_incident">What happened</string>
+ <string name="emergency_call_others">Dispatch may also ask</string>
+ <string name="emergency_change_floor">Choose floor</string>
+ <string name="emergency_change_entrance">Choose entrance</string>
+ <string name="emergency_change_place">Change location</string>
+</resources>

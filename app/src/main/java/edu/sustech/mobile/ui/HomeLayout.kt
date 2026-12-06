@@ -11,6 +11,7 @@ data class HomeLayout(
     val landing: String = "home",
     val schedule: String = "day",
     val emphasis: Boolean = true,
+    val showSubmittedDeadlines: Boolean = false,
 ) {
     fun displayed(): List<String> = (listOf(hero) + order).filter { it in visible && it in MODULES }.distinct()
 
@@ -40,6 +41,7 @@ object HomePreferences {
             landing = p.getString("landing", "home").orEmpty(),
             schedule = "day",
             emphasis = p.getBoolean("emphasis", true),
+            showSubmittedDeadlines = p.getBoolean("show_submitted", false),
         )
         return HomeLayout.normalize(value, edu.sustech.mobile.service.Services.all.map { it.id })
     }
@@ -47,11 +49,12 @@ object HomePreferences {
         val v = HomeLayout.normalize(value, edu.sustech.mobile.service.Services.all.map { it.id })
         prefs(context).edit().putString("hero", v.hero).putString("order", v.order.joinToString(","))
             .putString("visible", v.visible.joinToString(",")).putString("services", v.services.joinToString(","))
-            .putString("landing", v.landing).putString("schedule", v.schedule).putBoolean("emphasis", v.emphasis).apply()
+            .putString("landing", v.landing).putString("schedule", v.schedule).putBoolean("emphasis", v.emphasis)
+            .putBoolean("show_submitted", v.showSubmittedDeadlines).apply()
     }
     fun reset(context: Context) {
         val editor = prefs(context).edit()
-        listOf("hero", "order", "visible", "services", "landing", "schedule", "emphasis").forEach { editor.remove(it) }
+        listOf("hero", "order", "visible", "services", "landing", "schedule", "emphasis", "show_submitted").forEach { editor.remove(it) }
         editor.apply()
     }
     fun busSelection(context: Context): Pair<String, String> = prefs(context).let {

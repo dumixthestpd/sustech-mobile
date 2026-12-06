@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/action_update" android:icon="@drawable/ic_update"
+        android:title="@string/update_get" android:visible="false" app:showAsAction="always" />
+    <item android:id="@+id/action_emergency" android:icon="@drawable/ic_emergency"
+        android:title="@string/service_emergency" app:showAsAction="always" />
     <item android:id="@+id/action_refresh" android:icon="@drawable/ic_refresh"
         android:title="@string/action_refresh" app:showAsAction="ifRoom" />
-    <item android:id="@+id/action_forget" android:title="@string/action_forget"
-        app:showAsAction="never" />
 </menu>

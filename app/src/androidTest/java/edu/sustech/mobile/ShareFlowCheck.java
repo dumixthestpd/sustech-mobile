@@ -32,17 +32,67 @@ public class ShareFlowCheck extends Instrumentation {
     private boolean search;
     private boolean homeLayout;
     private boolean homeRefine;
+    private boolean surface;
+    private boolean appearance;
+    private boolean reminders;
+    private boolean submittedDisplay;
+    private boolean launcherShortcuts;
+    private boolean phoneRegression;
+    private boolean accountSettings;
+    private boolean emergency;
+    private boolean login;
+    private boolean loginLive;
+    private boolean experimental;
+    private edu.sustech.mobile.reminders.ReminderSettings originalReminders;
 
     @Override public void onCreate(Bundle arguments) {
         super.onCreate(arguments);
+        edu.sustech.mobile.core.App.INSTANCE.init(getTargetContext());
+        originalReminders = edu.sustech.mobile.reminders.ReminderPreferences.INSTANCE.read(getTargetContext());
+        // Synthetic Today fixtures must never replace the user's real reminder snapshot.
+        edu.sustech.mobile.reminders.ReminderPreferences.INSTANCE.write(getTargetContext(),
+            new edu.sustech.mobile.reminders.ReminderSettings(false, originalReminders.getLeadMinutes()));
         dashboard = arguments != null && "dashboard".equals(arguments.getString("suite"));
         search = arguments != null && "search".equals(arguments.getString("suite"));
         homeLayout = arguments != null && "layout".equals(arguments.getString("suite"));
         homeRefine = arguments != null && "refine".equals(arguments.getString("suite"));
+        surface = arguments != null && "surface".equals(arguments.getString("suite"));
+        appearance = arguments != null && "appearance".equals(arguments.getString("suite"));
+        reminders = arguments != null && "reminders".equals(arguments.getString("suite"));
+        submittedDisplay = arguments != null && "submitted-display".equals(arguments.getString("suite"));
+        launcherShortcuts = arguments != null && "shortcuts".equals(arguments.getString("suite"));
+        phoneRegression = arguments != null && "phone-regression".equals(arguments.getString("suite"));
+        accountSettings = arguments != null && "account-settings".equals(arguments.getString("suite"));
+        emergency = arguments != null && "emergency".equals(arguments.getString("suite"));
+        login = arguments != null && "login".equals(arguments.getString("suite"));
+        loginLive = arguments != null && "login-live".equals(arguments.getString("suite"));
+        experimental = arguments != null && "experimental".equals(arguments.getString("suite"));
         start();
     }
 
+    @Override public void finish(int code, Bundle results) {
+        if (originalReminders != null) {
+            edu.sustech.mobile.reminders.ReminderPreferences.INSTANCE.write(getTargetContext(), originalReminders);
+            edu.sustech.mobile.reminders.DeadlineReminderEngine.INSTANCE.configure(getTargetContext());
+            // Instrumentation.finish kills the process without the normal Activity flush.
+            getTargetContext().getSharedPreferences("bb_deadline_reminders", 0).edit().commit();
+            originalReminders = null;
+        }
+        super.finish(code, results);
+    }
+
     @Override public void onStart() {
+        if (experimental) { new ExperimentalCheck(this).run(); return; }
+        if (loginLive) { new LoginLiveCheck(this).run(); return; }
+        if (login) { new LoginCheck(this).run(); return; }
+        if (emergency) { new EmergencyCheck(this).run(); return; }
+        if (accountSettings) { new AccountSettingsCheck(this).run(); return; }
+        if (phoneRegression) { new PhoneRegressionCheck(this).run(); return; }
+        if (launcherShortcuts) { new LauncherShortcutCheck(this).run(); return; }
+        if (submittedDisplay) { new SubmittedDisplayCheck(this).run(); return; }
+        if (reminders) { new ReminderCheck(this).run(); return; }
+        if (appearance) { new BusAppearanceCheck(this).run(); return; }
+        if (surface) { new SurfaceCheck(this).run(); return; }
         if (homeRefine) { new HomeRefineCheck(this).run(); return; }
         if (homeLayout) { new HomeLayoutCheck(this).run(); return; }
         if (dashboard) { new DashboardCheck(this).run(); return; }

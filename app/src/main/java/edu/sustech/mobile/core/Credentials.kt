@@ -54,6 +54,10 @@ object Credentials {
     fun save(sid: String, password: String) {
         val cleanSid = sid.trim()
         if (cleanSid.isEmpty() || password.isEmpty()) return
+        // A rejected sign-in clears the stored SID but keeps the username for account-switch detection.
+        val previousSid = this.sid.ifBlank { AppConfig.lastUsername }
+        if (previousSid.isNotBlank() && previousSid != cleanSid)
+            edu.sustech.mobile.reminders.DeadlineReminderEngine.forgetAccount(appContext)
         prefs.edit()
             .putString(KEY_SID, cleanSid)
             .putString(KEY_PASSWORD, password)
@@ -76,6 +80,7 @@ object Credentials {
     }
 
     fun clear() {
+        edu.sustech.mobile.reminders.DeadlineReminderEngine.forgetAccount(appContext)
         prefs.edit().clear().apply()
     }
 }

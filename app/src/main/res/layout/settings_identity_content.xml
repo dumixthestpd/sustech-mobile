@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.google.android.material.card.MaterialCardView style="@style/CardBase" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/account_title" android:textColor="@color/ink" android:textSize="16sp" android:textStyle="bold" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/account_identity" android:textAppearance="@style/FieldLabel" />
+            <TextView android:id="@+id/account_identity" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/account_unknown" android:textAppearance="@style/FieldValue" />
+            <TextView android:id="@+id/account_identity_state" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/account_creds_missing" android:textColor="@color/ink_muted" android:textSize="12sp" />
+            <TextView android:id="@+id/account_signed_out" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/account_not_signed_in" android:textAppearance="@style/FieldValue" android:visibility="gone" />
+            <LinearLayout
+                android:id="@+id/account_diagnostics"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/account_session"
+                    android:textAppearance="@style/FieldLabel" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/session_courses_label"
+                    android:textColor="@color/ink_muted"
+                    android:textSize="12sp" />
+                <TextView
+                    android:id="@+id/account_tis_session"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/account_session_invalid"
+                    android:textAppearance="@style/FieldValue" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/session_printing_label"
+                    android:textColor="@color/ink_muted"
+                    android:textSize="12sp" />
+                <TextView
+                    android:id="@+id/account_print_session"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/account_session_invalid"
+                    android:textAppearance="@style/FieldValue" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/network_label"
+                    android:textAppearance="@style/FieldLabel" />
+                <TextView
+                    android:id="@+id/account_network"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/empty_loading"
+                    android:textAppearance="@style/FieldValue" />
+            </LinearLayout>
+            <com.google.android.material.button.MaterialButton android:id="@+id/btn_forget" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/account_forget" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <com.google.android.material.card.MaterialCardView android:id="@+id/card_server" style="@style/CardBase" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/account_dev_title" android:textColor="@color/ink" android:textSize="16sp" android:textStyle="bold" />
+            <com.google.android.material.textfield.TextInputLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:hint="@string/server_hint">
+                <com.google.android.material.textfield.TextInputEditText android:id="@+id/input_server" android:layout_width="match_parent" android:layout_height="wrap_content" android:inputType="textUri" android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <com.google.android.material.button.MaterialButton android:id="@+id/btn_server_save" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/action_confirm" />
+            <TextView android:id="@+id/account_server" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/ink_muted" android:textSize="12sp" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</merge>

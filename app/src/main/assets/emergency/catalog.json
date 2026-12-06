@@ -1,0 +1,4914 @@
+{
+  "schema": 1,
+  "checked_on": "2026-11-29",
+  "region": "CN-Shenzhen-SUSTech",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Adapted from SUSTech Online (sustech-cra/sustech-online-ng), SUSTech Emergency Rescue Team and the official sources listed below. Maps are unmodified. This emergency dataset and its adaptations are CC BY-SA 4.0; application code has its own license.",
+  "sources": [
+    {
+      "id": "online",
+      "title": "SUSTech Online · 应急处理",
+      "url": "https://sustech.online/emergency/",
+      "kind": "community",
+      "updated": "2022-11-19"
+    },
+    {
+      "id": "manual",
+      "title": "南方科技大学应急手册 · 应急救援队",
+      "url": "https://mirrors.sustech.edu.cn/git/sustech-online/sustech-online-ng/-/raw/master/docs/emergency/应急手册Emergency_manual2020.pdf",
+      "kind": "community",
+      "updated": "2020-08-01"
+    },
+    {
+      "id": "campus",
+      "title": "SUSTech · Official contacts",
+      "url": "https://www.sustech.edu.cn/en/contact_us.html",
+      "kind": "official"
+    },
+    {
+      "id": "campus_services",
+      "title": "南方科技大学研究生安全应急实施细则 · 附2",
+      "url": "https://ess.sustech.edu.cn/attached/file/20181120/20181120144558_31353.pdf",
+      "kind": "official",
+      "updated": "2018-11-20"
+    },
+    {
+      "id": "call120",
+      "title": "北京市卫生健康委员会 · 正确拨打120",
+      "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202607/t20260713_4759730.html",
+      "kind": "official",
+      "updated": "2026-07-13"
+    },
+    {
+      "id": "cpr",
+      "title": "深圳市卫生健康委员会 · 2026年第2期宣传栏",
+      "url": "https://wjw.sz.gov.cn/attachment/1/1721/1721000/12830436.pdf",
+      "kind": "official",
+      "updated": "2026"
+    },
+    {
+      "id": "fire",
+      "title": "国家卫生健康委员会 · 中国公民健康素养（2024年版）第64条",
+      "url": "https://www.nhc.gov.cn/wjw/yjzj/202404/c30d31cb877749ce94ce23d2c55ad973/files/1733220375762_77083.pdf",
+      "kind": "official",
+      "updated": "2024"
+    },
+    {
+      "id": "electric",
+      "title": "深圳市公安局 · 发生触电事故怎么办",
+      "url": "https://ga.sz.gov.cn/gkmlpt/content/9/9444/post_9444845.html",
+      "kind": "official"
+    },
+    {
+      "id": "heat",
+      "title": "北京急救中心 · 中暑急救",
+      "url": "https://www.120beijing.cn/content/15961?channelId=201",
+      "kind": "official",
+      "updated": "2026"
+    },
+    {
+      "id": "earthquake",
+      "title": "深圳市应急管理局 · 地震预警信息公众使用指引",
+      "url": "https://yjgl.sz.gov.cn/zwgk/xxgkml/qt/tzgg/content/post_12507372.html",
+      "kind": "official",
+      "updated": "2025"
+    },
+    {
+      "id": "storm",
+      "title": "深圳市应急管理局 · 龙舟水避险指南",
+      "url": "https://yjgl.sz.gov.cn/gkmlpt/content/12/12848/post_12848721.html",
+      "kind": "official",
+      "updated": "2026"
+    },
+    {
+      "id": "storm_rules",
+      "title": "深圳市水务局 · 台风暴雨灾害公众防御指引",
+      "url": "https://swj.sz.gov.cn/xxgk/zfxxgkml/lsgd/yjgl/content/post_2922106.html",
+      "kind": "official"
+    },
+    {
+      "id": "campus_property",
+      "title": "南科大学工在线 · 校园报修",
+      "url": "https://osa.sustech.edu.cn/affairs/293.html",
+      "kind": "official",
+      "updated": "2026-07-12"
+    },
+    {
+      "id": "campus_response",
+      "title": "南科大 · 安全护航校园开放（平安南科大与暖心服务）",
+      "url": "https://learning.sustech.edu.cn/jczlcxj/2023/2131.html",
+      "kind": "official",
+      "updated": "2023"
+    },
+    {
+      "id": "campus_redcross",
+      "title": "中国红十字会 · 南科大红十字会学生分会工作侧记",
+      "url": "https://www.redcross.org.cn/html/2024-01/97599.html",
+      "kind": "official",
+      "updated": "2024-01-23"
+    },
+    {
+      "id": "snake",
+      "title": "深圳市急救中心 · 抗蛇毒血清医院与蛇伤急救",
+      "url": "https://wjw.sz.gov.cn/szsjjzx/zxxx/content/post_12674105.html",
+      "kind": "official",
+      "updated": "2026-03-09"
+    },
+    {
+      "id": "aha2025",
+      "title": "American Heart Association · 2025 CPR/ECC Guidelines Highlights",
+      "url": "https://www.heart.org/-/media/CPR-Files/2025-documents-for-cpr-heart-edits-posting/Resuscitation-Science/JN1567_ZHCN_Hghlghts_2025ECCGuidelinesFinal_251022.pdf",
+      "kind": "official",
+      "updated": "2025"
+    },
+    {
+      "id": "choking",
+      "title": "国家卫健委 · 新版气道梗阻急救指引（首都之窗转载）",
+      "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202603/t20260326_4566571.html",
+      "kind": "official",
+      "updated": "2026-03-26"
+    },
+    {
+      "id": "burn",
+      "title": "WHO · Burns",
+      "url": "https://www.who.int/zh/news-room/fact-sheets/detail/burns",
+      "kind": "official",
+      "updated": "2026-10-21"
+    },
+    {
+      "id": "animal",
+      "title": "国家疾控局 · 狂犬病暴露预防处置规范2023",
+      "url": "https://www.ndcpa.gov.cn/jbkzzx/c100012/common/content/content_1706568784078565376.html",
+      "kind": "official",
+      "updated": "2023"
+    },
+    {
+      "id": "bleeding",
+      "title": "北京急救中心 · 外伤出血与异物处理",
+      "url": "https://wjw.beijing.gov.cn/xwzx_20031/jcdt/202008/t20200807_1976214.html",
+      "kind": "official",
+      "updated": "2020-08-07"
+    },
+    {
+      "id": "poison",
+      "title": "武汉市红十字会 · 中毒的紧急处理",
+      "url": "https://www.wuhanrc.org.cn/info/1061/1082.htm",
+      "kind": "official",
+      "updated": "2014-12-26"
+    },
+    {
+      "id": "stroke",
+      "title": "北京市卫健委 · 脑卒中症状识别与急救",
+      "url": "https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202508/t20250824_4182094.html",
+      "kind": "official",
+      "updated": "2025-08-24"
+    },
+    {
+      "id": "drowning",
+      "title": "国家消防救援局 · 发现有人溺水的救护步骤",
+      "url": "https://www.119.gov.cn/kp/zjts/qtzh/2023/38687.shtml",
+      "kind": "official",
+      "updated": "2023-07-31"
+    },
+    {
+      "id": "elevator",
+      "title": "深圳市公安局 · 电梯故障自救",
+      "url": "https://ga.sz.gov.cn/gkmlpt/content/11/11084/post_11084079.html",
+      "kind": "official",
+      "updated": "2024-01-08"
+    },
+    {
+      "id": "allergy",
+      "title": "国家卫健委 · 严重过敏反应标准",
+      "url": "https://www.nhc.gov.cn/cms-search/downFiles/cd96ad2555d645849fe2baeded5093ac.pdf",
+      "kind": "official"
+    },
+    {
+      "id": "snake_firstaid",
+      "title": "CDC/NIOSH · Venomous snakes: first aid and harmful practices",
+      "url": "https://www.cdc.gov/niosh/outdoor-workers/about/venomous-snakes.html",
+      "kind": "official",
+      "updated": "2026-09-23"
+    },
+    {
+      "id": "mobile_places",
+      "title": "Campus facility point dataset",
+      "url": "https://bus.sustcra.com/geojson/sustech_bldg.json",
+      "kind": "community",
+      "updated": "2026-11-29"
+    }
+  ],
+  "contacts": [
+    {
+      "id": "ambulance",
+      "phone": "120",
+      "name": {
+        "en": "Ambulance",
+        "zh": "医疗急救",
+        "ru": "Скорая помощь"
+      },
+      "sources": [
+        "call120",
+        "online"
+      ]
+    },
+    {
+      "id": "police",
+      "phone": "110",
+      "name": {
+        "en": "Police",
+        "zh": "公安报警",
+        "ru": "Полиция"
+      },
+      "sources": [
+        "campus_services",
+        "online"
+      ]
+    },
+    {
+      "id": "fire",
+      "phone": "119",
+      "name": {
+        "en": "Fire & rescue",
+        "zh": "火警救援",
+        "ru": "Пожарная служба"
+      },
+      "sources": [
+        "fire",
+        "campus_services"
+      ]
+    },
+    {
+      "id": "security",
+      "phone": "075588010110",
+      "name": {
+        "en": "Campus security",
+        "zh": "校园安保",
+        "ru": "Охрана кампуса"
+      },
+      "sources": [
+        "campus"
+      ]
+    },
+    {
+      "id": "campus_service",
+      "phone": "075588010123",
+      "name": {
+        "zh": "校园物业客服",
+        "en": "Campus property desk",
+        "ru": "Служба кампуса"
+      },
+      "sources": [
+        "campus_property"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "aed",
+      "title": {
+        "en": "Campus AED map",
+        "zh": "校内 AED 分布图",
+        "ru": "Карта AED кампуса"
+      },
+      "asset": "aed-map.jpg",
+      "sources": [
+        "online"
+      ],
+      "historical": true,
+      "sha256": "63275c7164b2181a798bb822c614517b5df2d1f4b18a3e77c743aa14ad74407b",
+      "image_size": [
+        1600,
+        1800
+      ],
+      "hidden_regions": [
+        [
+          5,
+          1150,
+          380,
+          1430
+        ]
+      ]
+    },
+    {
+      "id": "first_aid",
+      "title": {
+        "en": "First-aid kit map",
+        "zh": "校内急救箱分布图",
+        "ru": "Карта аптечек"
+      },
+      "asset": "first-aid-map.jpg",
+      "sources": [
+        "online"
+      ],
+      "historical": true,
+      "sha256": "52f3490c1917ca7521f417224e8b11918200f0ec601617bac348046226af3959",
+      "image_size": [
+        1600,
+        1800
+      ],
+      "hidden_regions": [
+        [
+          1100,
+          1115,
+          1595,
+          1395
+        ]
+      ]
+    },
+    {
+      "id": "manual",
+      "title": {
+        "en": "Full emergency manual",
+        "zh": "完整应急手册",
+        "ru": "Полное руководство"
+      },
+      "url": "https://mirrors.sustech.edu.cn/git/sustech-online/sustech-online-ng/-/raw/master/docs/emergency/应急手册Emergency_manual2020.pdf",
+      "sources": [
+        "manual"
+      ]
+    },
+    {
+      "id": "medical_guide",
+      "title": {
+        "en": "Medical care guide",
+        "zh": "就医指南",
+        "ru": "Медицинская помощь"
+      },
+      "url": "https://sustech.online/service/medical-treatment/",
+      "sources": [
+        "online"
+      ]
+    }
+  ],
+  "situations": [
+    {
+      "id": "collapse",
+      "title": {
+        "zh": "有人倒下，叫不醒",
+        "en": "Collapsed, not responding",
+        "ru": "Collapsed, not responding"
+      },
+      "summary": {
+        "zh": "有人倒下，呼唤后没有反应",
+        "en": "Someone has collapsed and does not respond",
+        "ru": "Someone has collapsed and does not respond"
+      },
+      "contacts": [
+        "ambulance"
+      ],
+      "resources": [
+        "aed"
+      ],
+      "sources": [
+        "cpr",
+        "aha2025",
+        "call120",
+        "campus_redcross",
+        "campus_response"
+      ],
+      "category": "aid",
+      "incident": {
+        "zh": "有人倒下，呼唤后没有反应",
+        "en": "Someone has collapsed and does not respond",
+        "ru": "Someone has collapsed and does not respond"
+      },
+      "flow": [
+        {
+          "id": "check",
+          "title": {
+            "zh": "拨120，打开免提",
+            "en": "Call120 on speaker",
+            "ru": "Call120 on speaker"
+          },
+          "body": {
+            "zh": "接通后开免提，跟着接线员做。",
+            "en": "Use speakerphone and follow the dispatcher.",
+            "ru": "Use speakerphone and follow the dispatcher."
+          },
+          "call": "ambulance",
+          "next": "collapse#check_2",
+          "choices": [
+            {
+              "label": {
+                "zh": "已经叫不醒，直接看呼吸",
+                "en": "Already unresponsive: check breathing",
+                "ru": "Already unresponsive: check breathing"
+              },
+              "target": "collapse#check_3"
+            }
+          ],
+          "calls": []
+        },
+        {
+          "id": "check_2",
+          "title": {
+            "zh": "轻拍双肩，大声呼叫",
+            "en": "Check responsiveness",
+            "ru": "Check responsiveness"
+          },
+          "body": {
+            "zh": "问：“你怎么了？能听见吗？”",
+            "en": "Tap both shoulders and call out: Can you hear me?",
+            "ru": "Tap both shoulders and call out: Can you hear me?"
+          },
+          "call": "ambulance",
+          "next": "collapse#check_3",
+          "calls": []
+        },
+        {
+          "id": "check_3",
+          "title": {
+            "zh": "看呼吸，最多10秒",
+            "en": "Check breathing, up to10 seconds",
+            "ru": "Check breathing, up to10 seconds"
+          },
+          "body": {
+            "zh": "看胸腹是否正常起伏。\n只有喘息不算正常呼吸。",
+            "en": "Look for normal chest movement.\nGasping is not normal breathing.",
+            "ru": "Look for normal chest movement.\nGasping is not normal breathing."
+          },
+          "call": "ambulance",
+          "choices": [
+            {
+              "label": {
+                "zh": "没有正常呼吸/只有喘息",
+                "en": "No normal breathing / only gasps",
+                "ru": "No normal breathing / only gasps"
+              },
+              "target": "collapse#cpr",
+              "incident": {
+                "zh": "有人叫不醒，没有正常呼吸或只有喘息",
+                "en": "Someone is unresponsive and is not breathing normally or is only gasping",
+                "ru": "Someone is unresponsive and is not breathing normally or is only gasping"
+              }
+            },
+            {
+              "label": {
+                "zh": "我判断不清",
+                "en": "I cannot tell",
+                "ru": "I cannot tell"
+              },
+              "target": "collapse#cpr",
+              "incident": {
+                "zh": "有人叫不醒，我判断不清是否正常呼吸",
+                "en": "Someone is unresponsive and I cannot tell whether they are breathing normally",
+                "ru": "Someone is unresponsive and I cannot tell whether they are breathing normally"
+              }
+            },
+            {
+              "label": {
+                "zh": "有正常呼吸",
+                "en": "Breathing normally",
+                "ru": "Breathing normally"
+              },
+              "target": "collapse#breathing"
+            }
+          ],
+          "calls": []
+        },
+        {
+          "id": "cpr",
+          "title": {
+            "zh": "成人：按压胸口正中",
+            "en": "Adult: compress the chest",
+            "ru": "Adult: compress the chest"
+          },
+          "body": {
+            "zh": "双手叠放，手臂伸直。\n每分钟100—120次，深5—6厘米，让胸廓回弹。",
+            "en": "Hands in the chest centre, arms straight.\n100–120/min,5–6cm deep, allowing chest recoil.",
+            "ru": "Hands in the chest centre, arms straight.\n100–120/min,5–6cm deep, allowing chest recoil."
+          },
+          "call": "ambulance",
+          "choices": [
+            {
+              "label": {
+                "zh": "儿童／婴儿／年龄不清楚",
+                "en": "Child / infant / uncertain age",
+                "ru": "Child / infant / uncertain age"
+              },
+              "target": "collapse#age"
+            }
+          ],
+          "next": "collapse#aed",
+          "choices_first": true,
+          "calls": []
+        },
+        {
+          "id": "breathing",
+          "title": {
+            "zh": "留在患者身旁",
+            "en": "Stay beside the person",
+            "ru": "Stay beside the person"
+          },
+          "body": {
+            "zh": "保持呼吸通畅，持续观察呼吸。",
+            "en": "Keep their airway clear and watch their breathing.",
+            "ru": "Keep their airway clear and watch their breathing."
+          },
+          "call": "ambulance",
+          "incident": {
+            "zh": "有人叫不醒，但目前有正常呼吸",
+            "en": "Someone is unresponsive but is currently breathing normally",
+            "ru": "Someone is unresponsive but is currently breathing normally"
+          },
+          "next": "collapse#breathing_2",
+          "calls": []
+        },
+        {
+          "id": "breathing_2",
+          "title": {
+            "zh": "不喂水、不喂药",
+            "en": "Do not give food, water or medicine",
+            "ru": "Do not give food, water or medicine"
+          },
+          "body": {
+            "zh": "按120指导照看患者。",
+            "en": "Continue following120.",
+            "ru": "Continue following120."
+          },
+          "call": "ambulance",
+          "next": "collapse#support",
+          "choices": [
+            {
+              "label": {
+                "zh": "呼吸变得不正常／只有喘息",
+                "en": "Breathing becomes abnormal / only gasping",
+                "ru": "Breathing becomes abnormal / only gasping"
+              },
+              "target": "collapse#cpr",
+              "incident": {
+                "zh": "有人叫不醒，没有正常呼吸或只有喘息",
+                "en": "Someone is unresponsive and is not breathing normally or is only gasping",
+                "ru": "Someone is unresponsive and is not breathing normally or is only gasping"
+              }
+            },
+            {
+              "label": {
+                "zh": "我判断不清",
+                "en": "I cannot tell",
+                "ru": "I cannot tell"
+              },
+              "target": "collapse#cpr",
+              "incident": {
+                "zh": "有人叫不醒，我判断不清是否正常呼吸",
+                "en": "Someone is unresponsive and I cannot tell whether they are breathing normally",
+                "ru": "Someone is unresponsive and I cannot tell whether they are breathing normally"
+              }
+            }
+          ],
+          "incident": {
+            "zh": "有人叫不醒，但目前有正常呼吸",
+            "en": "Someone is unresponsive but is currently breathing normally",
+            "ru": "Someone is unresponsive but is currently breathing normally"
+          },
+          "calls": []
+        },
+        {
+          "id": "aed",
+          "title": {
+            "zh": "请旁人取急救设备",
+            "en": "Ask a bystander to fetch an AED",
+            "ru": "Ask a bystander to fetch an AED"
+          },
+          "body": {
+            "zh": "你继续按压，让旁人取AED。",
+            "en": "Keep compressing while someone fetches the AED.",
+            "ru": "Keep compressing while someone fetches the AED."
+          },
+          "call": "ambulance",
+          "resources": [
+            "aed"
+          ],
+          "choices": [
+            {
+              "label": {
+                "zh": "已拿到AED",
+                "en": "AED is here",
+                "ru": "AED is here"
+              },
+              "target": "collapse#use_aed"
+            },
+            {
+              "label": {
+                "zh": "旁边有校巴和帮手",
+                "en": "A bus and helper are nearby",
+                "ru": "A bus and helper are nearby"
+              },
+              "target": "collapse#bus"
+            },
+            {
+              "label": {
+                "zh": "只有我一人，继续按压",
+                "en": "I am alone: continue compressions",
+                "ru": "I am alone: continue compressions"
+              },
+              "target": "collapse#cpr",
+              "carry_details": true
+            }
+          ],
+          "calls": []
+        },
+        {
+          "id": "support",
+          "title": {
+            "zh": "请旁人安排接应",
+            "en": "Ask someone to guide responders",
+            "ru": "Ask someone to guide responders"
+          },
+          "body": {
+            "zh": "继续听紧急电话指引。\n请旁人用另一部手机联系校内人员接应。",
+            "en": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone.",
+            "ru": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone."
+          },
+          "call": "ambulance",
+          "calls": [
+            {
+              "contact": "campus_service",
+              "delegated": true,
+              "label": {
+                "zh": "请旁人用另一部手机联系校内协助",
+                "en": "Ask a bystander to call campus assistance on another phone",
+                "ru": "Ask a bystander to call campus assistance on another phone"
+              }
+            }
+          ]
+        },
+        {
+          "id": "age",
+          "title": {
+            "zh": "告诉120患者年龄",
+            "en": "Tell120 the age",
+            "ru": "Tell120 the age"
+          },
+          "body": {
+            "zh": "告诉120年龄、反应和呼吸情况。\n按接线员指导施救。",
+            "en": "Tell120 the age, response and breathing.\nFollow the dispatcher’s instructions.",
+            "ru": "Tell120 the age, response and breathing.\nFollow the dispatcher’s instructions."
+          },
+          "call": "ambulance",
+          "calls": []
+        },
+        {
+          "title": {
+            "zh": "打开AED，跟着语音做",
+            "en": "Turn on the AED and follow its voice",
+            "ru": "Turn on the AED and follow its voice"
+          },
+          "body": {
+            "zh": "贴好电极片。\n分析和电击时，所有人离开患者。",
+            "en": "Attach the pads.\nEveryone stands clear during analysis and shock.",
+            "ru": "Attach the pads.\nEveryone stands clear during analysis and shock."
+          },
+          "id": "use_aed",
+          "call": "ambulance",
+          "next": "collapse#support",
+          "calls": []
+        },
+        {
+          "title": {
+            "zh": "请旁人在路边叫停校巴",
+            "en": "Ask a bystander to flag a campus bus",
+            "ru": "Ask a bystander to flag a campus bus"
+          },
+          "body": {
+            "zh": "向司机取AED或急救箱。\n你留在患者身边继续施救。",
+            "en": "Ask the driver for an AED or first-aid kit.\nStay with the person and continue care.",
+            "ru": "Ask the driver for an AED or first-aid kit.\nStay with the person and continue care."
+          },
+          "id": "bus",
+          "call": "ambulance",
+          "next": "collapse#aed",
+          "driver_message": true,
+          "calls": []
+        }
+      ],
+      "also_in": [
+        "campus"
+      ],
+      "urgent": "ambulance"
+    },
+    {
+      "id": "snake_bite",
+      "category": "aid",
+      "title": {
+        "zh": "被蛇咬伤/怀疑被咬",
+        "en": "Snake bite / suspected bite",
+        "ru": "Snake bite / suspected bite"
+      },
+      "summary": {
+        "zh": "有人被蛇咬伤，蛇的种类还不确定",
+        "en": "Someone has a suspected snake bite; the species is unknown",
+        "ru": "Someone has a suspected snake bite; the species is unknown"
+      },
+      "incident": {
+        "zh": "有人疑似被蛇咬伤，蛇的种类还不清楚",
+        "en": "Someone may have been bitten by a snake; the species is unknown",
+        "ru": "Someone may have been bitten by a snake; the species is unknown"
+      },
+      "flow": [
+        {
+          "id": "safe",
+          "title": {
+            "zh": "离开蛇，保持安静",
+            "en": "Move away from the snake",
+            "ru": "Move away from the snake"
+          },
+          "body": {
+            "zh": "离开蛇后立即拨120。\n不要追蛇或抓蛇。",
+            "en": "Once clear of the snake, call120 immediately.\nDo not chase or handle it.",
+            "ru": "Once clear of the snake, call120 immediately.\nDo not chase or handle it."
+          },
+          "call": "ambulance",
+          "next": "snake_bite#safe_2",
+          "calls": []
+        },
+        {
+          "id": "safe_2",
+          "title": {
+            "zh": "少动被咬的肢体",
+            "en": "Keep the bitten limb still",
+            "ru": "Keep the bitten limb still"
+          },
+          "body": {
+            "zh": "让患者坐下或躺下，减少活动。",
+            "en": "Help them sit or lie down and limit movement.",
+            "ru": "Help them sit or lie down and limit movement."
+          },
+          "call": "ambulance",
+          "next": "snake_bite#safe_3",
+          "calls": []
+        },
+        {
+          "id": "safe_3",
+          "title": {
+            "zh": "取下戒指和手表",
+            "en": "Remove rings and watches",
+            "ru": "Remove rings and watches"
+          },
+          "body": {
+            "zh": "取下伤肢上的紧物。",
+            "en": "Remove tight items from the affected limb.",
+            "ru": "Remove tight items from the affected limb."
+          },
+          "call": "ambulance",
+          "next": "snake_bite#call",
+          "calls": []
+        },
+        {
+          "id": "call",
+          "title": {
+            "zh": "拨120，说明蛇咬伤",
+            "en": "Call120 about the snake bite",
+            "ru": "Call120 about the snake bite"
+          },
+          "body": {
+            "zh": "说清被咬部位和大约时间。",
+            "en": "Tell dispatch the bite site and approximate time.",
+            "ru": "Tell dispatch the bite site and approximate time."
+          },
+          "call": "ambulance",
+          "next": "snake_bite#call_2",
+          "calls": []
+        },
+        {
+          "id": "call_2",
+          "title": {
+            "zh": "由120安排送医",
+            "en": "Let120 coordinate treatment",
+            "ru": "Let120 coordinate treatment"
+          },
+          "body": {
+            "zh": "请接线员安排能处理蛇伤的医院。",
+            "en": "Ask dispatch to arrange a hospital that treats snake bites.",
+            "ru": "Ask dispatch to arrange a hospital that treats snake bites."
+          },
+          "call": "ambulance",
+          "next": "snake_bite#care",
+          "calls": []
+        },
+        {
+          "id": "care",
+          "title": {
+            "zh": "清水冲洗伤口",
+            "en": "Rinse with clean water",
+            "ru": "Rinse with clean water"
+          },
+          "body": {
+            "zh": "轻轻冲洗，继续保持肢体安静。",
+            "en": "Rinse gently and keep the limb still.",
+            "ru": "Rinse gently and keep the limb still."
+          },
+          "call": "ambulance",
+          "next": "snake_bite#care_2",
+          "calls": []
+        },
+        {
+          "id": "care_2",
+          "title": {
+            "zh": "不要切开或吸毒液",
+            "en": "Do not cut or suck the wound",
+            "ru": "Do not cut or suck the wound"
+          },
+          "body": {
+            "zh": "不割、不吸、不烧灼、不敷冰，\n不用止血带勒住伤肢。",
+            "en": "No cutting, suction, burning, ice or tourniquet.",
+            "ru": "No cutting, suction, burning, ice or tourniquet."
+          },
+          "call": "ambulance",
+          "next": "snake_bite#care_3",
+          "calls": []
+        },
+        {
+          "id": "care_3",
+          "title": {
+            "zh": "观察呼吸和反应",
+            "en": "Watch breathing and responsiveness",
+            "ru": "Watch breathing and responsiveness"
+          },
+          "body": {
+            "zh": "把新出现的症状告诉120。",
+            "en": "Tell120 about any new symptoms.",
+            "ru": "Tell120 about any new symptoms."
+          },
+          "call": "ambulance",
+          "next": "snake_bite#support",
+          "calls": []
+        },
+        {
+          "id": "support",
+          "title": {
+            "zh": "请旁人安排接应",
+            "en": "Ask someone to guide responders",
+            "ru": "Ask someone to guide responders"
+          },
+          "body": {
+            "zh": "继续听紧急电话指引。\n请旁人用另一部手机联系校内人员接应。",
+            "en": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone.",
+            "ru": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone."
+          },
+          "call": "ambulance",
+          "calls": [
+            {
+              "contact": "campus_service",
+              "delegated": true,
+              "label": {
+                "zh": "请旁人用另一部手机联系校内协助",
+                "en": "Ask a bystander to call campus assistance on another phone",
+                "ru": "Ask a bystander to call campus assistance on another phone"
+              }
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "snake",
+        "manual",
+        "campus_response",
+        "snake_firstaid"
+      ],
+      "contacts": [
+        "ambulance"
+      ],
+      "resources": [],
+      "also_in": [
+        "campus"
+      ],
+      "urgent": "ambulance"
+    },
+    {
+      "id": "snake_sighting",
+      "category": "campus",
+      "title": {
+        "zh": "看见蛇，尚未被咬",
+        "en": "Snake seen; nobody bitten",
+        "ru": "Snake seen; nobody bitten"
+      },
+      "summary": {
+        "zh": "发现蛇出没，目前没有确认有人被咬",
+        "en": "A snake has been seen; nobody is known to be bitten",
+        "ru": "A snake has been seen; nobody is known to be bitten"
+      },
+      "incident": {
+        "zh": "发现蛇出没，目前没有确认有人被咬",
+        "en": "A snake has been seen; nobody is known to be bitten",
+        "ru": "A snake has been seen; nobody is known to be bitten"
+      },
+      "flow": [
+        {
+          "id": "safe",
+          "title": {
+            "zh": "退开，让周围人避开",
+            "en": "Move people away",
+            "ru": "Move people away"
+          },
+          "body": {
+            "zh": "不围观、不抓蛇。",
+            "en": "Do not crowd or handle the snake.",
+            "ru": "Do not crowd or handle the snake."
+          },
+          "call": "campus_service",
+          "next": "snake_sighting#report",
+          "calls": []
+        },
+        {
+          "id": "report",
+          "title": {
+            "zh": "找宿管或物业处理",
+            "en": "Notify duty staff or property",
+            "ru": "Notify duty staff or property"
+          },
+          "body": {
+            "zh": "说明蛇所在的楼栋、楼层或路边位置。",
+            "en": "Tell them the building, floor or roadside location.",
+            "ru": "Tell them the building, floor or roadside location."
+          },
+          "call": "campus_service",
+          "choices": [
+            {
+              "label": {
+                "zh": "有人被咬/不能排除被咬",
+                "en": "Bitten / bite cannot be excluded",
+                "ru": "Bitten / bite cannot be excluded"
+              },
+              "target": "snake_bite#safe",
+              "incident": {
+                "zh": "有人疑似被蛇咬伤，蛇的种类还不清楚",
+                "en": "Someone may have been bitten by a snake; the species is unknown",
+                "ru": "Someone may have been bitten by a snake; the species is unknown"
+              },
+              "carry_details": true
+            }
+          ],
+          "calls": [
+            {
+              "contact": "ambulance",
+              "label": {
+                "zh": "疑似被咬 · 120",
+                "en": "Suspected bite · 120",
+                "ru": "Suspected bite · 120"
+              },
+              "target": "snake_bite#safe",
+              "carry_details": true
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "manual",
+        "campus_property"
+      ],
+      "contacts": [
+        "campus_service",
+        "ambulance"
+      ],
+      "resources": [],
+      "also_in": [],
+      "urgent": "campus_service"
+    },
+    {
+      "id": "fire",
+      "title": {
+        "zh": "看到烟、火/被困",
+        "en": "Smoke, fire or trapped",
+        "ru": "Smoke, fire or trapped"
+      },
+      "summary": {
+        "zh": "发生烟火，人员被困情况还在确认",
+        "en": "There is smoke/fire; whether anyone is trapped is not yet known",
+        "ru": "There is smoke/fire; whether anyone is trapped is not yet known"
+      },
+      "contacts": [
+        "fire",
+        "security"
+      ],
+      "resources": [],
+      "sources": [
+        "fire",
+        "campus",
+        "campus_property"
+      ],
+      "category": "fire",
+      "incident": {
+        "zh": "发生烟火，人员被困情况还在确认",
+        "en": "There is smoke/fire; whether anyone is trapped is not yet known",
+        "ru": "There is smoke/fire; whether anyone is trapped is not yet known"
+      },
+      "flow": [
+        {
+          "id": "check",
+          "title": {
+            "zh": "停下，不进入烟火",
+            "en": "Stop before smoke or flames",
+            "ru": "Stop before smoke or flames"
+          },
+          "body": {
+            "zh": "不要穿过浓烟。",
+            "en": "Do not enter heavy smoke.",
+            "ru": "Do not enter heavy smoke."
+          },
+          "call": "fire",
+          "next": "fire#check_2",
+          "calls": []
+        },
+        {
+          "id": "check_2",
+          "title": {
+            "zh": "楼梯能安全通行吗？",
+            "en": "Is the stair route safe?",
+            "ru": "Is the stair route safe?"
+          },
+          "body": {
+            "zh": "不用电梯，不返回拿东西。",
+            "en": "Do not use a lift or return for belongings.",
+            "ru": "Do not use a lift or return for belongings."
+          },
+          "call": "fire",
+          "choices": [
+            {
+              "label": {
+                "zh": "楼梯和通道无烟火，可安全离开",
+                "en": "Stairs/route are clear and safe",
+                "ru": "Stairs/route are clear and safe"
+              },
+              "target": "fire#escape"
+            },
+            {
+              "label": {
+                "zh": "门外有烟火/判断不清",
+                "en": "Smoke/fire outside / unsure",
+                "ru": "Smoke/fire outside / unsure"
+              },
+              "target": "fire#shelter",
+              "incident": {
+                "zh": "这里有烟火，通道不安全，我无法安全离开",
+                "en": "There is smoke or fire; the route is unsafe and I cannot safely leave",
+                "ru": "There is smoke or fire; the route is unsafe and I cannot safely leave"
+              }
+            }
+          ],
+          "calls": []
+        },
+        {
+          "id": "escape",
+          "title": {
+            "zh": "沿安全楼梯撤离",
+            "en": "Leave by the safe stairs",
+            "ru": "Leave by the safe stairs"
+          },
+          "body": {
+            "zh": "顺手关门，离开建筑物。",
+            "en": "Close doors behind you as you leave.",
+            "ru": "Close doors behind you as you leave."
+          },
+          "call": "fire",
+          "incident": {
+            "zh": "这里有烟火，当前看到的通道没有烟火",
+            "en": "There is a fire; the route I can see is clear of smoke or flames",
+            "ru": "There is a fire; the route I can see is clear of smoke or flames"
+          },
+          "next": "fire#escape_2",
+          "calls": []
+        },
+        {
+          "id": "escape_2",
+          "title": {
+            "zh": "远离建筑，留出通道",
+            "en": "Move clear of the building",
+            "ru": "Move clear of the building"
+          },
+          "body": {
+            "zh": "到室外安全处，不重新进入。",
+            "en": "Stay outside and keep responder access clear.",
+            "ru": "Stay outside and keep responder access clear."
+          },
+          "call": "fire",
+          "next": "fire#call",
+          "incident": {
+            "zh": "这里有烟火，我正在从安全通道撤离，其他人是否被困还不清楚",
+            "en": "There is smoke or fire; I am leaving by a safe route and do not know whether others are trapped",
+            "ru": "There is smoke or fire; I am leaving by a safe route and do not know whether others are trapped"
+          },
+          "calls": []
+        },
+        {
+          "id": "shelter",
+          "title": {
+            "zh": "退回安全房间，关门",
+            "en": "Close the door against smoke",
+            "ru": "Close the door against smoke"
+          },
+          "body": {
+            "zh": "堵住门缝，隔开烟气。",
+            "en": "Return to a safer room and block smoke gaps.",
+            "ru": "Return to a safer room and block smoke gaps."
+          },
+          "call": "fire",
+          "incident": {
+            "zh": "这里有烟火，通道不安全，我无法安全离开",
+            "en": "There is smoke or fire; the route is unsafe and I cannot safely leave",
+            "ru": "There is smoke or fire; the route is unsafe and I cannot safely leave"
+          },
+          "next": "fire#shelter_2",
+          "calls": []
+        },
+        {
+          "id": "shelter_2",
+          "title": {
+            "zh": "拨119，报被困位置",
+            "en": "Call119 with your trapped location",
+            "ru": "Call119 with your trapped location"
+          },
+          "body": {
+            "zh": "告诉接线员楼栋、楼层和房间。",
+            "en": "Give the building, floor and room.",
+            "ru": "Give the building, floor and room."
+          },
+          "call": "fire",
+          "incident": {
+            "zh": "这里有烟火，通道不安全，我无法安全离开",
+            "en": "There is smoke or fire; the route is unsafe and I cannot safely leave",
+            "ru": "There is smoke or fire; the route is unsafe and I cannot safely leave"
+          },
+          "next": "fire#shelter_3",
+          "calls": []
+        },
+        {
+          "id": "shelter_3",
+          "title": {
+            "zh": "在安全窗口示意",
+            "en": "Signal from a safe window",
+            "ru": "Signal from a safe window"
+          },
+          "body": {
+            "zh": "不要跳楼，不乘电梯。",
+            "en": "Do not jump or use the lift.",
+            "ru": "Do not jump or use the lift."
+          },
+          "call": "fire",
+          "next": "fire#call",
+          "incident": {
+            "zh": "这里有烟火，通道不安全，我无法安全离开",
+            "en": "There is smoke or fire; the route is unsafe and I cannot safely leave",
+            "ru": "There is smoke or fire; the route is unsafe and I cannot safely leave"
+          },
+          "calls": []
+        },
+        {
+          "id": "call",
+          "title": {
+            "zh": "告诉119你在哪里",
+            "en": "Tell119 where you are",
+            "ru": "Tell119 where you are"
+          },
+          "body": {
+            "zh": "报楼栋、楼层或眼前地标。",
+            "en": "Give the building, floor or visible landmark.",
+            "ru": "Give the building, floor or visible landmark."
+          },
+          "call": "fire",
+          "next": "fire#call_2",
+          "calls": []
+        },
+        {
+          "id": "call_2",
+          "title": {
+            "zh": "说明火点和被困情况",
+            "en": "Describe fire and entrapment",
+            "ru": "Describe fire and entrapment"
+          },
+          "body": {
+            "zh": "按接线员的问题回答，不先挂断。",
+            "en": "Answer the dispatcher and do not hang up first.",
+            "ru": "Answer the dispatcher and do not hang up first."
+          },
+          "call": "fire",
+          "next": "fire#support",
+          "calls": []
+        },
+        {
+          "id": "support",
+          "title": {
+            "zh": "请旁人安排接应",
+            "en": "Ask someone to guide responders",
+            "ru": "Ask someone to guide responders"
+          },
+          "body": {
+            "zh": "继续听紧急电话指引。\n请旁人用另一部手机联系校内人员接应。",
+            "en": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone.",
+            "ru": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone."
+          },
+          "call": "fire",
+          "calls": [
+            {
+              "contact": "security",
+              "delegated": true,
+              "label": {
+                "zh": "请旁人用另一部手机联系校内协助",
+                "en": "Ask a bystander to call campus assistance on another phone",
+                "ru": "Ask a bystander to call campus assistance on another phone"
+              }
+            }
+          ]
+        }
+      ],
+      "also_in": [
+        "campus"
+      ],
+      "urgent": "fire"
+    },
+    {
+      "id": "medical",
+      "title": {
+        "zh": "呼吸困难、重伤或严重不适",
+        "en": "Severe illness or injury",
+        "ru": "Severe illness or injury"
+      },
+      "summary": {
+        "zh": "有人出现严重不适或受伤",
+        "en": "Someone is seriously unwell or injured",
+        "ru": "Someone is seriously unwell or injured"
+      },
+      "contacts": [
+        "ambulance"
+      ],
+      "resources": [],
+      "sources": [
+        "call120",
+        "campus_response"
+      ],
+      "category": "aid",
+      "incident": {
+        "zh": "有人出现严重不适或受伤",
+        "en": "Someone is seriously unwell or injured",
+        "ru": "Someone is seriously unwell or injured"
+      },
+      "flow": [
+        {
+          "id": "first",
+          "title": {
+            "zh": "拨120，打开免提",
+            "en": "Call120 on speaker",
+            "ru": "Call120 on speaker"
+          },
+          "body": {
+            "zh": "让患者停止活动。",
+            "en": "Help the person stop physical activity.",
+            "ru": "Help the person stop physical activity."
+          },
+          "call": "ambulance",
+          "next": "medical#care",
+          "choices": [
+            {
+              "label": {
+                "zh": "有人叫不醒",
+                "en": "Someone is unresponsive",
+                "ru": "Человек не реагирует"
+              },
+              "target": "collapse#check",
+              "append_incident": {
+                "zh": "患者现在已经没有反应，呼吸情况还需要确认",
+                "en": "The person is now unresponsive; breathing still needs to be checked",
+                "ru": "The person is now unresponsive; breathing still needs to be checked"
+              },
+              "carry_details": true
+            }
+          ],
+          "calls": []
+        },
+        {
+          "id": "care",
+          "title": {
+            "zh": "留在身旁，观察呼吸",
+            "en": "Stay and watch breathing",
+            "ru": "Stay and watch breathing"
+          },
+          "body": {
+            "zh": "不喂水、不喂药。",
+            "en": "Do not give water or medicine.",
+            "ru": "Do not give water or medicine."
+          },
+          "call": "ambulance",
+          "next": "medical#support",
+          "choices": [
+            {
+              "label": {
+                "zh": "叫不醒，且呼吸异常/看不清",
+                "en": "Unresponsive; breathing abnormal/unclear",
+                "ru": "Unresponsive; breathing abnormal/unclear"
+              },
+              "target": "collapse#cpr",
+              "append_incident": {
+                "zh": "患者现在叫不醒，呼吸异常或我判断不清",
+                "en": "The person is now unresponsive and their breathing is abnormal or I cannot judge it",
+                "ru": "The person is now unresponsive and their breathing is abnormal or I cannot judge it"
+              },
+              "carry_details": true
+            }
+          ],
+          "calls": []
+        },
+        {
+          "id": "support",
+          "title": {
+            "zh": "请旁人安排接应",
+            "en": "Ask someone to guide responders",
+            "ru": "Ask someone to guide responders"
+          },
+          "body": {
+            "zh": "继续听紧急电话指引。\n请旁人用另一部手机联系校内人员接应。",
+            "en": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone.",
+            "ru": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone."
+          },
+          "call": "ambulance",
+          "calls": [
+            {
+              "contact": "campus_service",
+              "delegated": true,
+              "label": {
+                "zh": "请旁人用另一部手机联系校内协助",
+                "en": "Ask a bystander to call campus assistance on another phone",
+                "ru": "Ask a bystander to call campus assistance on another phone"
+              }
+            }
+          ]
+        }
+      ],
+      "also_in": [],
+      "urgent": "ambulance"
+    },
+    {
+      "id": "bleeding",
+      "category": "aid",
+      "title": {
+        "zh": "大量出血、伤口流血不止",
+        "en": "Heavy bleeding",
+        "ru": "Heavy bleeding"
+      },
+      "summary": {
+        "zh": "有人受伤，伤口持续出血",
+        "en": "Someone is injured and bleeding continuously",
+        "ru": "Someone is injured and bleeding continuously"
+      },
+      "incident": {
+        "zh": "有人受伤，伤口持续出血",
+        "en": "Someone is injured and bleeding continuously",
+        "ru": "Someone is injured and bleeding continuously"
+      },
+      "flow": [
+        {
+          "id": "first",
+          "title": {
+            "zh": "伤口有扎入物吗？",
+            "en": "Is an object embedded in the wound?",
+            "ru": "Is an object embedded in the wound?"
+          },
+          "body": {
+            "zh": "有扎入的异物：不要拔，压住周围。\n其他伤口：用纱布或干净布持续用力按压。",
+            "en": "Embedded object: leave it in place and press around it.\nOther wounds: apply firm, continuous pressure with gauze or clean cloth.",
+            "ru": "Embedded object: leave it in place and press around it.\nOther wounds: apply firm, continuous pressure with gauze or clean cloth."
+          },
+          "call": "ambulance",
+          "next": "bleeding#first_2",
+          "calls": []
+        },
+        {
+          "id": "first_2",
+          "title": {
+            "zh": "让旁人拨120",
+            "en": "Ask someone to call120",
+            "ru": "Ask someone to call120"
+          },
+          "body": {
+            "zh": "你继续按压，不反复揭开查看。",
+            "en": "Keep pressure on; do not repeatedly lift the dressing.",
+            "ru": "Keep pressure on; do not repeatedly lift the dressing."
+          },
+          "call": "ambulance",
+          "next": "bleeding#care",
+          "calls": []
+        },
+        {
+          "id": "care",
+          "title": {
+            "zh": "渗透了就加一层",
+            "en": "Add cloth if blood soaks through",
+            "ru": "Add cloth if blood soaks through"
+          },
+          "body": {
+            "zh": "在原敷料上加布，继续压。",
+            "en": "Add another layer and maintain pressure.",
+            "ru": "Add another layer and maintain pressure."
+          },
+          "call": "ambulance",
+          "next": "bleeding#care_2",
+          "calls": []
+        },
+        {
+          "id": "care_2",
+          "title": {
+            "zh": "有异物，不要拔",
+            "en": "Leave embedded objects in place",
+            "ru": "Leave embedded objects in place"
+          },
+          "body": {
+            "zh": "压住异物周围止血。",
+            "en": "Apply pressure around the object.",
+            "ru": "Apply pressure around the object."
+          },
+          "call": "ambulance",
+          "next": "bleeding#care_3",
+          "calls": []
+        },
+        {
+          "id": "care_3",
+          "title": {
+            "zh": "把变化告诉120",
+            "en": "Report changes to120",
+            "ru": "Report changes to120"
+          },
+          "body": {
+            "zh": "面色变白、发冷或反应变差时，立即说。",
+            "en": "Report pallor, cold skin or worsening responsiveness.",
+            "ru": "Report pallor, cold skin or worsening responsiveness."
+          },
+          "call": "ambulance",
+          "next": "bleeding#support",
+          "choices": [
+            {
+              "label": {
+                "zh": "叫不醒，且呼吸异常/看不清",
+                "en": "Unresponsive; breathing abnormal/unclear",
+                "ru": "Unresponsive; breathing abnormal/unclear"
+              },
+              "target": "collapse#cpr",
+              "append_incident": {
+                "zh": "患者现在叫不醒，呼吸异常或我判断不清",
+                "en": "The person is now unresponsive and their breathing is abnormal or I cannot judge it",
+                "ru": "The person is now unresponsive and their breathing is abnormal or I cannot judge it"
+              },
+              "carry_details": true
+            }
+          ],
+          "calls": []
+        },
+        {
+          "id": "support",
+          "title": {
+            "zh": "请旁人安排接应",
+            "en": "Ask someone to guide responders",
+            "ru": "Ask someone to guide responders"
+          },
+          "body": {
+            "zh": "继续听紧急电话指引。\n请旁人用另一部手机联系校内人员接应。",
+            "en": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone.",
+            "ru": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone."
+          },
+          "call": "ambulance",
+          "calls": [
+            {
+              "contact": "campus_service",
+              "delegated": true,
+              "label": {
+                "zh": "请旁人用另一部手机联系校内协助",
+                "en": "Ask a bystander to call campus assistance on another phone",
+                "ru": "Ask a bystander to call campus assistance on another phone"
+              }
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "bleeding",
+        "call120",
+        "campus_response"
+      ],
+      "contacts": [
+        "ambulance"
+      ],
+      "resources": [],
+      "also_in": [],
+      "urgent": "ambulance"
+    },
+    {
+      "id": "shock",
+      "category": "aid",
+      "title": {
+        "zh": "面色苍白、冷汗、快要晕倒",
+        "en": "Pale, clammy or about to faint",
+        "ru": "Pale, clammy or about to faint"
+      },
+      "summary": {
+        "zh": "有人面色苍白、出冷汗或快要晕倒",
+        "en": "Someone is pale, clammy or about to faint",
+        "ru": "Someone is pale, clammy or about to faint"
+      },
+      "incident": {
+        "zh": "有人面色苍白、出冷汗或快要晕倒",
+        "en": "Someone is pale, clammy or about to faint",
+        "ru": "Someone is pale, clammy or about to faint"
+      },
+      "flow": [
+        {
+          "id": "first",
+          "title": {
+            "zh": "停下活动，拨120",
+            "en": "Stop activity and call120",
+            "ru": "Stop activity and call120"
+          },
+          "body": {
+            "zh": "帮助患者在安全处休息，防止跌倒。",
+            "en": "Help them rest safely and prevent a fall.",
+            "ru": "Help them rest safely and prevent a fall."
+          },
+          "call": "ambulance",
+          "next": "shock#care",
+          "calls": []
+        },
+        {
+          "id": "care",
+          "title": {
+            "zh": "保暖，观察呼吸",
+            "en": "Keep warm and watch breathing",
+            "ru": "Keep warm and watch breathing"
+          },
+          "body": {
+            "zh": "意识不清时，不喂食、不喂水。",
+            "en": "Do not give food or water if confused or unresponsive.",
+            "ru": "Do not give food or water if confused or unresponsive."
+          },
+          "call": "ambulance",
+          "next": "shock#support",
+          "choices": [
+            {
+              "label": {
+                "zh": "叫不醒，且呼吸异常/看不清",
+                "en": "Unresponsive; breathing abnormal/unclear",
+                "ru": "Unresponsive; breathing abnormal/unclear"
+              },
+              "target": "collapse#cpr",
+              "append_incident": {
+                "zh": "患者现在叫不醒，呼吸异常或我判断不清",
+                "en": "The person is now unresponsive and their breathing is abnormal or I cannot judge it",
+                "ru": "The person is now unresponsive and their breathing is abnormal or I cannot judge it"
+              },
+              "carry_details": true
+            }
+          ],
+          "calls": []
+        },
+        {
+          "id": "support",
+          "title": {
+            "zh": "请旁人安排接应",
+            "en": "Ask someone to guide responders",
+            "ru": "Ask someone to guide responders"
+          },
+          "body": {
+            "zh": "继续听紧急电话指引。\n请旁人用另一部手机联系校内人员接应。",
+            "en": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone.",
+            "ru": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone."
+          },
+          "call": "ambulance",
+          "calls": [
+            {
+              "contact": "campus_service",
+              "delegated": true,
+              "label": {
+                "zh": "请旁人用另一部手机联系校内协助",
+                "en": "Ask a bystander to call campus assistance on another phone",
+                "ru": "Ask a bystander to call campus assistance on another phone"
+              }
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "call120",
+        "campus_response"
+      ],
+      "contacts": [
+        "ambulance"
+      ],
+      "resources": [],
+      "also_in": [],
+      "urgent": "ambulance"
+    },
+    {
+      "id": "heat",
+      "title": {
+        "zh": "中暑、热晕、意识异常",
+        "en": "Heat illness",
+        "ru": "Heat illness"
+      },
+      "summary": {
+        "zh": "有人高温暴露后身体不适",
+        "en": "Someone is ill after heat exposure",
+        "ru": "Someone is ill after heat exposure"
+      },
+      "contacts": [
+        "ambulance"
+      ],
+      "resources": [],
+      "sources": [
+        "heat",
+        "call120",
+        "campus_response"
+      ],
+      "category": "aid",
+      "incident": {
+        "zh": "有人高温暴露后身体不适",
+        "en": "Someone is ill after heat exposure",
+        "ru": "Someone is ill after heat exposure"
+      },
+      "flow": [
+        {
+          "id": "first",
+          "title": {
+            "zh": "移到阴凉通风处",
+            "en": "Move to shade and ventilation",
+            "ru": "Move to shade and ventilation"
+          },
+          "body": {
+            "zh": "松开衣物。",
+            "en": "Loosen clothing.",
+            "ru": "Loosen clothing."
+          },
+          "call": "ambulance",
+          "next": "heat#first_2",
+          "calls": []
+        },
+        {
+          "id": "first_2",
+          "title": {
+            "zh": "立即降温",
+            "en": "Start cooling",
+            "ru": "Start cooling"
+          },
+          "body": {
+            "zh": "用凉水湿敷，配合扇风。",
+            "en": "Use cool water and fanning.",
+            "ru": "Use cool water and fanning."
+          },
+          "call": "ambulance",
+          "next": "heat#first_3",
+          "calls": []
+        },
+        {
+          "id": "first_3",
+          "title": {
+            "zh": "严重不适，拨120",
+            "en": "Call120 for severe illness",
+            "ru": "Call120 for severe illness"
+          },
+          "body": {
+            "zh": "意识异常、抽搐或不能饮水时，立即呼救。",
+            "en": "Call for altered awareness, seizures or inability to drink.",
+            "ru": "Call for altered awareness, seizures or inability to drink."
+          },
+          "call": "ambulance",
+          "next": "heat#care",
+          "calls": []
+        },
+        {
+          "id": "care",
+          "title": {
+            "zh": "继续降温",
+            "en": "Continue cooling",
+            "ru": "Continue cooling"
+          },
+          "body": {
+            "zh": "意识不清时，不喂水。",
+            "en": "Do not give water if awareness is impaired.",
+            "ru": "Do not give water if awareness is impaired."
+          },
+          "call": "ambulance",
+          "next": "heat#care_2",
+          "calls": []
+        },
+        {
+          "id": "care_2",
+          "title": {
+            "zh": "清醒后少量喝水",
+            "en": "Small drinks only when alert",
+            "ru": "Small drinks only when alert"
+          },
+          "body": {
+            "zh": "完全清醒、能吞咽时才喝。",
+            "en": "Only give drinks if fully alert and able to swallow.",
+            "ru": "Only give drinks if fully alert and able to swallow."
+          },
+          "call": "ambulance",
+          "next": "heat#support",
+          "choices": [
+            {
+              "label": {
+                "zh": "叫不醒，且呼吸异常/看不清",
+                "en": "Unresponsive; breathing abnormal/unclear",
+                "ru": "Unresponsive; breathing abnormal/unclear"
+              },
+              "target": "collapse#cpr",
+              "append_incident": {
+                "zh": "患者现在叫不醒，呼吸异常或我判断不清",
+                "en": "The person is now unresponsive and their breathing is abnormal or I cannot judge it",
+                "ru": "The person is now unresponsive and their breathing is abnormal or I cannot judge it"
+              },
+              "carry_details": true
+            }
+          ],
+          "calls": []
+        },
+        {
+          "id": "support",
+          "title": {
+            "zh": "请旁人安排接应",
+            "en": "Ask someone to guide responders",
+            "ru": "Ask someone to guide responders"
+          },
+          "body": {
+            "zh": "继续听紧急电话指引。\n请旁人用另一部手机联系校内人员接应。",
+            "en": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone.",
+            "ru": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone."
+          },
+          "call": "ambulance",
+          "calls": [
+            {
+              "contact": "campus_service",
+              "delegated": true,
+              "label": {
+                "zh": "请旁人用另一部手机联系校内协助",
+                "en": "Ask a bystander to call campus assistance on another phone",
+                "ru": "Ask a bystander to call campus assistance on another phone"
+              }
+            }
+          ]
+        }
+      ],
+      "also_in": [],
+      "urgent": "ambulance"
+    },
+    {
+      "id": "electric",
+      "title": {
+        "zh": "触电/有人接触电源",
+        "en": "Electric injury",
+        "ru": "Electric injury"
+      },
+      "summary": {
+        "zh": "有人疑似触电",
+        "en": "Someone may have an electric injury",
+        "ru": "Someone may have an electric injury"
+      },
+      "contacts": [
+        "fire",
+        "ambulance"
+      ],
+      "resources": [],
+      "sources": [
+        "electric",
+        "call120",
+        "campus_response"
+      ],
+      "category": "aid",
+      "incident": {
+        "zh": "有人疑似触电",
+        "en": "Someone may have an electric injury",
+        "ru": "Someone may have an electric injury"
+      },
+      "flow": [
+        {
+          "id": "first",
+          "title": {
+            "zh": "先停下，不碰带电处",
+            "en": "Do not touch anything live",
+            "ru": "Do not touch anything live"
+          },
+          "body": {
+            "zh": "不碰患者、设备或积水。",
+            "en": "Do not touch the person, equipment or pooled water.",
+            "ru": "Do not touch the person, equipment or pooled water."
+          },
+          "call": "fire",
+          "next": "electric#first_2",
+          "calls": []
+        },
+        {
+          "id": "first_2",
+          "title": {
+            "zh": "安全时切断电源",
+            "en": "Cut power only when safe",
+            "ru": "Cut power only when safe"
+          },
+          "body": {
+            "zh": "高压线、带电积水或无法断电：退开，拨119。",
+            "en": "For high voltage, live water or unsafe isolation, retreat and call119.",
+            "ru": "For high voltage, live water or unsafe isolation, retreat and call119."
+          },
+          "call": "fire",
+          "next": "electric#care",
+          "calls": []
+        },
+        {
+          "id": "care",
+          "title": {
+            "zh": "确认断电后再接近",
+            "en": "Approach only after power is isolated",
+            "ru": "Approach only after power is isolated"
+          },
+          "body": {
+            "zh": "拨120，说明触电。",
+            "en": "Call120 and report an electrical injury.",
+            "ru": "Call120 and report an electrical injury."
+          },
+          "call": "ambulance",
+          "next": "electric#support",
+          "choices": [
+            {
+              "label": {
+                "zh": "叫不醒，且呼吸异常/看不清",
+                "en": "Unresponsive; breathing abnormal/unclear",
+                "ru": "Unresponsive; breathing abnormal/unclear"
+              },
+              "target": "collapse#cpr",
+              "append_incident": {
+                "zh": "患者现在叫不醒，呼吸异常或我判断不清",
+                "en": "The person is now unresponsive and their breathing is abnormal or I cannot judge it",
+                "ru": "The person is now unresponsive and their breathing is abnormal or I cannot judge it"
+              },
+              "carry_details": true
+            }
+          ],
+          "calls": []
+        },
+        {
+          "id": "support",
+          "title": {
+            "zh": "请旁人安排接应",
+            "en": "Ask someone to guide responders",
+            "ru": "Ask someone to guide responders"
+          },
+          "body": {
+            "zh": "继续听紧急电话指引。\n请旁人用另一部手机联系校内人员接应。",
+            "en": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone.",
+            "ru": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone."
+          },
+          "call": "ambulance",
+          "calls": [
+            {
+              "contact": "campus_service",
+              "delegated": true,
+              "label": {
+                "zh": "请旁人用另一部手机联系校内协助",
+                "en": "Ask a bystander to call campus assistance on another phone",
+                "ru": "Ask a bystander to call campus assistance on another phone"
+              }
+            }
+          ]
+        }
+      ],
+      "also_in": [],
+      "urgent": "ambulance"
+    },
+    {
+      "id": "burns",
+      "category": "aid",
+      "title": {
+        "zh": "烧伤、热水烫伤",
+        "en": "Burns or scalds",
+        "ru": "Burns or scalds"
+      },
+      "summary": {
+        "zh": "有人烧伤或烫伤",
+        "en": "Someone has a burn or scald",
+        "ru": "Someone has a burn or scald"
+      },
+      "incident": {
+        "zh": "有人烧伤或烫伤",
+        "en": "Someone has a burn or scald",
+        "ru": "Someone has a burn or scald"
+      },
+      "flow": [
+        {
+          "id": "first",
+          "title": {
+            "zh": "先离开热源",
+            "en": "Move away from heat",
+            "ru": "Move away from heat"
+          },
+          "body": {
+            "zh": "停止继续烫伤。",
+            "en": "Stop further exposure.",
+            "ru": "Stop further exposure."
+          },
+          "call": "ambulance",
+          "next": "burns#first_2",
+          "calls": []
+        },
+        {
+          "id": "first_2",
+          "title": {
+            "zh": "小面积热烫伤冲凉水",
+            "en": "Cool a small thermal burn",
+            "ru": "Cool a small thermal burn"
+          },
+          "body": {
+            "zh": "流动凉水冲约20分钟，其余部位保暖。",
+            "en": "Use cool running water for about20 minutes; keep the rest warm.",
+            "ru": "Use cool running water for about20 minutes; keep the rest warm."
+          },
+          "call": "ambulance",
+          "next": "burns#first_3",
+          "calls": []
+        },
+        {
+          "id": "first_3",
+          "title": {
+            "zh": "严重烧伤立即求救",
+            "en": "Get help for serious burns",
+            "ru": "Get help for serious burns"
+          },
+          "body": {
+            "zh": "面颈部、化学、电烧伤或呼吸异常：拨120。",
+            "en": "Call120 for face/neck, chemical or electrical burns, or abnormal breathing.",
+            "ru": "Call120 for face/neck, chemical or electrical burns, or abnormal breathing."
+          },
+          "call": "ambulance",
+          "next": "burns#care",
+          "calls": []
+        },
+        {
+          "id": "care",
+          "title": {
+            "zh": "不要撕下粘住的衣物",
+            "en": "Leave stuck clothing in place",
+            "ru": "Leave stuck clothing in place"
+          },
+          "body": {
+            "zh": "取下未粘连的饰物和衣物。",
+            "en": "Remove only loose clothing and jewellery.",
+            "ru": "Remove only loose clothing and jewellery."
+          },
+          "call": "ambulance",
+          "next": "burns#care_2",
+          "calls": []
+        },
+        {
+          "id": "care_2",
+          "title": {
+            "zh": "盖干净、不粘的布",
+            "en": "Cover with clean non-stick material",
+            "ru": "Cover with clean non-stick material"
+          },
+          "body": {
+            "zh": "不用冰、牙膏或油，不挑破水疱。",
+            "en": "No ice, toothpaste or oil; do not burst blisters.",
+            "ru": "No ice, toothpaste or oil; do not burst blisters."
+          },
+          "call": "ambulance",
+          "next": "burns#support",
+          "choices": [
+            {
+              "label": {
+                "zh": "叫不醒，且呼吸异常/看不清",
+                "en": "Unresponsive; breathing abnormal/unclear",
+                "ru": "Unresponsive; breathing abnormal/unclear"
+              },
+              "target": "collapse#cpr",
+              "append_incident": {
+                "zh": "患者现在叫不醒，呼吸异常或我判断不清",
+                "en": "The person is now unresponsive and their breathing is abnormal or I cannot judge it",
+                "ru": "The person is now unresponsive and their breathing is abnormal or I cannot judge it"
+              },
+              "carry_details": true
+            }
+          ],
+          "calls": []
+        },
+        {
+          "id": "support",
+          "title": {
+            "zh": "请旁人安排接应",
+            "en": "Ask someone to guide responders",
+            "ru": "Ask someone to guide responders"
+          },
+          "body": {
+            "zh": "继续听紧急电话指引。\n请旁人用另一部手机联系校内人员接应。",
+            "en": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone.",
+            "ru": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone."
+          },
+          "call": "ambulance",
+          "calls": [
+            {
+              "contact": "campus_service",
+              "delegated": true,
+              "label": {
+                "zh": "请旁人用另一部手机联系校内协助",
+                "en": "Ask a bystander to call campus assistance on another phone",
+                "ru": "Ask a bystander to call campus assistance on another phone"
+              }
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "burn",
+        "call120",
+        "campus_response"
+      ],
+      "contacts": [
+        "ambulance"
+      ],
+      "resources": [],
+      "also_in": [],
+      "urgent": "ambulance"
+    },
+    {
+      "id": "poisoning",
+      "category": "aid",
+      "title": {
+        "zh": "误服、食物中毒/有毒气体",
+        "en": "Poisoning or toxic exposure",
+        "ru": "Poisoning or toxic exposure"
+      },
+      "summary": {
+        "zh": "有人疑似中毒或误服",
+        "en": "Someone may be poisoned or have swallowed something harmful",
+        "ru": "Someone may be poisoned or have swallowed something harmful"
+      },
+      "incident": {
+        "zh": "有人疑似中毒或误服",
+        "en": "Someone may be poisoned or have swallowed something harmful",
+        "ru": "Someone may be poisoned or have swallowed something harmful"
+      },
+      "flow": [
+        {
+          "id": "first",
+          "title": {
+            "zh": "停止接触可疑物",
+            "en": "Stop exposure",
+            "ru": "Stop exposure"
+          },
+          "body": {
+            "zh": "不要进入有毒气体区域救人。",
+            "en": "Do not enter a toxic atmosphere to rescue someone.",
+            "ru": "Do not enter a toxic atmosphere to rescue someone."
+          },
+          "call": "ambulance",
+          "next": "poisoning#first_2",
+          "calls": []
+        },
+        {
+          "id": "first_2",
+          "title": {
+            "zh": "到安全处，拨120",
+            "en": "Move to safety and call120",
+            "ru": "Move to safety and call120"
+          },
+          "body": {
+            "zh": "泄漏或有人被困，同时请人拨119。",
+            "en": "Ask someone to call119 for a leak or entrapment.",
+            "ru": "Ask someone to call119 for a leak or entrapment."
+          },
+          "call": "ambulance",
+          "next": "poisoning#care",
+          "calls": [
+            {
+              "contact": "fire",
+              "label": {
+                "zh": "泄漏或有人被困 · 119",
+                "en": "Leak or entrapment · 119",
+                "ru": "Leak or entrapment · 119"
+              }
+            }
+          ]
+        },
+        {
+          "id": "care",
+          "title": {
+            "zh": "留下包装给医护看",
+            "en": "Keep packaging for responders",
+            "ru": "Keep packaging for responders"
+          },
+          "body": {
+            "zh": "说清接触时间、数量和不适症状。",
+            "en": "Report exposure time, amount and symptoms.",
+            "ru": "Report exposure time, amount and symptoms."
+          },
+          "call": "ambulance",
+          "next": "poisoning#care_2",
+          "calls": []
+        },
+        {
+          "id": "care_2",
+          "title": {
+            "zh": "不要自行催吐",
+            "en": "Do not induce vomiting",
+            "ru": "Do not induce vomiting"
+          },
+          "body": {
+            "zh": "不自行灌水或喂药。",
+            "en": "Do not force fluids or give medicine yourself.",
+            "ru": "Do not force fluids or give medicine yourself."
+          },
+          "call": "ambulance",
+          "next": "poisoning#support",
+          "choices": [
+            {
+              "label": {
+                "zh": "叫不醒，且呼吸异常/看不清",
+                "en": "Unresponsive; breathing abnormal/unclear",
+                "ru": "Unresponsive; breathing abnormal/unclear"
+              },
+              "target": "collapse#cpr",
+              "append_incident": {
+                "zh": "患者现在叫不醒，呼吸异常或我判断不清",
+                "en": "The person is now unresponsive and their breathing is abnormal or I cannot judge it",
+                "ru": "The person is now unresponsive and their breathing is abnormal or I cannot judge it"
+              },
+              "carry_details": true
+            }
+          ],
+          "calls": []
+        },
+        {
+          "id": "support",
+          "title": {
+            "zh": "请旁人安排接应",
+            "en": "Ask someone to guide responders",
+            "ru": "Ask someone to guide responders"
+          },
+          "body": {
+            "zh": "继续听紧急电话指引。\n请旁人用另一部手机联系校内人员接应。",
+            "en": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone.",
+            "ru": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone."
+          },
+          "call": "ambulance",
+          "calls": [
+            {
+              "contact": "campus_service",
+              "delegated": true,
+              "label": {
+                "zh": "请旁人用另一部手机联系校内协助",
+                "en": "Ask a bystander to call campus assistance on another phone",
+                "ru": "Ask a bystander to call campus assistance on another phone"
+              }
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "poison",
+        "call120",
+        "campus_response"
+      ],
+      "contacts": [
+        "ambulance",
+        "fire"
+      ],
+      "resources": [],
+      "also_in": [],
+      "urgent": "ambulance"
+    },
+    {
+      "id": "animal_bite",
+      "category": "aid",
+      "title": {
+        "zh": "被猫狗等咬伤、抓伤",
+        "en": "Animal bite or scratch",
+        "ru": "Animal bite or scratch"
+      },
+      "summary": {
+        "zh": "有人被动物咬伤或抓伤",
+        "en": "Someone has an animal bite or scratch",
+        "ru": "Someone has an animal bite or scratch"
+      },
+      "incident": {
+        "zh": "有人被动物咬伤或抓伤",
+        "en": "Someone has an animal bite or scratch",
+        "ru": "Someone has an animal bite or scratch"
+      },
+      "flow": [
+        {
+          "id": "first",
+          "title": {
+            "zh": "先远离动物",
+            "en": "Move away from the animal",
+            "ru": "Move away from the animal"
+          },
+          "body": {
+            "zh": "不追赶、不抓捕。",
+            "en": "Do not chase or handle it.",
+            "ru": "Do not chase or handle it."
+          },
+          "next": "animal_bite#first_2",
+          "calls": []
+        },
+        {
+          "id": "first_2",
+          "title": {
+            "zh": "伤口在大量出血吗？",
+            "en": "Is the wound bleeding heavily?",
+            "ru": "Is the wound bleeding heavily?"
+          },
+          "body": {
+            "zh": "",
+            "en": "",
+            "ru": ""
+          },
+          "next": "animal_bite#care",
+          "choices": [
+            {
+              "label": {
+                "zh": "大量出血，先止血并呼叫120",
+                "en": "Severe bleeding: control bleeding and call120",
+                "ru": "Severe bleeding: control bleeding and call120"
+              },
+              "target": "bleeding#first",
+              "append_incident": {
+                "zh": "伤口正在大量出血",
+                "en": "The wound is bleeding heavily",
+                "ru": "The wound is bleeding heavily"
+              },
+              "carry_details": true
+            }
+          ],
+          "calls": [
+            {
+              "contact": "ambulance",
+              "target": "bleeding#first",
+              "label": {
+                "zh": "大量出血 · 120",
+                "en": "Severe bleeding · 120",
+                "ru": "Severe bleeding · 120"
+              },
+              "append_incident": {
+                "zh": "伤口正在大量出血",
+                "en": "The wound is bleeding heavily",
+                "ru": "The wound is bleeding heavily"
+              },
+              "carry_details": true
+            }
+          ]
+        },
+        {
+          "id": "care",
+          "title": {
+            "zh": "用肥皂水和清水冲洗",
+            "en": "Wash with soap and running water",
+            "ru": "Wash with soap and running water"
+          },
+          "body": {
+            "zh": "不是大量出血时，反复冲洗至少15分钟。",
+            "en": "For a wound without severe bleeding, wash for at least15 minutes.",
+            "ru": "For a wound without severe bleeding, wash for at least15 minutes."
+          },
+          "next": "animal_bite#care_2",
+          "calls": []
+        },
+        {
+          "id": "care_2",
+          "title": {
+            "zh": "今天就去暴露处置门诊",
+            "en": "Attend an exposure clinic today",
+            "ru": "Attend an exposure clinic today"
+          },
+          "body": {
+            "zh": "处理狂犬病和破伤风预防。",
+            "en": "Seek rabies and tetanus prevention.",
+            "ru": "Seek rabies and tetanus prevention."
+          },
+          "calls": [
+            {
+              "contact": "ambulance",
+              "label": {
+                "zh": "受伤或严重不适 · 120",
+                "en": "Injury or severe illness · 120",
+                "ru": "Injury or severe illness · 120"
+              }
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "animal",
+        "call120",
+        "campus_response"
+      ],
+      "contacts": [
+        "ambulance"
+      ],
+      "resources": [],
+      "also_in": []
+    },
+    {
+      "id": "drowning",
+      "category": "aid",
+      "title": {
+        "zh": "有人落水",
+        "en": "Someone in the water",
+        "ru": "Someone in the water"
+      },
+      "summary": {
+        "zh": "有人落水，需要救援",
+        "en": "Someone is in the water and needs rescue",
+        "ru": "Someone is in the water and needs rescue"
+      },
+      "incident": {
+        "zh": "有人落水，需要救援",
+        "en": "Someone is in the water and needs rescue",
+        "ru": "Someone is in the water and needs rescue"
+      },
+      "flow": [
+        {
+          "id": "first",
+          "title": {
+            "zh": "呼救，拨119和120",
+            "en": "Call119 and120 for help",
+            "ru": "Call119 and120 for help"
+          },
+          "body": {
+            "zh": "请旁人一起帮忙。",
+            "en": "Ask bystanders to help.",
+            "ru": "Ask bystanders to help."
+          },
+          "call": "fire",
+          "next": "drowning#first_2",
+          "calls": [
+            {
+              "contact": "ambulance",
+              "label": {
+                "zh": "拨打120",
+                "en": "Call 120",
+                "ru": "Call 120"
+              }
+            }
+          ]
+        },
+        {
+          "id": "first_2",
+          "title": {
+            "zh": "从岸上递、抛漂浮物",
+            "en": "Reach or throw from shore",
+            "ru": "Reach or throw from shore"
+          },
+          "body": {
+            "zh": "先稳住自己，递救生圈或长物。",
+            "en": "Keep yourself secure; offer a flotation aid or long object.",
+            "ru": "Keep yourself secure; offer a flotation aid or long object."
+          },
+          "call": "fire",
+          "next": "drowning#first_3",
+          "calls": []
+        },
+        {
+          "id": "first_3",
+          "title": {
+            "zh": "不要贸然下水",
+            "en": "Do not enter without rescue training",
+            "ru": "Do not enter without rescue training"
+          },
+          "body": {
+            "zh": "不要手拉手下水救人。",
+            "en": "Do not form a hand-holding rescue chain.",
+            "ru": "Do not form a hand-holding rescue chain."
+          },
+          "call": "fire",
+          "calls": [
+            {
+              "contact": "ambulance",
+              "label": {
+                "zh": "受伤或严重不适 · 120",
+                "en": "Injury or severe illness · 120",
+                "ru": "Injury or severe illness · 120"
+              }
+            }
+          ],
+          "choices": [
+            {
+              "label": {
+                "zh": "人已上岸",
+                "en": "The person is ashore",
+                "ru": "The person is ashore"
+              },
+              "target": "drowning#care"
+            }
+          ]
+        },
+        {
+          "id": "care",
+          "title": {
+            "zh": "上岸后看反应和呼吸",
+            "en": "Check response and breathing ashore",
+            "ru": "Check response and breathing ashore"
+          },
+          "body": {
+            "zh": "按120免提指导行动。",
+            "en": "Follow120 on speakerphone.",
+            "ru": "Follow120 on speakerphone."
+          },
+          "call": "ambulance",
+          "incident": {
+            "zh": "有人溺水后已上岸，需要急救",
+            "en": "Someone is ashore after drowning and needs emergency medical help",
+            "ru": "Someone is ashore after drowning and needs emergency medical help"
+          },
+          "calls": [],
+          "choices": [
+            {
+              "label": {
+                "zh": "没反应且没有正常呼吸",
+                "en": "Unresponsive and not breathing normally",
+                "ru": "Unresponsive and not breathing normally"
+              },
+              "target": "drowning#care_2",
+              "carry_details": true,
+              "append_incident": {
+                "zh": "上岸后没有反应且呼吸异常",
+                "en": "Unresponsive with abnormal breathing after coming ashore",
+                "ru": "Unresponsive with abnormal breathing after coming ashore"
+              },
+              "incident": {
+                "zh": "有人溺水后已上岸，没反应且没有正常呼吸",
+                "en": "Someone is ashore after drowning: Unresponsive and not breathing normally",
+                "ru": "Someone is ashore after drowning: Unresponsive and not breathing normally"
+              }
+            },
+            {
+              "label": {
+                "zh": "判断不清，听120指导",
+                "en": "Unsure: follow120",
+                "ru": "Unsure: follow120"
+              },
+              "target": "drowning#care_2",
+              "carry_details": true,
+              "append_incident": {
+                "zh": "上岸后我判断不清呼吸情况",
+                "en": "I cannot assess breathing after they came ashore",
+                "ru": "I cannot assess breathing after they came ashore"
+              },
+              "incident": {
+                "zh": "有人溺水后已上岸，判断不清，听120指导",
+                "en": "Someone is ashore after drowning: Unsure: follow120",
+                "ru": "Someone is ashore after drowning: Unsure: follow120"
+              }
+            },
+            {
+              "label": {
+                "zh": "有正常呼吸",
+                "en": "Breathing normally",
+                "ru": "Breathing normally"
+              },
+              "target": "drowning#care_3",
+              "carry_details": true,
+              "incident": {
+                "zh": "有人溺水后已上岸，有正常呼吸",
+                "en": "Someone is ashore after drowning: Breathing normally",
+                "ru": "Someone is ashore after drowning: Breathing normally"
+              }
+            }
+          ]
+        },
+        {
+          "id": "care_2",
+          "title": {
+            "zh": "按120指导施救",
+            "en": "Follow120 for resuscitation",
+            "ru": "Follow120 for resuscitation"
+          },
+          "body": {
+            "zh": "没有反应且呼吸不正常时，\n按120指导做人工呼吸和胸外按压。",
+            "en": "If unresponsive and not breathing normally,\nfollow120 for rescue breaths and chest compressions.",
+            "ru": "If unresponsive and not breathing normally,\nfollow120 for rescue breaths and chest compressions."
+          },
+          "call": "ambulance",
+          "next": "drowning#support",
+          "calls": []
+        },
+        {
+          "id": "care_3",
+          "title": {
+            "zh": "保持呼吸通畅",
+            "en": "Keep the airway clear",
+            "ru": "Keep the airway clear"
+          },
+          "body": {
+            "zh": "按120指导照看，不喂水。\n不要倒挂或挤压腹部控水。",
+            "en": "Follow120 for care; do not give water.\nDo not hang or squeeze the abdomen to drain water.",
+            "ru": "Follow120 for care; do not give water.\nDo not hang or squeeze the abdomen to drain water."
+          },
+          "call": "ambulance",
+          "next": "drowning#support",
+          "calls": []
+        },
+        {
+          "id": "support",
+          "title": {
+            "zh": "请旁人安排接应",
+            "en": "Ask someone to guide responders",
+            "ru": "Ask someone to guide responders"
+          },
+          "body": {
+            "zh": "继续听紧急电话指引。\n请旁人用另一部手机联系校内人员接应。",
+            "en": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone.",
+            "ru": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone."
+          },
+          "call": "ambulance",
+          "calls": [
+            {
+              "contact": "campus_service",
+              "delegated": true,
+              "label": {
+                "zh": "请旁人用另一部手机联系校内协助",
+                "en": "Ask a bystander to call campus assistance on another phone",
+                "ru": "Ask a bystander to call campus assistance on another phone"
+              }
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "drowning",
+        "call120",
+        "campus_response"
+      ],
+      "contacts": [
+        "fire",
+        "ambulance"
+      ],
+      "resources": [],
+      "also_in": [],
+      "urgent": "ambulance"
+    },
+    {
+      "id": "sports",
+      "category": "aid",
+      "title": {
+        "zh": "扭伤、骨折或运动损伤",
+        "en": "Sports injury / suspected fracture",
+        "ru": "Sports injury / suspected fracture"
+      },
+      "summary": {
+        "zh": "有人运动受伤",
+        "en": "Someone has a sports injury",
+        "ru": "Someone has a sports injury"
+      },
+      "incident": {
+        "zh": "有人运动受伤",
+        "en": "Someone has a sports injury",
+        "ru": "Someone has a sports injury"
+      },
+      "flow": [
+        {
+          "id": "first",
+          "title": {
+            "zh": "停止运动",
+            "en": "Stop activity",
+            "ru": "Stop activity"
+          },
+          "body": {
+            "zh": "不让伤处负重，不强行复位。",
+            "en": "Do not bear weight or force a joint back into place.",
+            "ru": "Do not bear weight or force a joint back into place."
+          },
+          "next": "sports#first_2",
+          "calls": []
+        },
+        {
+          "id": "first_2",
+          "title": {
+            "zh": "有严重损伤吗？",
+            "en": "Is there serious injury?",
+            "ru": "Is there serious injury?"
+          },
+          "body": {
+            "zh": "头颈受伤、肢体畸形或大出血，立即拨120。",
+            "en": "Call120 for head/neck injury, deformity or severe bleeding.",
+            "ru": "Call120 for head/neck injury, deformity or severe bleeding."
+          },
+          "next": "sports#care",
+          "choices": [
+            {
+              "label": {
+                "zh": "头颈受伤、肢体变形或大出血",
+                "en": "Head/neck injury, deformity or heavy bleeding",
+                "ru": "Травма головы/шеи, деформация или сильное кровотечение"
+              },
+              "target": "medical#first",
+              "carry_details": true
+            }
+          ],
+          "calls": [
+            {
+              "contact": "ambulance",
+              "label": {
+                "zh": "受伤或严重不适 · 120",
+                "en": "Injury or severe illness · 120",
+                "ru": "Injury or severe illness · 120"
+              }
+            }
+          ]
+        },
+        {
+          "id": "care",
+          "title": {
+            "zh": "保护伤处，找人陪同",
+            "en": "Protect the injury and get company",
+            "ru": "Protect the injury and get company"
+          },
+          "body": {
+            "zh": "闭合性扭伤可隔布短时冷敷。",
+            "en": "A closed sprain may be cooled briefly through cloth.",
+            "ru": "A closed sprain may be cooled briefly through cloth."
+          },
+          "next": "sports#care_2",
+          "calls": []
+        },
+        {
+          "id": "care_2",
+          "title": {
+            "zh": "不要揉按或热敷",
+            "en": "Do not massage or apply heat",
+            "ru": "Do not massage or apply heat"
+          },
+          "body": {
+            "zh": "请人陪同就医。",
+            "en": "Have someone accompany them for care.",
+            "ru": "Have someone accompany them for care."
+          },
+          "calls": [
+            {
+              "contact": "ambulance",
+              "label": {
+                "zh": "受伤或严重不适 · 120",
+                "en": "Injury or severe illness · 120",
+                "ru": "Injury or severe illness · 120"
+              }
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "manual",
+        "call120",
+        "campus_response"
+      ],
+      "contacts": [
+        "ambulance"
+      ],
+      "resources": [],
+      "also_in": []
+    },
+    {
+      "id": "stroke",
+      "category": "aid",
+      "title": {
+        "zh": "突然脸歪、手无力、说不清",
+        "en": "Face droop, weak arm or slurred speech",
+        "ru": "Face droop, weak arm or slurred speech"
+      },
+      "summary": {
+        "zh": "有人突然出现脸歪、肢体无力或说话不清",
+        "en": "Someone suddenly has facial droop, weakness or slurred speech",
+        "ru": "Someone suddenly has facial droop, weakness or slurred speech"
+      },
+      "incident": {
+        "zh": "有人突然出现脸歪、肢体无力或说话不清",
+        "en": "Someone suddenly has facial droop, weakness or slurred speech",
+        "ru": "Someone suddenly has facial droop, weakness or slurred speech"
+      },
+      "flow": [
+        {
+          "id": "first",
+          "title": {
+            "zh": "立即拨120",
+            "en": "Call120 immediately",
+            "ru": "Call120 immediately"
+          },
+          "body": {
+            "zh": "脸歪、一侧无力或说话不清，马上呼救。",
+            "en": "Call for a drooping face, one-sided weakness or unclear speech.",
+            "ru": "Call for a drooping face, one-sided weakness or unclear speech."
+          },
+          "call": "ambulance",
+          "next": "stroke#first_2",
+          "calls": []
+        },
+        {
+          "id": "first_2",
+          "title": {
+            "zh": "记住开始时间",
+            "en": "Remember the onset time",
+            "ru": "Remember the onset time"
+          },
+          "body": {
+            "zh": "记下症状开始，或最后正常的时间。",
+            "en": "Note when symptoms began or when they were last normal.",
+            "ru": "Note when symptoms began or when they were last normal."
+          },
+          "call": "ambulance",
+          "next": "stroke#care",
+          "calls": []
+        },
+        {
+          "id": "care",
+          "title": {
+            "zh": "不喂水、不喂药",
+            "en": "Do not give water or medicine",
+            "ru": "Do not give water or medicine"
+          },
+          "body": {
+            "zh": "不自行喂阿司匹林或降压药。",
+            "en": "Do not give aspirin or blood-pressure medicine yourself.",
+            "ru": "Do not give aspirin or blood-pressure medicine yourself."
+          },
+          "call": "ambulance",
+          "next": "stroke#support",
+          "choices": [
+            {
+              "label": {
+                "zh": "叫不醒，且呼吸异常/看不清",
+                "en": "Unresponsive; breathing abnormal/unclear",
+                "ru": "Unresponsive; breathing abnormal/unclear"
+              },
+              "target": "collapse#cpr",
+              "append_incident": {
+                "zh": "患者现在叫不醒，呼吸异常或我判断不清",
+                "en": "The person is now unresponsive and their breathing is abnormal or I cannot judge it",
+                "ru": "The person is now unresponsive and their breathing is abnormal or I cannot judge it"
+              },
+              "carry_details": true
+            }
+          ],
+          "calls": []
+        },
+        {
+          "id": "support",
+          "title": {
+            "zh": "请旁人安排接应",
+            "en": "Ask someone to guide responders",
+            "ru": "Ask someone to guide responders"
+          },
+          "body": {
+            "zh": "继续听紧急电话指引。\n请旁人用另一部手机联系校内人员接应。",
+            "en": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone.",
+            "ru": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone."
+          },
+          "call": "ambulance",
+          "calls": [
+            {
+              "contact": "campus_service",
+              "delegated": true,
+              "label": {
+                "zh": "请旁人用另一部手机联系校内协助",
+                "en": "Ask a bystander to call campus assistance on another phone",
+                "ru": "Ask a bystander to call campus assistance on another phone"
+              }
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "stroke",
+        "call120",
+        "campus_response"
+      ],
+      "contacts": [
+        "ambulance"
+      ],
+      "resources": [],
+      "also_in": [],
+      "urgent": "ambulance"
+    },
+    {
+      "id": "chest_pain",
+      "category": "aid",
+      "title": {
+        "zh": "持续胸痛、胸闷伴冷汗",
+        "en": "Persistent chest pain with clamminess",
+        "ru": "Persistent chest pain with clamminess"
+      },
+      "summary": {
+        "zh": "有人持续胸痛或胸闷伴冷汗",
+        "en": "Someone has persistent chest pain/tightness with clamminess",
+        "ru": "Someone has persistent chest pain/tightness with clamminess"
+      },
+      "incident": {
+        "zh": "有人持续胸痛或胸闷伴冷汗",
+        "en": "Someone has persistent chest pain/tightness with clamminess",
+        "ru": "Someone has persistent chest pain/tightness with clamminess"
+      },
+      "flow": [
+        {
+          "id": "first",
+          "title": {
+            "zh": "停止活动，拨120",
+            "en": "Stop activity and call120",
+            "ru": "Stop activity and call120"
+          },
+          "body": {
+            "zh": "让患者在安全处舒适休息。",
+            "en": "Help them rest comfortably in a safe place.",
+            "ru": "Help them rest comfortably in a safe place."
+          },
+          "call": "ambulance",
+          "next": "chest_pain#first_2",
+          "calls": []
+        },
+        {
+          "id": "first_2",
+          "title": {
+            "zh": "不要自己开车去医院",
+            "en": "Do not drive to hospital",
+            "ru": "Do not drive to hospital"
+          },
+          "body": {
+            "zh": "等待急救人员。",
+            "en": "Wait for emergency responders.",
+            "ru": "Wait for emergency responders."
+          },
+          "call": "ambulance",
+          "next": "chest_pain#care",
+          "calls": []
+        },
+        {
+          "id": "care",
+          "title": {
+            "zh": "观察呼吸和反应",
+            "en": "Watch response and breathing",
+            "ru": "Watch response and breathing"
+          },
+          "body": {
+            "zh": "不自行使用别人的药。",
+            "en": "Do not use someone else’s medicine.",
+            "ru": "Do not use someone else’s medicine."
+          },
+          "call": "ambulance",
+          "next": "chest_pain#support",
+          "choices": [
+            {
+              "label": {
+                "zh": "叫不醒，且呼吸异常/看不清",
+                "en": "Unresponsive; breathing abnormal/unclear",
+                "ru": "Unresponsive; breathing abnormal/unclear"
+              },
+              "target": "collapse#cpr",
+              "append_incident": {
+                "zh": "患者现在叫不醒，呼吸异常或我判断不清",
+                "en": "The person is now unresponsive and their breathing is abnormal or I cannot judge it",
+                "ru": "The person is now unresponsive and their breathing is abnormal or I cannot judge it"
+              },
+              "carry_details": true
+            }
+          ],
+          "calls": []
+        },
+        {
+          "id": "support",
+          "title": {
+            "zh": "请旁人安排接应",
+            "en": "Ask someone to guide responders",
+            "ru": "Ask someone to guide responders"
+          },
+          "body": {
+            "zh": "继续听紧急电话指引。\n请旁人用另一部手机联系校内人员接应。",
+            "en": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone.",
+            "ru": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone."
+          },
+          "call": "ambulance",
+          "calls": [
+            {
+              "contact": "campus_service",
+              "delegated": true,
+              "label": {
+                "zh": "请旁人用另一部手机联系校内协助",
+                "en": "Ask a bystander to call campus assistance on another phone",
+                "ru": "Ask a bystander to call campus assistance on another phone"
+              }
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "call120",
+        "campus_response"
+      ],
+      "contacts": [
+        "ambulance"
+      ],
+      "resources": [],
+      "also_in": [],
+      "urgent": "ambulance"
+    },
+    {
+      "id": "allergy",
+      "category": "aid",
+      "title": {
+        "zh": "过敏后喉紧、喘不过气",
+        "en": "Allergy with throat/breathing trouble",
+        "ru": "Allergy with throat/breathing trouble"
+      },
+      "summary": {
+        "zh": "有人出现过敏并伴呼吸或意识异常",
+        "en": "Someone has allergy symptoms with breathing or consciousness changes",
+        "ru": "Someone has allergy symptoms with breathing or consciousness changes"
+      },
+      "incident": {
+        "zh": "有人出现过敏并伴呼吸或意识异常",
+        "en": "Someone has allergy symptoms with breathing or consciousness changes",
+        "ru": "Someone has allergy symptoms with breathing or consciousness changes"
+      },
+      "flow": [
+        {
+          "id": "first",
+          "title": {
+            "zh": "呼吸不畅或快晕倒？",
+            "en": "Breathing difficulty or faintness?",
+            "ru": "Breathing difficulty or faintness?"
+          },
+          "body": {
+            "zh": "咽喉紧、声音嘶哑、呼吸费力：立即拨120。",
+            "en": "Call120 for throat tightness, hoarseness or laboured breathing.",
+            "ru": "Call120 for throat tightness, hoarseness or laboured breathing."
+          },
+          "call": "ambulance",
+          "next": "allergy#care",
+          "choices": [
+            {
+              "label": {
+                "zh": "只有皮肤红痒，没有呼吸或意识异常",
+                "en": "Only itchy/red skin; no breathing/consciousness change",
+                "ru": "Только зуд/покраснение, дыхание и сознание нормальны"
+              },
+              "target": "care#check",
+              "carry_details": true
+            }
+          ],
+          "calls": []
+        },
+        {
+          "id": "care",
+          "title": {
+            "zh": "停止接触过敏原",
+            "en": "Stop allergen exposure",
+            "ru": "Stop allergen exposure"
+          },
+          "body": {
+            "zh": "不要让患者站起或走动。",
+            "en": "Do not let them stand or walk.",
+            "ru": "Do not let them stand or walk."
+          },
+          "call": "ambulance",
+          "next": "allergy#care_2",
+          "calls": []
+        },
+        {
+          "id": "care_2",
+          "title": {
+            "zh": "已有急救药，按原医嘱用",
+            "en": "Use prescribed emergency medication",
+            "ru": "Use prescribed emergency medication"
+          },
+          "body": {
+            "zh": "同时等待120，不用普通抗过敏药替代急救。",
+            "en": "Follow their prescribed plan while waiting for120.",
+            "ru": "Follow their prescribed plan while waiting for120."
+          },
+          "call": "ambulance",
+          "next": "allergy#support",
+          "choices": [
+            {
+              "label": {
+                "zh": "叫不醒，且呼吸异常/看不清",
+                "en": "Unresponsive; breathing abnormal/unclear",
+                "ru": "Unresponsive; breathing abnormal/unclear"
+              },
+              "target": "collapse#cpr",
+              "append_incident": {
+                "zh": "患者现在叫不醒，呼吸异常或我判断不清",
+                "en": "The person is now unresponsive and their breathing is abnormal or I cannot judge it",
+                "ru": "The person is now unresponsive and their breathing is abnormal or I cannot judge it"
+              },
+              "carry_details": true
+            }
+          ],
+          "calls": []
+        },
+        {
+          "id": "support",
+          "title": {
+            "zh": "请旁人安排接应",
+            "en": "Ask someone to guide responders",
+            "ru": "Ask someone to guide responders"
+          },
+          "body": {
+            "zh": "继续听紧急电话指引。\n请旁人用另一部手机联系校内人员接应。",
+            "en": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone.",
+            "ru": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone."
+          },
+          "call": "ambulance",
+          "calls": [
+            {
+              "contact": "campus_service",
+              "delegated": true,
+              "label": {
+                "zh": "请旁人用另一部手机联系校内协助",
+                "en": "Ask a bystander to call campus assistance on another phone",
+                "ru": "Ask a bystander to call campus assistance on another phone"
+              }
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "allergy",
+        "call120",
+        "campus_response"
+      ],
+      "contacts": [
+        "ambulance"
+      ],
+      "resources": [],
+      "also_in": [],
+      "urgent": "ambulance"
+    },
+    {
+      "id": "seizure",
+      "category": "aid",
+      "title": {
+        "zh": "正在抽搐",
+        "en": "Seizure-like movements",
+        "ru": "Seizure-like movements"
+      },
+      "summary": {
+        "zh": "有人正在抽搐",
+        "en": "Someone is having seizure-like movements",
+        "ru": "Someone is having seizure-like movements"
+      },
+      "incident": {
+        "zh": "有人正在抽搐",
+        "en": "Someone is having seizure-like movements",
+        "ru": "Someone is having seizure-like movements"
+      },
+      "flow": [
+        {
+          "id": "first",
+          "title": {
+            "zh": "移开硬物，保护头部",
+            "en": "Clear hazards and protect the head",
+            "ru": "Clear hazards and protect the head"
+          },
+          "body": {
+            "zh": "用软物垫住头部，开始计时。",
+            "en": "Cushion the head and start timing.",
+            "ru": "Cushion the head and start timing."
+          },
+          "call": "ambulance",
+          "next": "seizure#first_2",
+          "calls": []
+        },
+        {
+          "id": "first_2",
+          "title": {
+            "zh": "不要按住四肢",
+            "en": "Do not restrain their limbs",
+            "ru": "Do not restrain their limbs"
+          },
+          "body": {
+            "zh": "不撬嘴，不往嘴里塞东西。",
+            "en": "Do not force the mouth open or put anything inside.",
+            "ru": "Do not force the mouth open or put anything inside."
+          },
+          "call": "ambulance",
+          "next": "seizure#first_3",
+          "calls": []
+        },
+        {
+          "id": "first_3",
+          "title": {
+            "zh": "首次或持续抽搐，拨120",
+            "en": "Call120 for a first or prolonged seizure",
+            "ru": "Call120 for a first or prolonged seizure"
+          },
+          "body": {
+            "zh": "受伤、呼吸异常、反复发作或超过5分钟，也立即呼救。",
+            "en": "Also call for injury, abnormal breathing, repeated seizures or over5 minutes.",
+            "ru": "Also call for injury, abnormal breathing, repeated seizures or over5 minutes."
+          },
+          "call": "ambulance",
+          "next": "seizure#care",
+          "calls": []
+        },
+        {
+          "id": "care",
+          "title": {
+            "zh": "抽搐停止后看呼吸",
+            "en": "Check breathing after the seizure",
+            "ru": "Check breathing after the seizure"
+          },
+          "body": {
+            "zh": "按120指导保持呼吸通畅。",
+            "en": "Keep the airway clear as120 directs.",
+            "ru": "Keep the airway clear as120 directs."
+          },
+          "call": "ambulance",
+          "next": "seizure#care_2",
+          "calls": []
+        },
+        {
+          "id": "care_2",
+          "title": {
+            "zh": "不要喂水、喂药",
+            "en": "Do not give water or medicine",
+            "ru": "Do not give water or medicine"
+          },
+          "body": {
+            "zh": "能安全翻身时，按指导侧卧。",
+            "en": "Use the recovery position when safe and directed.",
+            "ru": "Use the recovery position when safe and directed."
+          },
+          "call": "ambulance",
+          "next": "seizure#support",
+          "choices": [
+            {
+              "label": {
+                "zh": "叫不醒，且呼吸异常/看不清",
+                "en": "Unresponsive; breathing abnormal/unclear",
+                "ru": "Unresponsive; breathing abnormal/unclear"
+              },
+              "target": "collapse#cpr",
+              "append_incident": {
+                "zh": "患者现在叫不醒，呼吸异常或我判断不清",
+                "en": "The person is now unresponsive and their breathing is abnormal or I cannot judge it",
+                "ru": "The person is now unresponsive and their breathing is abnormal or I cannot judge it"
+              },
+              "carry_details": true
+            }
+          ],
+          "calls": []
+        },
+        {
+          "id": "support",
+          "title": {
+            "zh": "请旁人安排接应",
+            "en": "Ask someone to guide responders",
+            "ru": "Ask someone to guide responders"
+          },
+          "body": {
+            "zh": "继续听紧急电话指引。\n请旁人用另一部手机联系校内人员接应。",
+            "en": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone.",
+            "ru": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone."
+          },
+          "call": "ambulance",
+          "calls": [
+            {
+              "contact": "campus_service",
+              "delegated": true,
+              "label": {
+                "zh": "请旁人用另一部手机联系校内协助",
+                "en": "Ask a bystander to call campus assistance on another phone",
+                "ru": "Ask a bystander to call campus assistance on another phone"
+              }
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "manual",
+        "call120",
+        "campus_response"
+      ],
+      "contacts": [
+        "ambulance"
+      ],
+      "resources": [],
+      "also_in": [],
+      "urgent": "ambulance"
+    },
+    {
+      "id": "altitude",
+      "category": "aid",
+      "title": {
+        "zh": "高海拔后严重头痛、气促",
+        "en": "Illness after high-altitude travel",
+        "ru": "Illness after high-altitude travel"
+      },
+      "summary": {
+        "zh": "有人到高海拔后严重不适",
+        "en": "Someone is seriously ill after travelling to high altitude",
+        "ru": "Someone is seriously ill after travelling to high altitude"
+      },
+      "incident": {
+        "zh": "有人到高海拔后严重不适",
+        "en": "Someone is seriously ill after travelling to high altitude",
+        "ru": "Someone is seriously ill after travelling to high altitude"
+      },
+      "flow": [
+        {
+          "id": "first",
+          "title": {
+            "zh": "停止上升和运动",
+            "en": "Stop ascent and exertion",
+            "ru": "Stop ascent and exertion"
+          },
+          "body": {
+            "zh": "留在同伴身边。",
+            "en": "Stay with companions.",
+            "ru": "Stay with companions."
+          },
+          "call": "ambulance",
+          "next": "altitude#first_2",
+          "calls": []
+        },
+        {
+          "id": "first_2",
+          "title": {
+            "zh": "严重不适，联系救援",
+            "en": "Contact rescue for severe symptoms",
+            "ru": "Contact rescue for severe symptoms"
+          },
+          "body": {
+            "zh": "休息仍喘、走不稳或意识异常：拨120或当地救援。",
+            "en": "Call120 or local rescue for breathlessness at rest, poor balance or confusion.",
+            "ru": "Call120 or local rescue for breathlessness at rest, poor balance or confusion."
+          },
+          "call": "ambulance",
+          "next": "altitude#care",
+          "calls": []
+        },
+        {
+          "id": "care",
+          "title": {
+            "zh": "在同伴协助下下降",
+            "en": "Descend with companions",
+            "ru": "Descend with companions"
+          },
+          "body": {
+            "zh": "按救援指导行动，不独自下山。",
+            "en": "Follow rescue guidance; do not descend alone.",
+            "ru": "Follow rescue guidance; do not descend alone."
+          },
+          "call": "ambulance",
+          "next": "altitude#care_2",
+          "calls": []
+        },
+        {
+          "id": "care_2",
+          "title": {
+            "zh": "不要饮酒或服安眠药",
+            "en": "Avoid alcohol and sleeping pills",
+            "ru": "Avoid alcohol and sleeping pills"
+          },
+          "body": {
+            "zh": "有氧气时，按指导使用。",
+            "en": "Use oxygen when available and directed.",
+            "ru": "Use oxygen when available and directed."
+          },
+          "call": "ambulance",
+          "calls": []
+        }
+      ],
+      "sources": [
+        "manual",
+        "call120",
+        "campus_response"
+      ],
+      "contacts": [
+        "ambulance"
+      ],
+      "resources": [],
+      "also_in": [],
+      "urgent": "ambulance"
+    },
+    {
+      "id": "choking",
+      "category": "aid",
+      "title": {
+        "zh": "噎住、说不出话",
+        "en": "Choking",
+        "ru": "Choking"
+      },
+      "summary": {
+        "zh": "有人疑似噎住，呼吸或说话受影响",
+        "en": "Someone may be choking, with difficulty breathing or speaking",
+        "ru": "Someone may be choking, with difficulty breathing or speaking"
+      },
+      "incident": {
+        "zh": "有人疑似噎住，呼吸或说话受影响",
+        "en": "Someone may be choking, with difficulty breathing or speaking",
+        "ru": "Someone may be choking, with difficulty breathing or speaking"
+      },
+      "flow": [
+        {
+          "id": "check",
+          "title": {
+            "zh": "能说话或用力咳嗽吗？",
+            "en": "Can they speak or cough strongly?",
+            "ru": "Can they speak or cough strongly?"
+          },
+          "body": {
+            "zh": "请旁人拨120，打开免提。",
+            "en": "Ask a bystander to call120 on speakerphone.",
+            "ru": "Ask a bystander to call120 on speakerphone."
+          },
+          "call": "ambulance",
+          "choices": [
+            {
+              "label": {
+                "zh": "能用力咳嗽、能说话",
+                "en": "Can cough strongly / speak",
+                "ru": "Can cough strongly / speak"
+              },
+              "target": "choking#cough"
+            },
+            {
+              "label": {
+                "zh": "说不出话、咳不出声",
+                "en": "Cannot speak / cough effectively",
+                "ru": "Cannot speak / cough effectively"
+              },
+              "target": "choking#care"
+            },
+            {
+              "label": {
+                "zh": "已经没有反应",
+                "en": "Already unresponsive",
+                "ru": "Already unresponsive"
+              },
+              "target": "collapse#check",
+              "append_incident": {
+                "zh": "患者现在已经没有反应，呼吸情况还需要确认",
+                "en": "The person is now unresponsive; breathing still needs to be checked",
+                "ru": "The person is now unresponsive; breathing still needs to be checked"
+              },
+              "carry_details": true
+            },
+            {
+              "label": {
+                "zh": "我判断不清，先听120指导",
+                "en": "Unsure; follow120 guidance",
+                "ru": "Unsure; follow120 guidance"
+              },
+              "target": "choking#assist"
+            },
+            {
+              "label": {
+                "zh": "儿童或婴儿，听120指导",
+                "en": "Child or infant: follow120",
+                "ru": "Child or infant: follow120"
+              },
+              "target": "choking#child",
+              "carry_details": true
+            }
+          ],
+          "calls": []
+        },
+        {
+          "id": "assist",
+          "title": {
+            "zh": "把看到的情况告诉120",
+            "en": "Tell120 what you see",
+            "ru": "Tell120 what you see"
+          },
+          "body": {
+            "zh": "继续观察反应，跟着接线员做。",
+            "en": "Watch responsiveness and follow the dispatcher.",
+            "ru": "Watch responsiveness and follow the dispatcher."
+          },
+          "call": "ambulance",
+          "choices": [
+            {
+              "label": {
+                "zh": "已确认说不出话/咳不出声",
+                "en": "Confirmed unable to speak/cough",
+                "ru": "Confirmed unable to speak/cough"
+              },
+              "target": "choking#care"
+            },
+            {
+              "label": {
+                "zh": "已经没有反应",
+                "en": "Now unresponsive",
+                "ru": "Now unresponsive"
+              },
+              "target": "collapse#check",
+              "append_incident": {
+                "zh": "患者现在已经没有反应，呼吸情况还需要确认",
+                "en": "The person is now unresponsive; breathing still needs to be checked",
+                "ru": "The person is now unresponsive; breathing still needs to be checked"
+              },
+              "carry_details": true
+            }
+          ],
+          "calls": []
+        },
+        {
+          "id": "cough",
+          "title": {
+            "zh": "鼓励继续用力咳嗽",
+            "en": "Encourage strong coughing",
+            "ru": "Encourage strong coughing"
+          },
+          "body": {
+            "zh": "不要拍打正在有效咳嗽的人的背。",
+            "en": "Do not slap the back while they are coughing effectively.",
+            "ru": "Do not slap the back while they are coughing effectively."
+          },
+          "call": "ambulance",
+          "choices": [
+            {
+              "label": {
+                "zh": "现在不能有效咳嗽",
+                "en": "Now unable to cough effectively",
+                "ru": "Now unable to cough effectively"
+              },
+              "target": "choking#care"
+            },
+            {
+              "label": {
+                "zh": "已经没有反应",
+                "en": "They have become unresponsive",
+                "ru": "They have become unresponsive"
+              },
+              "target": "collapse#check",
+              "append_incident": {
+                "zh": "患者现在已经没有反应，呼吸情况还需要确认",
+                "en": "The person is now unresponsive; breathing still needs to be checked",
+                "ru": "The person is now unresponsive; breathing still needs to be checked"
+              },
+              "carry_details": true
+            },
+            {
+              "label": {
+                "zh": "异物已排出",
+                "en": "The obstruction has cleared",
+                "ru": "The obstruction has cleared"
+              },
+              "target": "choking#after"
+            }
+          ],
+          "calls": []
+        },
+        {
+          "id": "care",
+          "title": {
+            "zh": "成人：先拍背5次",
+            "en": "Adult: give5 back blows",
+            "ru": "Adult: give5 back blows"
+          },
+          "body": {
+            "zh": "让身体前倾，拍两肩胛之间。",
+            "en": "Lean them forward; strike between the shoulder blades.",
+            "ru": "Lean them forward; strike between the shoulder blades."
+          },
+          "call": "ambulance",
+          "calls": [],
+          "choices": [
+            {
+              "label": {
+                "zh": "异物已排出",
+                "en": "The obstruction has cleared",
+                "ru": "The obstruction has cleared"
+              },
+              "target": "choking#after",
+              "carry_details": true
+            },
+            {
+              "label": {
+                "zh": "仍不能说话或咳出",
+                "en": "Still cannot speak or cough effectively",
+                "ru": "Still cannot speak or cough effectively"
+              },
+              "target": "choking#care_2",
+              "carry_details": true
+            },
+            {
+              "label": {
+                "zh": "已经没有反应",
+                "en": "Now unresponsive",
+                "ru": "Now unresponsive"
+              },
+              "target": "collapse#check_3",
+              "carry_details": true,
+              "append_incident": {
+                "zh": "患者现在已经没有反应",
+                "en": "The person is now unresponsive",
+                "ru": "The person is now unresponsive"
+              }
+            }
+          ]
+        },
+        {
+          "id": "care_2",
+          "title": {
+            "zh": "异物仍未排出",
+            "en": "The obstruction has not cleared",
+            "ru": "The obstruction has not cleared"
+          },
+          "body": {
+            "zh": "孕妇或腹部无法环抱：胸部冲击5次。\n其他成人：拳眼放脐上，向内上方冲击5次。",
+            "en": "In pregnancy or if unable to encircle the abdomen:5 chest thrusts.\nOther adults: fist above the navel,5 inward/upward thrusts.",
+            "ru": "In pregnancy or if unable to encircle the abdomen:5 chest thrusts.\nOther adults: fist above the navel,5 inward/upward thrusts."
+          },
+          "call": "ambulance",
+          "calls": [],
+          "choices": [
+            {
+              "label": {
+                "zh": "异物已排出",
+                "en": "The obstruction has cleared",
+                "ru": "The obstruction has cleared"
+              },
+              "target": "choking#after",
+              "carry_details": true
+            },
+            {
+              "label": {
+                "zh": "仍不能说话或咳出",
+                "en": "Still cannot speak or cough effectively",
+                "ru": "Still cannot speak or cough effectively"
+              },
+              "target": "choking#care_3",
+              "carry_details": true
+            },
+            {
+              "label": {
+                "zh": "已经没有反应",
+                "en": "Now unresponsive",
+                "ru": "Now unresponsive"
+              },
+              "target": "collapse#check_3",
+              "carry_details": true,
+              "append_incident": {
+                "zh": "患者现在已经没有反应",
+                "en": "The person is now unresponsive",
+                "ru": "The person is now unresponsive"
+              }
+            }
+          ]
+        },
+        {
+          "id": "care_3",
+          "title": {
+            "zh": "继续交替拍背与冲击",
+            "en": "Alternate blows and thrusts",
+            "ru": "Alternate blows and thrusts"
+          },
+          "body": {
+            "zh": "孕妇或腹部无法环抱时，改用胸部冲击。",
+            "en": "Use chest thrusts in pregnancy or when unable to encircle the abdomen.",
+            "ru": "Use chest thrusts in pregnancy or when unable to encircle the abdomen."
+          },
+          "call": "ambulance",
+          "choices": [
+            {
+              "label": {
+                "zh": "伤者失去反应",
+                "en": "The person is now unresponsive",
+                "ru": "The person is now unresponsive"
+              },
+              "target": "collapse#cpr",
+              "append_incident": {
+                "zh": "患者现在已经没有反应，呼吸情况尚未评估",
+                "en": "The person is now unresponsive; breathing has not yet been assessed",
+                "ru": "The person is now unresponsive; breathing has not yet been assessed"
+              },
+              "carry_details": true
+            },
+            {
+              "label": {
+                "zh": "异物已排出",
+                "en": "The obstruction has cleared",
+                "ru": "The obstruction has cleared"
+              },
+              "target": "choking#after"
+            },
+            {
+              "label": {
+                "zh": "仍被堵住，继续交替",
+                "en": "Still blocked: continue alternating",
+                "ru": "Still blocked: continue alternating"
+              },
+              "target": "choking#care",
+              "carry_details": true
+            }
+          ],
+          "calls": []
+        },
+        {
+          "id": "after",
+          "title": {
+            "zh": "异物排出后仍要就医",
+            "en": "Get checked after the obstruction clears",
+            "ru": "Get checked after the obstruction clears"
+          },
+          "body": {
+            "zh": "不盲目伸手掏咽喉。",
+            "en": "Do not blindly sweep the throat.",
+            "ru": "Do not blindly sweep the throat."
+          },
+          "call": "ambulance",
+          "incident": {
+            "zh": "有人刚被噎住，异物已经排出，需要评估",
+            "en": "Someone had a choking episode; the obstruction has cleared and they need assessment",
+            "ru": "Someone had a choking episode; the obstruction has cleared and they need assessment"
+          },
+          "calls": []
+        },
+        {
+          "id": "child",
+          "call": "ambulance",
+          "title": {
+            "zh": "儿童／婴儿：听120指导",
+            "en": "Child or infant: follow120",
+            "ru": "Child or infant: follow120"
+          },
+          "body": {
+            "zh": "说明年龄、能否呼吸或哭出声。\n按接线员指导处理。",
+            "en": "Give the age and whether they can breathe or cry.\nFollow the dispatcher.",
+            "ru": "Give the age and whether they can breathe or cry.\nFollow the dispatcher."
+          },
+          "choices": [
+            {
+              "label": {
+                "zh": "已经没有反应",
+                "en": "Now unresponsive",
+                "ru": "Now unresponsive"
+              },
+              "target": "collapse#check_3",
+              "carry_details": true,
+              "append_incident": {
+                "zh": "患者现在已经没有反应",
+                "en": "The person is now unresponsive",
+                "ru": "The person is now unresponsive"
+              }
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "choking",
+        "aha2025",
+        "call120"
+      ],
+      "contacts": [
+        "ambulance"
+      ],
+      "resources": [],
+      "also_in": [],
+      "urgent": "ambulance"
+    },
+    {
+      "id": "care",
+      "title": {
+        "zh": "轻症就医、接诊咨询",
+        "en": "Non-urgent care advice",
+        "ru": "Non-urgent care advice"
+      },
+      "summary": {
+        "zh": "轻微不适，需要确认就医安排",
+        "en": "mild symptoms and need advice on where to seek care",
+        "ru": "mild symptoms and need advice on where to seek care"
+      },
+      "contacts": [
+        "ambulance"
+      ],
+      "resources": [],
+      "sources": [
+        "campus_services",
+        "call120"
+      ],
+      "category": "aid",
+      "incident": {
+        "zh": "轻微不适，需要确认就医安排",
+        "en": "mild symptoms and need advice on where to seek care",
+        "ru": "mild symptoms and need advice on where to seek care"
+      },
+      "flow": [
+        {
+          "id": "check",
+          "title": {
+            "zh": "先看有没有严重症状",
+            "en": "Check for emergency signs",
+            "ru": "Check for emergency signs"
+          },
+          "body": {
+            "zh": "胸痛、呼吸困难、大出血或叫不醒，立即拨120。",
+            "en": "Call120 for chest pain, breathing trouble, severe bleeding or unresponsiveness.",
+            "ru": "Call120 for chest pain, breathing trouble, severe bleeding or unresponsiveness."
+          },
+          "next": "care#consult",
+          "choices": [
+            {
+              "label": {
+                "zh": "出现上述严重表现",
+                "en": "These serious signs are present",
+                "ru": "These serious signs are present"
+              },
+              "target": "medical#first",
+              "carry_details": true
+            }
+          ],
+          "calls": [
+            {
+              "contact": "ambulance",
+              "label": {
+                "zh": "拨打120",
+                "en": "Call 120",
+                "ru": "Call 120"
+              },
+              "target": "medical#first"
+            }
+          ]
+        },
+        {
+          "id": "consult",
+          "title": {
+            "zh": "轻微不适，联系社康",
+            "en": "Contact the campus clinic for minor illness",
+            "ru": "Contact the campus clinic for minor illness"
+          },
+          "body": {
+            "zh": "询问接诊地点和时间。",
+            "en": "Ask where and when to attend.",
+            "ru": "Ask where and when to attend."
+          },
+          "choices": [
+            {
+              "label": {
+                "zh": "出现严重症状，转急救",
+                "en": "Severe symptoms: emergency help",
+                "ru": "Severe symptoms: emergency help"
+              },
+              "target": "medical#first",
+              "carry_details": true
+            }
+          ],
+          "calls": []
+        }
+      ],
+      "also_in": []
+    },
+    {
+      "id": "threat",
+      "title": {
+        "zh": "正在被威胁、跟踪或伤害",
+        "en": "Immediate threat or violence",
+        "ru": "Immediate threat or violence"
+      },
+      "summary": {
+        "zh": "有人正受到威胁、跟踪或伤害",
+        "en": "Someone is being threatened, followed or harmed",
+        "ru": "Someone is being threatened, followed or harmed"
+      },
+      "contacts": [
+        "police",
+        "security",
+        "ambulance"
+      ],
+      "resources": [],
+      "sources": [
+        "campus",
+        "manual"
+      ],
+      "category": "police",
+      "incident": {
+        "zh": "有人正受到威胁、跟踪或伤害",
+        "en": "Someone is being threatened, followed or harmed",
+        "ru": "Someone is being threatened, followed or harmed"
+      },
+      "flow": [
+        {
+          "id": "safe",
+          "title": {
+            "zh": "先离开威胁，去安全处",
+            "en": "Move away from the threat",
+            "ru": "Move away from the threat"
+          },
+          "body": {
+            "zh": "不要争执或追赶。",
+            "en": "Do not confront or chase.",
+            "ru": "Do not confront or chase."
+          },
+          "call": "police",
+          "next": "threat#safe_2",
+          "calls": []
+        },
+        {
+          "id": "safe_2",
+          "title": {
+            "zh": "拨110，说明位置",
+            "en": "Call110 with your location",
+            "ru": "Call110 with your location"
+          },
+          "body": {
+            "zh": "受伤或严重不适，同时请人拨120。",
+            "en": "Ask someone to call120 for injuries or severe illness.",
+            "ru": "Ask someone to call120 for injuries or severe illness."
+          },
+          "call": "police",
+          "next": "threat#report",
+          "calls": [
+            {
+              "contact": "ambulance",
+              "label": {
+                "zh": "受伤或严重不适 · 120",
+                "en": "Injury or severe illness · 120",
+                "ru": "Injury or severe illness · 120"
+              }
+            }
+          ]
+        },
+        {
+          "id": "report",
+          "title": {
+            "zh": "说明危险是否还在发生",
+            "en": "Describe the current threat",
+            "ru": "Describe the current threat"
+          },
+          "body": {
+            "zh": "说清对方特征、凶器和受伤情况。",
+            "en": "Report the person, any weapon and injuries.",
+            "ru": "Report the person, any weapon and injuries."
+          },
+          "call": "police",
+          "next": "threat#support",
+          "calls": []
+        },
+        {
+          "id": "support",
+          "title": {
+            "zh": "请旁人安排接应",
+            "en": "Ask someone to guide responders",
+            "ru": "Ask someone to guide responders"
+          },
+          "body": {
+            "zh": "继续听紧急电话指引。\n请旁人用另一部手机联系校内人员接应。",
+            "en": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone.",
+            "ru": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone."
+          },
+          "call": "police",
+          "calls": [
+            {
+              "contact": "security",
+              "delegated": true,
+              "label": {
+                "zh": "请旁人用另一部手机联系校内协助",
+                "en": "Ask a bystander to call campus assistance on another phone",
+                "ru": "Ask a bystander to call campus assistance on another phone"
+              }
+            }
+          ]
+        }
+      ],
+      "also_in": [],
+      "urgent": "police"
+    },
+    {
+      "id": "theft",
+      "title": {
+        "zh": "财物失窃或被骗转账",
+        "en": "Theft or fraudulent transfer",
+        "ru": "Theft or fraudulent transfer"
+      },
+      "summary": {
+        "zh": "发现财物失窃或疑似被骗",
+        "en": "Property is missing or fraud is suspected",
+        "ru": "Property is missing or fraud is suspected"
+      },
+      "contacts": [
+        "police",
+        "security"
+      ],
+      "resources": [],
+      "sources": [
+        "campus",
+        "online"
+      ],
+      "category": "police",
+      "incident": {
+        "zh": "发现财物失窃或疑似被骗",
+        "en": "Property is missing or fraud is suspected",
+        "ru": "Property is missing or fraud is suspected"
+      },
+      "flow": [
+        {
+          "id": "safe",
+          "title": {
+            "zh": "先保证人身安全",
+            "en": "Keep yourself safe",
+            "ru": "Keep yourself safe"
+          },
+          "body": {
+            "zh": "不要追赶或当面对质。",
+            "en": "Do not chase or confront anyone.",
+            "ru": "Do not chase or confront anyone."
+          },
+          "call": "police",
+          "next": "theft#safe_2",
+          "calls": []
+        },
+        {
+          "id": "safe_2",
+          "title": {
+            "zh": "停止转账，保留证据",
+            "en": "Stop transfers and retain evidence",
+            "ru": "Stop transfers and retain evidence"
+          },
+          "body": {
+            "zh": "保存聊天记录和交易凭证。",
+            "en": "Keep messages and transaction records.",
+            "ru": "Keep messages and transaction records."
+          },
+          "call": "police",
+          "next": "theft#report",
+          "calls": []
+        },
+        {
+          "id": "report",
+          "title": {
+            "zh": "拨110，说明经过",
+            "en": "Call110 and describe the incident",
+            "ru": "Call110 and describe the incident"
+          },
+          "body": {
+            "zh": "报时间、地点、损失和现有证据。",
+            "en": "Give the time, place, loss and available evidence.",
+            "ru": "Give the time, place, loss and available evidence."
+          },
+          "call": "police",
+          "next": "theft#campus",
+          "calls": []
+        },
+        {
+          "id": "campus",
+          "title": {
+            "zh": "校内现场，请安保协助",
+            "en": "Ask campus security for scene support",
+            "ru": "Ask campus security for scene support"
+          },
+          "body": {
+            "zh": "请协助处理现场和保全监控。",
+            "en": "Ask for scene assistance and preservation of recordings.",
+            "ru": "Ask for scene assistance and preservation of recordings."
+          },
+          "call": "security",
+          "calls": []
+        }
+      ],
+      "also_in": [],
+      "urgent": "police"
+    },
+    {
+      "id": "earthquake",
+      "category": "disaster",
+      "title": {
+        "zh": "正在地震",
+        "en": "Earthquake now",
+        "ru": "Earthquake now"
+      },
+      "summary": {
+        "zh": "发生地震，有人员需要帮助",
+        "en": "There has been an earthquake and people need help",
+        "ru": "There has been an earthquake and people need help"
+      },
+      "contacts": [
+        "fire",
+        "security",
+        "ambulance"
+      ],
+      "resources": [],
+      "sources": [
+        "earthquake",
+        "campus"
+      ],
+      "incident": {
+        "zh": "发生地震，有人员需要帮助",
+        "en": "There has been an earthquake and people need help",
+        "ru": "There has been an earthquake and people need help"
+      },
+      "flow": [
+        {
+          "id": "protect",
+          "title": {
+            "zh": "趴下、掩护、抓牢",
+            "en": "Drop, cover and hold on",
+            "ru": "Drop, cover and hold on"
+          },
+          "body": {
+            "zh": "护住头颈，远离玻璃和会倒的物体。",
+            "en": "Protect your head and neck; avoid glass and falling objects.",
+            "ru": "Protect your head and neck; avoid glass and falling objects."
+          },
+          "next": "earthquake#protect_2",
+          "calls": []
+        },
+        {
+          "id": "protect_2",
+          "title": {
+            "zh": "摇晃时不冲楼梯",
+            "en": "Do not rush to stairs during shaking",
+            "ru": "Do not rush to stairs during shaking"
+          },
+          "body": {
+            "zh": "不乘电梯。",
+            "en": "Do not use a lift.",
+            "ru": "Do not use a lift."
+          },
+          "next": "earthquake#after",
+          "calls": []
+        },
+        {
+          "id": "after",
+          "title": {
+            "zh": "停止摇晃后撤离",
+            "en": "Leave after shaking stops",
+            "ru": "Leave after shaking stops"
+          },
+          "body": {
+            "zh": "沿安全楼梯去开阔处，避开外墙和电线。",
+            "en": "Use safe stairs; avoid exterior walls and power lines.",
+            "ru": "Use safe stairs; avoid exterior walls and power lines."
+          },
+          "call": "fire",
+          "next": "earthquake#after_2",
+          "calls": []
+        },
+        {
+          "id": "after_2",
+          "title": {
+            "zh": "被困拨119，受伤拨120",
+            "en": "119 for entrapment;120 for injury",
+            "ru": "119 for entrapment;120 for injury"
+          },
+          "body": {
+            "zh": "把位置和人数告诉接线员。",
+            "en": "Tell dispatch the location and number of people.",
+            "ru": "Tell dispatch the location and number of people."
+          },
+          "call": "fire",
+          "next": "earthquake#support",
+          "calls": [
+            {
+              "contact": "ambulance",
+              "label": {
+                "zh": "受伤或严重不适 · 120",
+                "en": "Injury or severe illness · 120",
+                "ru": "Injury or severe illness · 120"
+              }
+            }
+          ]
+        },
+        {
+          "id": "support",
+          "title": {
+            "zh": "请旁人安排接应",
+            "en": "Ask someone to guide responders",
+            "ru": "Ask someone to guide responders"
+          },
+          "body": {
+            "zh": "继续听紧急电话指引。\n请旁人用另一部手机联系校内人员接应。",
+            "en": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone.",
+            "ru": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone."
+          },
+          "call": "fire",
+          "calls": [
+            {
+              "contact": "security",
+              "delegated": true,
+              "label": {
+                "zh": "请旁人用另一部手机联系校内协助",
+                "en": "Ask a bystander to call campus assistance on another phone",
+                "ru": "Ask a bystander to call campus assistance on another phone"
+              }
+            }
+          ]
+        }
+      ],
+      "also_in": [],
+      "urgent": "fire"
+    },
+    {
+      "id": "storm",
+      "category": "disaster",
+      "title": {
+        "zh": "暴雨、台风、积水",
+        "en": "Storm, typhoon or flooding",
+        "ru": "Storm, typhoon or flooding"
+      },
+      "summary": {
+        "zh": "暴雨积水或台风造成险情",
+        "en": "There is danger from flooding or a storm",
+        "ru": "There is danger from flooding or a storm"
+      },
+      "contacts": [
+        "fire",
+        "security",
+        "ambulance"
+      ],
+      "resources": [],
+      "sources": [
+        "storm",
+        "storm_rules",
+        "campus_property"
+      ],
+      "incident": {
+        "zh": "暴雨积水或台风造成险情",
+        "en": "There is danger from flooding or a storm",
+        "ru": "There is danger from flooding or a storm"
+      },
+      "flow": [
+        {
+          "id": "safe",
+          "title": {
+            "zh": "去坚固室内，离开窗边",
+            "en": "Shelter indoors away from windows",
+            "ru": "Shelter indoors away from windows"
+          },
+          "body": {
+            "zh": "避开积水、地下空间和掉落电线。",
+            "en": "Avoid floodwater, underground spaces and fallen wires.",
+            "ru": "Avoid floodwater, underground spaces and fallen wires."
+          },
+          "next": "storm#safe_2",
+          "calls": []
+        },
+        {
+          "id": "safe_2",
+          "title": {
+            "zh": "水位上涨就往高处避险",
+            "en": "Move to higher ground as water rises",
+            "ru": "Move to higher ground as water rises"
+          },
+          "body": {
+            "zh": "沿安全路线转移。",
+            "en": "Use a safe route.",
+            "ru": "Use a safe route."
+          },
+          "next": "storm#rescue",
+          "calls": []
+        },
+        {
+          "id": "rescue",
+          "title": {
+            "zh": "被困或有生命危险，拨119",
+            "en": "Call119 for entrapment or danger",
+            "ru": "Call119 for entrapment or danger"
+          },
+          "body": {
+            "zh": "受伤或严重不适，同时请人拨120。",
+            "en": "Ask someone to call120 for injury or severe illness.",
+            "ru": "Ask someone to call120 for injury or severe illness."
+          },
+          "call": "fire",
+          "next": "storm#support",
+          "choices": [
+            {
+              "label": {
+                "zh": "只是漏水/停电，无人受伤被困",
+                "en": "Only a leak/power fault; nobody trapped/hurt",
+                "ru": "Only a leak/power fault; nobody trapped/hurt"
+              },
+              "target": "dorm_fault#safe",
+              "carry_details": true
+            }
+          ],
+          "calls": [
+            {
+              "contact": "ambulance",
+              "label": {
+                "zh": "受伤或严重不适 · 120",
+                "en": "Injury or severe illness · 120",
+                "ru": "Injury or severe illness · 120"
+              }
+            }
+          ]
+        },
+        {
+          "id": "support",
+          "title": {
+            "zh": "请旁人安排接应",
+            "en": "Ask someone to guide responders",
+            "ru": "Ask someone to guide responders"
+          },
+          "body": {
+            "zh": "继续听紧急电话指引。\n请旁人用另一部手机联系校内人员接应。",
+            "en": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone.",
+            "ru": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone."
+          },
+          "call": "fire",
+          "calls": [
+            {
+              "contact": "security",
+              "delegated": true,
+              "label": {
+                "zh": "请旁人用另一部手机联系校内协助",
+                "en": "Ask a bystander to call campus assistance on another phone",
+                "ru": "Ask a bystander to call campus assistance on another phone"
+              }
+            }
+          ]
+        }
+      ],
+      "also_in": [],
+      "urgent": "fire"
+    },
+    {
+      "id": "dorm_fault",
+      "category": "campus",
+      "title": {
+        "zh": "宿舍漏水、停电或设施故障",
+        "en": "Dorm leak, outage or fixture fault",
+        "ru": "Dorm leak, outage or fixture fault"
+      },
+      "summary": {
+        "zh": "宿舍出现漏水、停电或设施故障",
+        "en": "There is a dorm water, power or fixture fault",
+        "ru": "There is a dorm water, power or fixture fault"
+      },
+      "incident": {
+        "zh": "宿舍出现漏水、停电或设施故障",
+        "en": "There is a dorm water, power or fixture fault",
+        "ru": "There is a dorm water, power or fixture fault"
+      },
+      "flow": [
+        {
+          "id": "safe",
+          "title": {
+            "zh": "先看有没有立即危险",
+            "en": "Check for immediate danger",
+            "ru": "Check for immediate danger"
+          },
+          "body": {
+            "zh": "不要碰带电积水或冒烟设备。",
+            "en": "Do not touch live water or smoking equipment.",
+            "ru": "Do not touch live water or smoking equipment."
+          },
+          "call": "campus_service",
+          "next": "dorm_fault#report",
+          "choices": [
+            {
+              "label": {
+                "zh": "看到烟火/被烟困住",
+                "en": "Smoke/fire / trapped by smoke",
+                "ru": "Smoke/fire / trapped by smoke"
+              },
+              "target": "fire#check",
+              "carry_details": true
+            },
+            {
+              "label": {
+                "zh": "有人触电",
+                "en": "Someone has an electric injury",
+                "ru": "Someone has an electric injury"
+              },
+              "target": "electric#first",
+              "carry_details": true
+            },
+            {
+              "label": {
+                "zh": "有人叫不醒",
+                "en": "Someone is unresponsive",
+                "ru": "Человек не реагирует"
+              },
+              "target": "collapse#check",
+              "append_incident": {
+                "zh": "患者现在已经没有反应，呼吸情况还需要确认",
+                "en": "The person is now unresponsive; breathing still needs to be checked",
+                "ru": "The person is now unresponsive; breathing still needs to be checked"
+              },
+              "carry_details": true
+            },
+            {
+              "label": {
+                "zh": "有人重伤或严重不适",
+                "en": "Serious injury or illness",
+                "ru": "Тяжёлая травма или недомогание"
+              },
+              "target": "medical#first",
+              "carry_details": true
+            }
+          ],
+          "calls": []
+        },
+        {
+          "id": "report",
+          "title": {
+            "zh": "通知本楼宿管",
+            "en": "Notify the dorm duty desk",
+            "ru": "Notify the dorm duty desk"
+          },
+          "body": {
+            "zh": "报楼栋、楼层和故障。",
+            "en": "Give the building, floor and fault.",
+            "ru": "Give the building, floor and fault."
+          },
+          "call": "campus_service",
+          "next": "dorm_fault#report_2",
+          "calls": []
+        },
+        {
+          "id": "report_2",
+          "title": {
+            "zh": "找不到宿管就拨物业",
+            "en": "Call property if duty staff are unavailable",
+            "ru": "Call property if duty staff are unavailable"
+          },
+          "body": {
+            "zh": "0755-88010123。",
+            "en": "0755-88010123.",
+            "ru": "0755-88010123."
+          },
+          "call": "campus_service",
+          "next": "dorm_fault#wait",
+          "calls": []
+        },
+        {
+          "id": "wait",
+          "title": {
+            "zh": "在安全处等处理",
+            "en": "Wait in a safe place",
+            "ru": "Wait in a safe place"
+          },
+          "body": {
+            "zh": "留出维修通道。",
+            "en": "Keep maintenance access clear.",
+            "ru": "Keep maintenance access clear."
+          },
+          "call": "campus_service",
+          "choices": [
+            {
+              "label": {
+                "zh": "看到烟火/被烟困住",
+                "en": "Smoke/fire / trapped by smoke",
+                "ru": "Smoke/fire / trapped by smoke"
+              },
+              "target": "fire#check",
+              "carry_details": true
+            },
+            {
+              "label": {
+                "zh": "有人触电",
+                "en": "Someone has an electric injury",
+                "ru": "Someone has an electric injury"
+              },
+              "target": "electric#first",
+              "carry_details": true
+            },
+            {
+              "label": {
+                "zh": "有人叫不醒",
+                "en": "Someone is unresponsive",
+                "ru": "Человек не реагирует"
+              },
+              "target": "collapse#check",
+              "append_incident": {
+                "zh": "患者现在已经没有反应，呼吸情况还需要确认",
+                "en": "The person is now unresponsive; breathing still needs to be checked",
+                "ru": "The person is now unresponsive; breathing still needs to be checked"
+              },
+              "carry_details": true
+            },
+            {
+              "label": {
+                "zh": "有人重伤或严重不适",
+                "en": "Serious injury or illness",
+                "ru": "Тяжёлая травма или недомогание"
+              },
+              "target": "medical#first",
+              "carry_details": true
+            }
+          ],
+          "calls": []
+        }
+      ],
+      "sources": [
+        "campus_property"
+      ],
+      "contacts": [
+        "campus_service"
+      ],
+      "resources": [],
+      "also_in": [],
+      "urgent": "campus_service"
+    },
+    {
+      "id": "elevator",
+      "category": "campus",
+      "title": {
+        "zh": "被困电梯",
+        "en": "Trapped in a lift",
+        "ru": "Trapped in a lift"
+      },
+      "summary": {
+        "zh": "有人被困电梯",
+        "en": "People are trapped in a lift",
+        "ru": "People are trapped in a lift"
+      },
+      "incident": {
+        "zh": "有人被困电梯",
+        "en": "People are trapped in a lift",
+        "ru": "People are trapped in a lift"
+      },
+      "flow": [
+        {
+          "id": "alarm",
+          "title": {
+            "zh": "按电梯对讲或警铃",
+            "en": "Press the lift intercom or alarm",
+            "ru": "Press the lift intercom or alarm"
+          },
+          "body": {
+            "zh": "告诉值班人员楼栋和电梯编号。",
+            "en": "Give the building and lift identification.",
+            "ru": "Give the building and lift identification."
+          },
+          "call": "campus_service",
+          "next": "elevator#alarm_2",
+          "calls": []
+        },
+        {
+          "id": "alarm_2",
+          "title": {
+            "zh": "留在轿厢内",
+            "en": "Stay inside the lift",
+            "ru": "Stay inside the lift"
+          },
+          "body": {
+            "zh": "不扒门，不跳动，不从缝隙爬出。",
+            "en": "Do not force doors, jump or climb through gaps.",
+            "ru": "Do not force doors, jump or climb through gaps."
+          },
+          "call": "campus_service",
+          "next": "elevator#rescue",
+          "calls": []
+        },
+        {
+          "id": "rescue",
+          "title": {
+            "zh": "无人回应或有危险，拨119",
+            "en": "Call119 if no response or danger",
+            "ru": "Call119 if no response or danger"
+          },
+          "body": {
+            "zh": "说清楼栋、电梯编号和人数。",
+            "en": "Give building, lift identification and number trapped.",
+            "ru": "Give building, lift identification and number trapped."
+          },
+          "call": "fire",
+          "next": "elevator#rescue_2",
+          "calls": []
+        },
+        {
+          "id": "rescue_2",
+          "title": {
+            "zh": "有人严重不适，同时拨120",
+            "en": "Also call120 for severe illness",
+            "ru": "Also call120 for severe illness"
+          },
+          "body": {
+            "zh": "让接线员指导照看。",
+            "en": "Follow the dispatcher’s care instructions.",
+            "ru": "Follow the dispatcher’s care instructions."
+          },
+          "call": "fire",
+          "calls": [
+            {
+              "contact": "ambulance",
+              "label": {
+                "zh": "受伤或严重不适 · 120",
+                "en": "Injury or severe illness · 120",
+                "ru": "Injury or severe illness · 120"
+              }
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "elevator",
+        "campus_property"
+      ],
+      "contacts": [
+        "campus_service",
+        "fire",
+        "ambulance"
+      ],
+      "resources": [],
+      "also_in": [],
+      "urgent": "fire"
+    },
+    {
+      "id": "laboratory",
+      "category": "campus",
+      "title": {
+        "zh": "实验室泄漏、异味或事故",
+        "en": "Lab spill, fumes or accident",
+        "ru": "Lab spill, fumes or accident"
+      },
+      "summary": {
+        "zh": "实验室发生泄漏、异味或事故",
+        "en": "There is a laboratory spill, fumes or accident",
+        "ru": "There is a laboratory spill, fumes or accident"
+      },
+      "incident": {
+        "zh": "实验室发生泄漏、异味或事故",
+        "en": "There is a laboratory spill, fumes or accident",
+        "ru": "There is a laboratory spill, fumes or accident"
+      },
+      "flow": [
+        {
+          "id": "leave",
+          "title": {
+            "zh": "先离开泄漏区域",
+            "en": "Leave the leak area",
+            "ru": "Leave the leak area"
+          },
+          "body": {
+            "zh": "提醒周围人离开。",
+            "en": "Warn others to move away.",
+            "ru": "Warn others to move away."
+          },
+          "next": "laboratory#leave_2",
+          "calls": []
+        },
+        {
+          "id": "leave_2",
+          "title": {
+            "zh": "不要自行清理未知化学品",
+            "en": "Do not clean unknown chemicals",
+            "ru": "Do not clean unknown chemicals"
+          },
+          "body": {
+            "zh": "不进入污染区救人，不自行中和。",
+            "en": "Do not enter contamination or attempt neutralisation.",
+            "ru": "Do not enter contamination or attempt neutralisation."
+          },
+          "next": "laboratory#leave_3",
+          "calls": []
+        },
+        {
+          "id": "leave_3",
+          "title": {
+            "zh": "通知实验室老师或负责人",
+            "en": "Notify the lab supervisor",
+            "ru": "Notify the lab supervisor"
+          },
+          "body": {
+            "zh": "说明实验室房间和眼前情况。",
+            "en": "Give the lab room and visible hazard.",
+            "ru": "Give the lab room and visible hazard."
+          },
+          "next": "laboratory#call",
+          "calls": [
+            {
+              "contact": "fire",
+              "label": {
+                "zh": "起火、爆炸危险或被困 · 119",
+                "en": "Fire, explosion risk or entrapment · 119",
+                "ru": "Fire, explosion risk or entrapment · 119"
+              }
+            },
+            {
+              "contact": "ambulance",
+              "label": {
+                "zh": "受伤或吸入后不适 · 120",
+                "en": "Injury or illness after inhalation · 120",
+                "ru": "Injury or illness after inhalation · 120"
+              }
+            }
+          ]
+        },
+        {
+          "id": "call",
+          "title": {
+            "zh": "起火或被困，拨119",
+            "en": "119 for fire or entrapment",
+            "ru": "119 for fire or entrapment"
+          },
+          "body": {
+            "zh": "受伤或吸入后不适，拨120。",
+            "en": "120 for injury or illness after inhalation.",
+            "ru": "120 for injury or illness after inhalation."
+          },
+          "call": "fire",
+          "next": "laboratory#support",
+          "calls": [
+            {
+              "contact": "ambulance",
+              "label": {
+                "zh": "受伤或严重不适 · 120",
+                "en": "Injury or severe illness · 120",
+                "ru": "Injury or severe illness · 120"
+              }
+            }
+          ]
+        },
+        {
+          "id": "support",
+          "title": {
+            "zh": "请旁人安排接应",
+            "en": "Ask someone to guide responders",
+            "ru": "Ask someone to guide responders"
+          },
+          "body": {
+            "zh": "继续听紧急电话指引。\n请旁人用另一部手机联系校内人员接应。",
+            "en": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone.",
+            "ru": "Keep following emergency dispatch.\nAsk a bystander to contact campus support on another phone."
+          },
+          "call": "fire",
+          "calls": [
+            {
+              "contact": "security",
+              "delegated": true,
+              "label": {
+                "zh": "请旁人用另一部手机联系校内协助",
+                "en": "Ask a bystander to call campus assistance on another phone",
+                "ru": "Ask a bystander to call campus assistance on another phone"
+              }
+            },
+            {
+              "contact": "ambulance",
+              "label": {
+                "zh": "受伤或吸入后不适 · 120",
+                "en": "Injury or illness after inhalation · 120",
+                "ru": "Injury or illness after inhalation · 120"
+              }
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "manual",
+        "campus"
+      ],
+      "contacts": [
+        "fire",
+        "security",
+        "ambulance"
+      ],
+      "resources": [],
+      "also_in": [],
+      "urgent": "fire"
+    },
+    {
+      "id": "crowd",
+      "category": "disaster",
+      "title": {
+        "zh": "人群拥挤、推挤或踩踏",
+        "en": "Crowd crush",
+        "ru": "Crowd crush"
+      },
+      "summary": {
+        "zh": "人群出现危险拥挤或有人倒地",
+        "en": "There is dangerous crowd pressure or someone has fallen",
+        "ru": "There is dangerous crowd pressure or someone has fallen"
+      },
+      "incident": {
+        "zh": "人群出现危险拥挤或有人倒地",
+        "en": "There is dangerous crowd pressure or someone has fallen",
+        "ru": "There is dangerous crowd pressure or someone has fallen"
+      },
+      "flow": [
+        {
+          "id": "protect",
+          "title": {
+            "zh": "双臂护在胸前",
+            "en": "Keep arm space before your chest",
+            "ru": "Keep arm space before your chest"
+          },
+          "body": {
+            "zh": "站稳，随人流向侧边缓慢移动。",
+            "en": "Keep balance and move gradually toward an edge.",
+            "ru": "Keep balance and move gradually toward an edge."
+          },
+          "next": "crowd#protect_2",
+          "calls": []
+        },
+        {
+          "id": "protect_2",
+          "title": {
+            "zh": "不要弯腰捡东西",
+            "en": "Do not bend to pick things up",
+            "ru": "Do not bend to pick things up"
+          },
+          "body": {
+            "zh": "远离狭窄通道。",
+            "en": "Move away from narrow passages.",
+            "ru": "Move away from narrow passages."
+          },
+          "next": "crowd#fallen",
+          "calls": []
+        },
+        {
+          "id": "fallen",
+          "title": {
+            "zh": "倒地就侧卧蜷缩",
+            "en": "Curl on your side if fallen",
+            "ru": "Curl on your side if fallen"
+          },
+          "body": {
+            "zh": "双手护头颈，双膝护胸腹。",
+            "en": "Protect head/neck with hands and chest with knees.",
+            "ru": "Protect head/neck with hands and chest with knees."
+          },
+          "call": "police",
+          "next": "crowd#fallen_2",
+          "calls": []
+        },
+        {
+          "id": "fallen_2",
+          "title": {
+            "zh": "到安全处，拨110",
+            "en": "Call110 once safe",
+            "ru": "Call110 once safe"
+          },
+          "body": {
+            "zh": "有人受伤，同时请人拨120。",
+            "en": "Ask someone to call120 for injuries.",
+            "ru": "Ask someone to call120 for injuries."
+          },
+          "call": "police",
+          "calls": [
+            {
+              "contact": "ambulance",
+              "label": {
+                "zh": "受伤或严重不适 · 120",
+                "en": "Injury or severe illness · 120",
+                "ru": "Injury or severe illness · 120"
+              }
+            }
+          ]
+        }
+      ],
+      "sources": [
+        "manual"
+      ],
+      "contacts": [
+        "police",
+        "ambulance"
+      ],
+      "resources": [],
+      "also_in": [],
+      "urgent": "police"
+    }
+  ],
+  "categories": [
+    {
+      "id": "aid",
+      "title": {
+        "en": "First aid",
+        "zh": "急救",
+        "ru": "Первая помощь"
+      },
+      "summary": {
+        "en": "120 · Illness, injury, AED",
+        "zh": "120 · 急症、受伤、AED",
+        "ru": "120 · Болезнь, травма, AED"
+      },
+      "default": "medical"
+    },
+    {
+      "id": "fire",
+      "title": {
+        "en": "Fire",
+        "zh": "火灾",
+        "ru": "Пожар"
+      },
+      "summary": {
+        "en": "119 · Smoke, evacuation",
+        "zh": "119 · 烟火、逃生、被困",
+        "ru": "119 · Дым, эвакуация"
+      },
+      "default": "fire"
+    },
+    {
+      "id": "police",
+      "title": {
+        "en": "Police",
+        "zh": "警情",
+        "ru": "Полиция"
+      },
+      "summary": {
+        "en": "110 · Danger, theft",
+        "zh": "110 · 人身威胁、失窃",
+        "ru": "110 · Угроза, кража"
+      },
+      "default": "threat"
+    },
+    {
+      "id": "disaster",
+      "title": {
+        "en": "Disasters",
+        "zh": "灾害",
+        "ru": "Стихийные бедствия"
+      },
+      "summary": {
+        "en": "Earthquake, storm, flooding",
+        "zh": "地震、暴雨、台风",
+        "ru": "Землетрясение, ливень"
+      },
+      "default": "earthquake"
+    },
+    {
+      "id": "campus",
+      "title": {
+        "zh": "宿舍与设施",
+        "en": "Dorm & facilities",
+        "ru": "Общежитие и службы"
+      },
+      "summary": {
+        "zh": "宿管、报修、被困",
+        "en": "Dorm staff, faults, trapped",
+        "ru": "Комендант, неисправности"
+      },
+      "default": "dorm_fault"
+    }
+  ],
+  "maps_origin_revision": "6ba8f7b53b8d8dc25e7fee3d549e6ccfad89bd2e",
+  "flow_schema": 2,
+  "translation_policy": "New reading pages are authored in Chinese and English; missing Russian prose falls back to English.",
+  "quick_starts": [
+    "collapse",
+    "choking",
+    "fire",
+    "threat",
+    "snake_bite"
+  ],
+  "coverage": {
+    "cpr": "collapse",
+    "bleeding_bandaging_fixation": "bleeding",
+    "shock": "shock",
+    "airway_obstruction": "choking",
+    "heat_illness": "heat",
+    "crowd_crush": "crowd",
+    "fire": "fire",
+    "burns_scalds": "burns",
+    "electric_injury": "electric",
+    "food_poisoning": "poisoning",
+    "snake_bite": "snake_bite",
+    "animal_bite": "animal_bite",
+    "drowning": "drowning",
+    "sports_injury": "sports",
+    "stroke_ischemic": "stroke",
+    "stroke_hemorrhagic": "stroke",
+    "heart_attack": "chest_pain",
+    "altitude_illness": "altitude",
+    "skin_allergy": "allergy"
+  },
+  "owner": "sustech-mobile",
+  "call_guides": {
+    "ambulance": {
+      "source_title": "深圳市卫健委：如何正确拨打120",
+      "url": "https://wjw.sz.gov.cn/wzx/content/post_11239507.html",
+      "fields": {
+        "zh": "主要症状或伤情、伤病人数、联系电话。\n按接线员提问回答。",
+        "en": "Main symptoms or injuries, number affected, and callback number.\nFollow the dispatcher’s questions.",
+        "ru": "Main symptoms or injuries, number affected, and callback number.\nFollow the dispatcher’s questions."
+      }
+    },
+    "fire": {
+      "source_title": "消防大队：如何正确拨打119",
+      "url": "https://www.fjyc.gov.cn/hdjl/hdzsk/xfdd/202309/t20230927_2944498.htm",
+      "fields": {
+        "zh": "起火位置、燃烧物、火势、被困人员和联系电话。",
+        "en": "Fire location, burning material, extent, trapped people and callback number.",
+        "ru": "Fire location, burning material, extent, trapped people and callback number."
+      },
+      "rescue_fields": {
+        "zh": "具体位置、被困或遇险人员情况、联系电话。",
+        "en": "Exact location, people trapped or in danger, and callback number.",
+        "ru": "Exact location, people trapped or in danger, and callback number."
+      }
+    },
+    "police": {
+      "source_title": "深圳公安：110报警指引",
+      "url": "https://ga.sz.gov.cn/szsgajgkml/szsgajgkml/zxft/content/post_5460869.html",
+      "fields": {
+        "zh": "发生了什么、时间地点、人员及危险情况、联系电话。",
+        "en": "What happened, when and where, people and danger, and callback number.",
+        "ru": "What happened, when and where, people and danger, and callback number."
+      }
+    },
+    "campus_service": {
+      "source_title": "南科大学工处：校园报修",
+      "url": "https://osa.sustech.edu.cn/affairs/293.html",
+      "fields": {
+        "zh": "楼栋、楼层、故障或需要的现场协助。",
+        "en": "Building, floor, fault or help needed on site.",
+        "ru": "Building, floor, fault or help needed on site."
+      }
+    },
+    "security": {
+      "source_title": "南科大官方安保联系方式",
+      "url": "https://sustech.edu.cn/zh/contact_us.html",
+      "fields": {
+        "zh": "所在楼栋、现场情况和需要的协助。",
+        "en": "Building, scene and assistance needed.",
+        "ru": "Building, scene and assistance needed."
+      }
+    }
+  },
+  "equipment_help": {
+    "kind": "request_driver_assistance",
+    "basis": "User-provided campus practice; request help from an observed driver, not a fleet stock or dispatch API."
+  }
+}

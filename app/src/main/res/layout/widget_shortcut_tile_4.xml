@@ -3,11 +3,11 @@
     android:id="@+id/widget_shortcut_tile_4" android:layout_width="match_parent"
     android:layout_height="match_parent" android:background="@drawable/widget_shortcut_tile"
     android:clickable="true" android:focusable="true" android:gravity="center"
-    android:orientation="vertical" android:padding="2dp">
-    <ImageView android:id="@+id/widget_shortcut_icon_4" android:layout_width="21dp"
-        android:layout_height="21dp" android:contentDescription="@null"
+    android:orientation="horizontal" android:padding="2dp">
+    <ImageView android:id="@+id/widget_shortcut_icon_4" android:layout_width="18dp"
+        android:layout_height="18dp" android:contentDescription="@null"
         android:importantForAccessibility="no" />
-    <TextView android:id="@+id/widget_shortcut_label_4" android:layout_width="match_parent"
+    <TextView android:id="@+id/widget_shortcut_label_4" android:layout_width="0dp" android:layout_weight="1"
         android:layout_height="wrap_content" android:ellipsize="end" android:gravity="center"
-        android:maxLines="2" android:textColor="@color/ink" android:textSize="9sp" />
+        android:includeFontPadding="false" android:maxLines="2" android:textColor="@color/ink" android:textSize="9sp" />
 </LinearLayout>

@@ -7,6 +7,8 @@ import edu.sustech.mobile.core.AppConfig
 import edu.sustech.mobile.core.Cache
 import edu.sustech.mobile.core.Credentials
 import edu.sustech.mobile.core.Hosts
+import edu.sustech.mobile.core.SignInIssue
+import edu.sustech.mobile.core.message
 import edu.sustech.mobile.pms.PmsAuth
 import edu.sustech.mobile.tis.Semester
 import kotlinx.coroutines.CoroutineScope
@@ -41,10 +43,12 @@ object Session {
     }
 
     /** The verdict plus per-service reasons, so a failure is never a mystery. */
-    data class SignInReport(val access: Access, val detail: String)
+    data class SignInReport(val access: Access, val detail: String, val issue: SignInIssue? = null) {
+        fun userMessage(context: android.content.Context = App.context): String = issue?.message(context) ?: detail
+    }
 
     /** One probe's outcome, with how long it held the user up. */
-    private data class Probe(val access: Access, val reason: String, val millis: Long)
+    private data class Probe(val access: Access, val reason: String, val millis: Long, val issue: SignInIssue? = null)
 
     /** TIS's CAS entry point, the same value the Python `TISAuth` uses. */
     private const val TIS_SERVICE = Hosts.TIS + "/cas"
@@ -70,13 +74,14 @@ object Session {
      * are unreachable, so a user off campus is never told their password is
      * wrong because printing could not be reached.
      */
+    @Synchronized
     fun signIn(): SignInReport {
         requireCredentials()
         val startedAt = System.currentTimeMillis()
         val courses = probe("courses") { coursesAccess() }
         val print: Probe?
         val access: Access
-        if (courses.access == Access.UNREACHABLE) {
+        if (courses.access == Access.UNREACHABLE && courses.issue == null) {
             print = probe("printing") { printAccess() }
             access = when {
                 print.access == Access.ACCEPTED -> Access.ACCEPTED
@@ -104,7 +109,7 @@ object Session {
             Access.REFUSED -> Credentials.markRejected()
             Access.UNREACHABLE -> Unit
         }
-        return SignInReport(access, detail)
+        return SignInReport(access, detail, if (access == Access.ACCEPTED) null else courses.issue ?: print?.issue)
     }
 
     /**
@@ -121,7 +126,7 @@ object Session {
         if (!Credentials.configured) return
         scope.launch {
             val report = runCatching { signIn() }.getOrNull() ?: return@launch
-            AppConfig.lastSignInNote = report.detail
+            AppConfig.lastSignInNote = report.userMessage()
             if (report.detail.isNotEmpty()) Log.w(TAG, "sign-in: ${report.detail}")
         }
     }
@@ -132,6 +137,7 @@ object Session {
     /** Runs one probe, turning any failure into a reason string, and times it. */
     private fun probe(name: String, block: () -> Access): Probe {
         val startedAt = System.currentTimeMillis()
+        issues.remove(name)
         val (access, reason) = try {
             when (val result = block()) {
                 Access.ACCEPTED -> result to ""
@@ -142,11 +148,12 @@ object Session {
         } catch (e: Exception) {
             Access.UNREACHABLE to "$name: ${e::class.java.simpleName}: ${e.message}"
         }
-        return Probe(access, reason, System.currentTimeMillis() - startedAt)
+        return Probe(access, reason, System.currentTimeMillis() - startedAt, issues[name])
     }
 
     /** Why the last probe for [name] failed, kept for the report. */
     private val reasons = HashMap<String, String>()
+    private val issues = HashMap<String, SignInIssue>()
 
     private fun lastReason(name: String): String? = reasons[name]
 
@@ -313,6 +320,7 @@ object Session {
             Access.ACCEPTED
         } catch (e: ApiException) {
             note("courses", e.message.orEmpty())
+            e.signInIssue?.let { issues["courses"] = it }
             if (e.refused) Access.REFUSED else Access.UNREACHABLE
         }
     }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.google.android.material.card.MaterialCardView style="@style/CardBase" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+            <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/experimental_enabled" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/settings_experimental_title" android:textColor="@color/ink" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/experimental_description" android:textColor="@color/ink_muted" android:textSize="14sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="@string/experimental_services" android:textColor="@color/ink" android:textSize="14sp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/service_emergency" android:textColor="@color/ink" android:textSize="16sp" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/experimental_join_group" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="@string/experimental_join_group" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/experimental_copy_group" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/experimental_copy_group" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</merge>

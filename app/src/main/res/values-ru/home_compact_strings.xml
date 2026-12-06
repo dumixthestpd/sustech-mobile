@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="home_schedule_window">Текущее время · %1$s</string>
+  <string name="home_schedule_next_period">Далее · %1$s\n%2$s · %3$s</string>
+  <string name="home_schedule_finished">Занятия на сегодня завершены</string>
+  <string name="home_schedule_more">Событий сегодня: %1$d · Полный день в расписании</string>
+  <string name="home_deadline_days_hours">Осталось %1$d д %2$d ч</string>
+</resources>

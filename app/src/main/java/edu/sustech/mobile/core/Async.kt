@@ -35,6 +35,7 @@ fun <T> LifecycleOwner.runIo(
 
 /** Human-readable, translated message for any failure the API can raise. */
 fun Throwable.friendly(context: Context): String = when {
+    this is ApiException && signInIssue != null -> signInIssue.message(context)
     this is ApiException && offCampus -> context.getString(R.string.empty_off_campus)
     this is ApiException && signInRequired -> context.getString(R.string.session_expired)
     // A plain-HTTP address is a configuration mistake, not a network fault —
@@ -43,3 +44,10 @@ fun Throwable.friendly(context: Context): String = when {
         context.getString(R.string.error_cleartext, AppConfig.baseUrl, message)
     else -> context.getString(R.string.error_network, message ?: this::class.java.simpleName)
 }
+
+fun SignInIssue.message(context: Context): String = context.getString(when (this) {
+    SignInIssue.CREDENTIALS -> R.string.login_rejected
+    SignInIssue.INTERACTIVE -> R.string.login_interactive
+    SignInIssue.THROTTLED -> R.string.login_throttled
+    SignInIssue.INCOMPLETE -> R.string.login_incomplete
+})

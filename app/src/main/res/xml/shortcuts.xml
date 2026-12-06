@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="ecard" android:enabled="true" android:icon="@mipmap/shortcut_ecard" android:shortcutShortLabel="@string/service_ecard">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="edu.sustech.mobile" android:targetClass="edu.sustech.mobile.ui.ShortcutActivity">
+            <extra android:name="shortcut_destination" android:value="ecard" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="bb_deadlines" android:enabled="true" android:icon="@mipmap/shortcut_deadlines" android:shortcutShortLabel="@string/desktop_shortcut_deadlines">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="edu.sustech.mobile" android:targetClass="edu.sustech.mobile.ui.ShortcutActivity">
+            <extra android:name="shortcut_destination" android:value="bb_deadlines" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="transit" android:enabled="true" android:icon="@mipmap/shortcut_bus" android:shortcutShortLabel="@string/service_transit">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="edu.sustech.mobile" android:targetClass="edu.sustech.mobile.ui.ShortcutActivity">
+            <extra android:name="shortcut_destination" android:value="transit" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="timetable" android:enabled="true" android:icon="@mipmap/shortcut_timetable" android:shortcutShortLabel="@string/desktop_shortcut_timetable">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="edu.sustech.mobile" android:targetClass="edu.sustech.mobile.ui.ShortcutActivity">
+            <extra android:name="shortcut_destination" android:value="timetable" />
+        </intent>
+    </shortcut>
+</shortcuts>

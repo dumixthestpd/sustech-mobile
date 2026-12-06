@@ -43,6 +43,7 @@ class WidgetConfigActivity : AppCompatActivity() {
             finish()
             return
         }
+        if (WidgetVariant.forId(this, widgetId)?.info != true) { finish(); return }
         App.init(applicationContext)
         setContentView(R.layout.activity_widget_config)
 
@@ -121,12 +122,7 @@ class WidgetConfigActivity : AppCompatActivity() {
         WidgetPrefs.write(this, widgetId, kind, stopId)
 
         // The provider only registers its alarm on update, so nudge it now.
-        sendBroadcast(
-            Intent(this, InfoWidgetProvider::class.java).apply {
-                action = InfoWidgetProvider.ACTION_REFRESH
-                putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId)
-            },
-        )
+        WidgetVariant.refresh(this, widgetId)
         val result = Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId)
         setResult(Activity.RESULT_OK, result)
         finish()

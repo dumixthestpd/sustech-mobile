@@ -1,3 +1,9 @@
+> Withdrawn on 2026-11-22 at the owner's request. The v0.3.31 release and APK download
+> were removed because phone screenshots exposed unreadable emphasized bus directions,
+> unreliable nearest-stop selection and other presentation defects. The source tag and
+> local signed APK remain for traceability. The consolidated shipped-feature record below
+> is retained; no replacement release has been published.
+
 # v0.3.31 — Home layout, timetables and campus search
 
 Arrange the home screen in Account, swipe through outstanding Blackboard assignments, and find

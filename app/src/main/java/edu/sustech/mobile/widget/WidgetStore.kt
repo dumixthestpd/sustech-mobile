@@ -23,31 +23,38 @@ object WidgetStore {
     private fun store(context: Context) =
         context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
-    fun save(context: Context, widgetId: Int, snapshot: WidgetSnapshot) {
+    fun save(context: Context, widgetId: Int, snapshot: WidgetSnapshot) = synchronized(WidgetPrefs.lock) {
         store(context).edit()
             .putString("$KEY_TITLE$widgetId", snapshot.title)
             .putString("$KEY_LINES$widgetId", snapshot.lines.joinToString(SEP))
             .putLong("$KEY_AT$widgetId", snapshot.at)
-            .apply()
+            .putInt("total$widgetId", snapshot.totalLines)
+            .putLong("revision$widgetId", WidgetPrefs.revision(context, widgetId))
+            .commit()
     }
 
-    fun load(context: Context, widgetId: Int): WidgetSnapshot? {
+    fun load(context: Context, widgetId: Int): WidgetSnapshot? = synchronized(WidgetPrefs.lock) {
         val prefs = store(context)
-        val title = prefs.getString("$KEY_TITLE$widgetId", null) ?: return null
+        // Old unconfigured widgets defaulted to Bus; new ones default to Classes.
+        if (!prefs.contains("revision$widgetId") && !WidgetPrefs.hasConfiguration(context, widgetId)) return@synchronized null
+        if (prefs.getLong("revision$widgetId", 0) != WidgetPrefs.revision(context, widgetId)) return@synchronized null
+        val title = prefs.getString("$KEY_TITLE$widgetId", null) ?: return@synchronized null
         val at = prefs.getLong("$KEY_AT$widgetId", 0L)
-        if (at == 0L) return null
+        if (at == 0L) return@synchronized null
         val lines = prefs.getString("$KEY_LINES$widgetId", "")
             .orEmpty()
             .split(SEP)
             .filter { it.isNotEmpty() }
-        return WidgetSnapshot(title, lines, at)
+        WidgetSnapshot(title, lines, at, maxOf(lines.size, prefs.getInt("total$widgetId", lines.size)))
     }
 
-    fun clear(context: Context, widgetId: Int) {
+    fun clear(context: Context, widgetId: Int) = synchronized(WidgetPrefs.lock) {
         store(context).edit()
             .remove("$KEY_TITLE$widgetId")
             .remove("$KEY_LINES$widgetId")
             .remove("$KEY_AT$widgetId")
-            .apply()
+            .remove("total$widgetId")
+            .remove("revision$widgetId")
+            .commit()
     }
 }

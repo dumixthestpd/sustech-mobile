@@ -1,21 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Light-only on purpose: every color in this app is a fixed light palette, so a
-         DayNight parent would mix dark-mode tints (near-white) with those white
-         surfaces and render the bottom bar invisible until an item was selected. -->
-    <style name="Theme.SustechMobile" parent="Theme.MaterialComponents.Light.NoActionBar">
+    <style name="Theme.SustechMobile" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="colorPrimary">@color/brand</item>
         <item name="colorPrimaryDark">@color/brand_dark</item>
         <item name="colorAccent">@color/brand</item>
         <item name="colorSecondary">@color/brand</item>
+        <item name="colorOnPrimary">@color/on_brand</item>
+        <item name="colorOnSecondary">@color/on_brand</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorOnBackground">@color/ink</item>
+        <item name="colorError">@color/bad</item>
+        <item name="colorOnError">@color/on_error</item>
+        <item name="colorControlNormal">@color/ink_muted</item>
+        <item name="colorControlActivated">@color/brand</item>
+        <item name="colorControlHighlight">@color/control_highlight</item>
         <item name="android:windowBackground">@color/background</item>
         <item name="android:statusBarColor" tools:targetApi="21">@color/surface</item>
-        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
         <item name="android:navigationBarColor">@color/surface</item>
-        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowLightNavigationBar">@bool/light_system_bars</item>
         <item name="android:colorBackground">@color/background</item>
+        <item name="android:colorBackgroundFloating">@color/surface</item>
         <item name="android:textColorPrimary">@color/ink</item>
         <item name="android:textColorSecondary">@color/ink_muted</item>
+        <item name="android:textColorHint">@color/ink_muted</item>
+        <item name="android:textColorLink">@color/brand</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="29">false</item>
         <item name="materialButtonStyle">@style/PaperButton</item>
         <item name="chipStyle">@style/PaperChip</item>
     </style>
