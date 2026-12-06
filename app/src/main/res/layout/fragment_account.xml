@@ -1,136 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/background">
-
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:fillViewport="true">
-
-        <edu.sustech.mobile.ui.PaperColumn
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:orientation="vertical"
-            android:paddingBottom="24dp">
-
-            <com.google.android.material.card.MaterialCardView
-                style="@style/CardBase"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:clipToOutline="true">
-
-                <edu.sustech.mobile.ui.SettingsRow
-                    android:id="@+id/settings_account"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/background">
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+        <edu.sustech.mobile.ui.PaperColumn android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:orientation="vertical" android:paddingBottom="24dp">
+            <com.google.android.material.card.MaterialCardView style="@style/CardBase" android:layout_width="match_parent" android:layout_height="wrap_content" android:clipToOutline="true">
+                <edu.sustech.mobile.ui.SettingsRow android:id="@+id/settings_account" android:layout_width="match_parent" android:layout_height="wrap_content" />
             </com.google.android.material.card.MaterialCardView>
-
-            <TextView
-                style="@style/FieldLabel"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="26dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginBottom="2dp"
-                android:textColor="@color/brand"
-                android:textStyle="bold"
-                android:text="@string/settings_display_group" />
-
-            <com.google.android.material.card.MaterialCardView
-                style="@style/CardBase"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:clipToOutline="true">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
-
-                    <edu.sustech.mobile.ui.SettingsRow
-                        android:id="@+id/settings_appearance"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content" />
-                    <edu.sustech.mobile.ui.SettingsRow
-                        android:id="@+id/settings_home"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content" />
-                    <edu.sustech.mobile.ui.SettingsRow
-                        android:id="@+id/settings_desktop"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content" />
+            <TextView style="@style/FieldLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="26dp" android:layout_marginTop="20dp" android:layout_marginBottom="2dp" android:textColor="@color/brand" android:textStyle="bold" android:text="@string/settings_display_group" />
+            <com.google.android.material.card.MaterialCardView style="@style/CardBase" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:clipToOutline="true">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                    <edu.sustech.mobile.ui.SettingsRow android:id="@+id/settings_appearance" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                    <edu.sustech.mobile.ui.SettingsRow android:id="@+id/settings_home" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                    <edu.sustech.mobile.ui.SettingsRow android:id="@+id/settings_desktop" android:layout_width="match_parent" android:layout_height="wrap_content" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-
-            <TextView
-                style="@style/FieldLabel"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="26dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginBottom="2dp"
-                android:textColor="@color/brand"
-                android:textStyle="bold"
-                android:text="@string/settings_system_group" />
-
-            <com.google.android.material.card.MaterialCardView
-                style="@style/CardBase"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:clipToOutline="true">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
-
-                    <edu.sustech.mobile.ui.SettingsRow
-                        android:id="@+id/settings_reminders"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content" />
-                    <edu.sustech.mobile.ui.SettingsRow
-                        android:id="@+id/settings_permissions"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content" />
+            <TextView style="@style/FieldLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="26dp" android:layout_marginTop="20dp" android:layout_marginBottom="2dp" android:textColor="@color/brand" android:textStyle="bold" android:text="@string/settings_system_group" />
+            <com.google.android.material.card.MaterialCardView style="@style/CardBase" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:clipToOutline="true">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                    <edu.sustech.mobile.ui.SettingsRow android:id="@+id/settings_reminders" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                    <edu.sustech.mobile.ui.SettingsRow android:id="@+id/settings_permissions" android:layout_width="match_parent" android:layout_height="wrap_content" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-
-            <TextView
-                style="@style/FieldLabel"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="26dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginBottom="2dp"
-                android:textColor="@color/brand"
-                android:textStyle="bold"
-                android:text="@string/settings_app_group" />
-
-            <com.google.android.material.card.MaterialCardView
-                style="@style/CardBase"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:clipToOutline="true">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
-
-                    <edu.sustech.mobile.ui.SettingsRow
-                        android:id="@+id/settings_experimental"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content" />
-                    <edu.sustech.mobile.ui.SettingsRow
-                        android:id="@+id/settings_about"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content" />
+            <TextView style="@style/FieldLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="26dp" android:layout_marginTop="20dp" android:layout_marginBottom="2dp" android:textColor="@color/brand" android:textStyle="bold" android:text="@string/settings_app_group" />
+            <com.google.android.material.card.MaterialCardView style="@style/CardBase" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:clipToOutline="true">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                    <edu.sustech.mobile.ui.SettingsRow android:id="@+id/settings_experimental" android:layout_width="match_parent" android:layout_height="wrap_content" />
+                    <edu.sustech.mobile.ui.SettingsRow android:id="@+id/settings_about" android:layout_width="match_parent" android:layout_height="wrap_content" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </edu.sustech.mobile.ui.PaperColumn>
