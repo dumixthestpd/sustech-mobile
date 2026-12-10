@@ -25,7 +25,7 @@ import edu.sustech.mobile.core.memory.ShareIntent;
 import edu.sustech.mobile.ui.bb.MaterialReaderActivity;
 import edu.sustech.mobile.ui.pms.UploadActivity;
 
-/** Device-only, synthetic files. Never logs in, uploads, or submits coursework. */
+/** Device checks; file fixtures never upload. Login suites use the authorized saved account. */
 public class ShareFlowCheck extends Instrumentation {
     private File output;
     private boolean dashboard;
@@ -44,6 +44,7 @@ public class ShareFlowCheck extends Instrumentation {
     private boolean loginLive;
     private boolean experimental;
     private boolean credentialRace;
+    private boolean ecardOrientation;
     private edu.sustech.mobile.reminders.ReminderSettings originalReminders;
 
     @Override public void onCreate(Bundle arguments) {
@@ -70,6 +71,7 @@ public class ShareFlowCheck extends Instrumentation {
         login = arguments != null && "login".equals(arguments.getString("suite"));
         loginLive = arguments != null && "login-live".equals(arguments.getString("suite"));
         experimental = arguments != null && "experimental".equals(arguments.getString("suite"));
+        ecardOrientation = arguments != null && "ecard-orientation".equals(arguments.getString("suite"));
         start();
     }
 
@@ -86,6 +88,7 @@ public class ShareFlowCheck extends Instrumentation {
 
     @Override public void onStart() {
         if (credentialRace) { new CredentialRaceCheck(this).run(); return; }
+        if (ecardOrientation) { new EcardOrientationCheck(this).run(); return; }
         if (experimental) { new ExperimentalCheck(this).run(); return; }
         if (loginLive) { new LoginLiveCheck(this).run(); return; }
         if (login) { new LoginCheck(this).run(); return; }
