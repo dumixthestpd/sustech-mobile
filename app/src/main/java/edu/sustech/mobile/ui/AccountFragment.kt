@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
 import edu.sustech.mobile.R
+import edu.sustech.mobile.core.AppConfig
 import edu.sustech.mobile.core.Credentials
 import edu.sustech.mobile.reminders.ReminderPreferences
 import edu.sustech.mobile.ui.bb.DeadlineReminderActivity
@@ -20,8 +21,13 @@ class AccountFragment : Fragment(R.layout.fragment_account), Refreshable {
                 startActivity(AccountSettingsActivity.intent(requireContext(), section))
             }
         }
-        row(R.id.settings_account, R.string.settings_account_title,
-            if (Credentials.configured) Credentials.sid else getString(R.string.account_creds_missing),
+        val accountSummary = when {
+            Credentials.configured -> Credentials.sid
+            Credentials.validation == Credentials.Validation.REJECTED ->
+                AppConfig.lastUsername.ifEmpty { getString(R.string.account_verification_failed) }
+            else -> getString(R.string.account_creds_missing)
+        }
+        row(R.id.settings_account, R.string.settings_account_title, accountSummary,
             R.drawable.ic_person, AccountSettingsSection.ACCOUNT)
         row(R.id.settings_appearance, R.string.settings_appearance_title, getString(R.string.settings_appearance_summary),
             R.drawable.ic_settings_appearance, AccountSettingsSection.APPEARANCE)

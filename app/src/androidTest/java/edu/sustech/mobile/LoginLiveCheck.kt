@@ -8,6 +8,7 @@ import edu.sustech.mobile.core.Cache
 import edu.sustech.mobile.core.Credentials
 import edu.sustech.mobile.core.Hosts
 import edu.sustech.mobile.sso.CasLogin
+import edu.sustech.mobile.sso.Session
 
 /** Authorized stored-account reads only. Never prints account, cookies or semester payloads. */
 class LoginLiveCheck(private val instrument: Instrumentation) {
@@ -17,13 +18,16 @@ class LoginLiveCheck(private val instrument: Instrumentation) {
         try {
             App.init(instrument.targetContext)
             check(Credentials.configured) { "No configured test-device account" }
-            CasLogin.login(Hosts.TIS + "/cas", Credentials.sid, Credentials.password, xhr = true)
+            val attempt = checkNotNull(Credentials.snapshot())
+            CasLogin.login(Hosts.TIS + "/cas", attempt.sid, attempt.password, xhr = true)
+            check(Session.signIn(attempt).access == Session.Access.ACCEPTED)
+            check(Credentials.isCurrent(attempt) && Credentials.validation == Credentials.Validation.VERIFIED)
             repeat(2) {
                 Cache.invalidate("tis.semester")
                 App.tis.currentSemester()
                 Thread.sleep(600)
             }
-            result.putString("stream", "PASS: native CAS sign-in and two authenticated TIS reads; no account mutations.\n")
+            result.putString("stream", "PASS: native CAS and revision-bound sign-in, verified credentials and two authenticated TIS reads; no account replacement.\n")
             resultCode = -1
         } catch (e: Throwable) {
             val issue = (e as? ApiException)?.signInIssue?.name ?: e.javaClass.simpleName

@@ -6,6 +6,7 @@ import edu.sustech.mobile.core.App
 import edu.sustech.mobile.core.AppConfig
 import edu.sustech.mobile.core.Cache
 import edu.sustech.mobile.core.Credentials
+import edu.sustech.mobile.core.CredentialAttempt
 import edu.sustech.mobile.core.Hosts
 import edu.sustech.mobile.core.SignInIssue
 import edu.sustech.mobile.core.message
@@ -75,14 +76,15 @@ object Session {
      * wrong because printing could not be reached.
      */
     @Synchronized
-    fun signIn(): SignInReport {
-        requireCredentials()
+    fun signIn(attempt: CredentialAttempt = Credentials.snapshot()
+        ?: throw ApiException("No school account saved", signInRequired = true)): SignInReport {
+        if (!Credentials.isCurrent(attempt)) return SignInReport(Access.UNREACHABLE, "")
         val startedAt = System.currentTimeMillis()
-        val courses = probe("courses") { coursesAccess() }
+        val courses = probe("courses") { coursesAccess(attempt) }
         val print: Probe?
         val access: Access
         if (courses.access == Access.UNREACHABLE && courses.issue == null) {
-            print = probe("printing") { printAccess() }
+            print = probe("printing") { printAccess(attempt) }
             access = when {
                 print.access == Access.ACCEPTED -> Access.ACCEPTED
                 print.access == Access.REFUSED -> Access.REFUSED
@@ -104,7 +106,16 @@ object Session {
             TAG,
             "sign-in $access in ${elapsed}ms ($timing)${if (detail.isEmpty()) "" else " · $detail"}",
         )
-        return SignInReport(access, detail, if (access == Access.ACCEPTED) null else courses.issue ?: print?.issue)
+        val report = SignInReport(access, detail, if (access == Access.ACCEPTED) null else courses.issue ?: print?.issue)
+        recordResult(attempt, report)
+        return report
+    }
+
+    /** Also exercised by the synthetic native SharedPreferences check, without any network. */
+    internal fun recordResult(attempt: CredentialAttempt, report: SignInReport): Boolean = when (report.access) {
+        Access.ACCEPTED -> Credentials.markVerified(attempt)
+        Access.REFUSED -> Credentials.markRejected(attempt)
+        Access.UNREACHABLE -> Credentials.isCurrent(attempt)
     }
 
     /**
@@ -118,10 +129,10 @@ object Session {
      * tab shows.
      */
     fun verifyInBackground() {
-        if (!Credentials.configured) return
+        val attempt = Credentials.snapshot() ?: return
         scope.launch {
-            val report = runCatching { signIn() }.getOrNull() ?: return@launch
-            AppConfig.lastSignInNote = report.userMessage()
+            val report = runCatching { signIn(attempt) }.getOrNull() ?: return@launch
+            if (!Credentials.rememberSignInNote(attempt, report.userMessage())) return@launch
             if (report.detail.isNotEmpty()) Log.w(TAG, "sign-in: ${report.detail}")
         }
     }
@@ -168,13 +179,14 @@ object Session {
     private var reloginInFlight = false
 
     fun reloginCourses(): Semester? {
-        if (!Credentials.configured || reloginInFlight) return null
+        val attempt = Credentials.snapshot() ?: return null
+        if (reloginInFlight) return null
         reloginInFlight = true
         return try {
             // A new session can belong to a different account; nothing cached
             // from the old one may survive it.
             Cache.invalidate("tis.")
-            CasLogin.login(TIS_SERVICE, Credentials.sid, Credentials.password, xhr = true)
+            CasLogin.login(TIS_SERVICE, attempt.sid, attempt.password, xhr = true)
             App.tis.currentSemester()
         } catch (e: ApiException) {
             null
@@ -222,11 +234,12 @@ object Session {
      * 节流位 [reloginInFlight] 是共享的，避免多个服务同时打 CAS 被限流。
      */
     fun reloginCard(): Boolean {
-        if (!Credentials.configured || reloginInFlight) return false
+        val attempt = Credentials.snapshot() ?: return false
+        if (reloginInFlight) return false
         reloginInFlight = true
         return try {
             Cache.invalidate("ecard.")
-            CasLogin.login(CARD_SERVICE, Credentials.sid, Credentials.password, xhr = false)
+            CasLogin.login(CARD_SERVICE, attempt.sid, attempt.password, xhr = false)
             App.ecard.isSignedIn()
         } catch (e: ApiException) {
             false
@@ -236,11 +249,12 @@ object Session {
     }
 
     fun reloginBb(): Boolean {
-        if (!Credentials.configured || reloginInFlight) return false
+        val attempt = Credentials.snapshot() ?: return false
+        if (reloginInFlight) return false
         reloginInFlight = true
         return try {
             Cache.invalidate("bb.")
-            CasLogin.login(BB_SERVICE, Credentials.sid, Credentials.password,
+            CasLogin.login(BB_SERVICE, attempt.sid, attempt.password,
                 xhr = false, submitValue = "提交")
             App.bb.isSignedIn()
         } catch (e: ApiException) {
@@ -253,9 +267,9 @@ object Session {
 
     // -- Per-service classification -------------------------------------------
 
-    private fun printAccess(): Access {
+    private fun printAccess(attempt: CredentialAttempt? = Credentials.snapshot()): Access {
         if (printSessionAlive()) return Access.ACCEPTED
-        if (!Credentials.configured) {
+        if (attempt == null) {
             Log.w(TAG, "print re-login skipped: no stored credentials")
             return Access.REFUSED
         }
@@ -267,8 +281,8 @@ object Session {
         if (!AppConfig.isLocalHost(Hosts.host(AppConfig.baseUrl))) {
             try {
                 PmsAuth.ssoLogin(
-                    Credentials.sid,
-                    Credentials.password,
+                    attempt.sid,
+                    attempt.password,
                     Hosts.PMS + PmsAuth.MOBILE_PAGE,
                 )
                 Cache.invalidate("pms.")
@@ -282,7 +296,7 @@ object Session {
         }
         // 2) The print system's own RSA password login.
         try {
-            PmsAuth.login(Credentials.sid, Credentials.password)
+            PmsAuth.login(attempt.sid, attempt.password)
             if (printSessionAlive()) return Access.ACCEPTED
             note("printing", "print login did not produce a session")
         } catch (e: ApiException) {
@@ -306,23 +320,16 @@ object Session {
         false
     }
 
-    private fun coursesAccess(): Access {
-        runCatching { App.tis.currentSemester() }.onSuccess { return Access.ACCEPTED }
-        if (!Credentials.configured) return Access.REFUSED
+    private fun coursesAccess(attempt: CredentialAttempt): Access {
+        runCatching { App.tis.probeSemester() }.onSuccess { return Access.ACCEPTED }
         return try {
-            CasLogin.login(TIS_SERVICE, Credentials.sid, Credentials.password, xhr = true)
-            App.tis.currentSemester()
+            CasLogin.login(TIS_SERVICE, attempt.sid, attempt.password, xhr = true)
+            App.tis.probeSemester()
             Access.ACCEPTED
         } catch (e: ApiException) {
             note("courses", e.message.orEmpty())
             e.signInIssue?.let { issues["courses"] = it }
             if (e.refused) Access.REFUSED else Access.UNREACHABLE
-        }
-    }
-
-    private fun requireCredentials() {
-        if (!Credentials.configured) {
-            throw ApiException("No school account saved", signInRequired = true)
         }
     }
 

@@ -14,6 +14,7 @@ import edu.sustech.mobile.R
 import edu.sustech.mobile.core.App
 import edu.sustech.mobile.core.AppConfig
 import edu.sustech.mobile.core.Credentials
+import edu.sustech.mobile.core.CredentialAttempt
 import edu.sustech.mobile.core.friendly
 import edu.sustech.mobile.core.runIo
 import edu.sustech.mobile.sso.Session
@@ -56,7 +57,7 @@ class LoginActivity : AppCompatActivity() {
             startActivity(ServicePortalActivity.intent(this, "https://cas.sustech.edu.cn/cas/login"))
         }
 
-        inputSid.setText(Credentials.sid)
+        inputSid.setText(Credentials.sid.ifEmpty { AppConfig.lastUsername })
 
         button.setOnClickListener {
             val sid = inputSid.text?.toString()?.trim().orEmpty()
@@ -65,8 +66,8 @@ class LoginActivity : AppCompatActivity() {
                 Toast.makeText(this, R.string.login_missing_fields, Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
-            Credentials.save(sid, password)
-            signIn(progress, button, status)
+            val attempt = Credentials.save(sid, password) ?: return@setOnClickListener
+            signIn(attempt, progress, button, status)
         }
 
         // No account needed to look around: the catalog, the campus weather and
@@ -76,7 +77,7 @@ class LoginActivity : AppCompatActivity() {
         }
 
         status.text = AppConfig.lastSignInNote
-        if (Credentials.configured) {
+        if (Credentials.configured && !intent.getBooleanExtra(EXTRA_FORCE_LOGIN, false)) {
             // Nothing left to ask: the account is already saved, so open the
             // app and let the verification run alongside it. Waiting here is
             // what made "continue without credentials, then refresh" the fast
@@ -87,25 +88,26 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 
-    private fun signIn(progress: ProgressBar, button: MaterialButton, status: TextView) {
+    private fun signIn(attempt: CredentialAttempt, progress: ProgressBar, button: MaterialButton, status: TextView) {
         val schoolSignIn = findViewById<MaterialButton>(R.id.login_school_sign_in)
         progress.visibility = View.VISIBLE
         button.isEnabled = false
         runIo(
-            block = { Session.signIn() },
+            block = { Session.signIn(attempt) },
             onOk = { report ->
                 progress.visibility = View.GONE
                 button.isEnabled = true
+                if (!Credentials.rememberSignInNote(attempt, report.userMessage(this))) return@runIo
                 // Show (and remember) the reason, not just the verdict.
                 LoginFeedback.show(report, status, schoolSignIn)
-                AppConfig.lastSignInNote = report.userMessage(this)
                 if (report.detail.isNotEmpty()) Log.w(TAG, "sign-in: $report.detail")
                 when (report.access) {
                     Session.Access.ACCEPTED -> openMain()
 
                     // Only an explicit refusal means the account is wrong.
-                    Session.Access.REFUSED ->
+                    Session.Access.REFUSED -> {
                         Toast.makeText(this, R.string.login_rejected, Toast.LENGTH_LONG).show()
+                    }
 
                     // Printing is campus-only, so "nothing answered" is a
                     // network fact, not a credential fact: let the user in and
@@ -120,6 +122,7 @@ class LoginActivity : AppCompatActivity() {
             onErr = { error ->
                 progress.visibility = View.GONE
                 button.isEnabled = true
+                if (!Credentials.isCurrent(attempt)) return@runIo
                 Toast.makeText(this, error.friendly(this), Toast.LENGTH_LONG).show()
             },
         )
@@ -131,7 +134,8 @@ class LoginActivity : AppCompatActivity() {
         finish()
     }
 
-    private companion object {
-        const val TAG = "SustechSignIn"
+    companion object {
+        private const val TAG = "SustechSignIn"
+        const val EXTRA_FORCE_LOGIN = "force_login"
     }
 }
