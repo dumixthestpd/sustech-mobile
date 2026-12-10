@@ -2,6 +2,7 @@ package edu.sustech.mobile.tis
 
 import org.json.JSONArray
 import org.json.JSONObject
+import java.time.LocalTime
 import java.util.Calendar
 
 // -- Wire constants -----------------------------------------------------------
@@ -35,6 +36,12 @@ object PeriodTimes {
     fun isFetched(): Boolean = table !== defaults
 
     fun of(period: Int): String = table[period] ?: ""
+
+    /** Published start of a period; an unknown or invalid span has no start. */
+    fun startTime(period: Int): LocalTime? {
+        val minutes = Agenda.clockRange(of(period))?.first ?: return null
+        return LocalTime.ofSecondOfDay(minutes * 60L)
+    }
 
     private val slots: List<Triple<Int, Int, Int>> get() = table.entries.sortedBy { it.key }.map { (period, text) ->
         Triple(period, toMinutes(text.substringBefore('-')), toMinutes(text.substringAfter('-')))

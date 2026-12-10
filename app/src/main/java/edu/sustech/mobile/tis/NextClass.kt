@@ -2,6 +2,7 @@ package edu.sustech.mobile.tis
 
 import edu.sustech.mobile.calendar.Term
 import java.time.LocalDate
+import java.time.LocalTime
 
 /**
  * The next meeting that actually happens.
@@ -21,18 +22,18 @@ object NextClass {
     /**
      * The soonest real meeting.
      *
-     * A meeting already finished today does not count, and one a holiday
+     * A meeting already started today does not count, and one a holiday
      * flushed counts on its compensatory day instead — or not at all.
      */
-    fun find(entries: List<ClassEntry>, term: Term, today: LocalDate, currentPeriod: Int): Upcoming? {
+    fun find(entries: List<ClassEntry>, term: Term, today: LocalDate, now: LocalTime): Upcoming? {
         var best: Upcoming? = null
         for (entry in meetingsOf(entries)) {
             for (date in term.meetings(entry.effectiveWeeks, entry.weekday)) {
                 if (date.isBefore(today)) continue
-                if (date == today && entry.periodTo < currentPeriod) continue
+                if (date == today && !startsAfter(entry, now)) continue
                 val current = best
                 if (current == null || date.isBefore(current.date) ||
-                    (date == current.date && entry.periodFrom < current.entry.periodFrom)
+                    (date == current.date && startOf(entry) < startOf(current.entry))
                 ) {
                     best = Upcoming(entry, date)
                 }
@@ -46,18 +47,18 @@ object NextClass {
      *
      * Only for a date no bundled calendar covers; it is what the app did before
      * the calendar existed, and it is wrong on a holiday by construction.
-     * [date] is the weekday's date in the current week, since the pattern alone
+     * The returned date is the weekday's date in the current week, since the pattern alone
      * does not carry dates.
      */
-    fun findInWeek(entries: List<ClassEntry>, week: Int?, today: LocalDate, currentPeriod: Int): Upcoming? {
+    fun findInWeek(entries: List<ClassEntry>, week: Int?, today: LocalDate, now: LocalTime): Upcoming? {
         val todayIso = today.dayOfWeek.value
         val inWeek = inWeek(entries, week)
         val laterToday = inWeek
-            .filter { it.weekday == todayIso && it.periodTo >= currentPeriod }
-            .minByOrNull { it.periodFrom }
+            .filter { it.weekday == todayIso && startsAfter(it, now) }
+            .minByOrNull(::startOf)
         if (laterToday != null) return Upcoming(laterToday, today)
         val later = inWeek.filter { it.weekday > todayIso }
-            .minWithOrNull(compareBy({ it.weekday }, { it.periodFrom })) ?: return null
+            .minWithOrNull(compareBy<ClassEntry>({ it.weekday }, ::startOf)) ?: return null
         return Upcoming(later, today.plusDays((later.weekday - todayIso).toLong()))
     }
 
@@ -69,6 +70,12 @@ object NextClass {
         val unique = meetingsOf(entries)
         return if (week == null) unique else unique.filter { it.meets(week) }
     }
+
+    private fun startsAfter(entry: ClassEntry, now: LocalTime): Boolean =
+        PeriodTimes.startTime(entry.periodFrom)?.isAfter(now) == true
+
+    private fun startOf(entry: ClassEntry): LocalTime =
+        PeriodTimes.startTime(entry.periodFrom) ?: LocalTime.MAX
 
     /** TIS repeats a course once per slot; identity is course, day and periods. */
     private fun meetingsOf(entries: List<ClassEntry>): List<ClassEntry> =

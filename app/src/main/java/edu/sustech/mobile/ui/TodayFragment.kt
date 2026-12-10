@@ -22,6 +22,7 @@ import edu.sustech.mobile.core.RequestOwnership
 import edu.sustech.mobile.core.runIo
 import edu.sustech.mobile.tis.ClassEntry
 import edu.sustech.mobile.tis.NextClass
+import edu.sustech.mobile.tis.NextExam
 import edu.sustech.mobile.tis.PeriodTimes
 import edu.sustech.mobile.tis.Semester
 import java.time.LocalDate
@@ -355,15 +356,14 @@ class TodayFragment : Fragment(R.layout.fragment_today), Refreshable {
                 week?.text = if (timetable.week == null) getString(R.string.today_week_unknown)
                 else getString(R.string.today_week, timetable.week)
                 weekday?.text = weekLine(timetable, today, todayDate)
-                classes?.text = nextUpText(timetable, today, todayDate)
+                classes?.text = nextUpText(timetable, java.time.LocalDateTime.now(ZoneId.of("Asia/Shanghai")))
                 hint?.visibility = View.GONE
 
                 viewLifecycleOwner.runIo(
                     block = { App.tis.exams() },
                     onOk = examsReady@{ exams ->
                         if (!request.accepts()) return@examsReady
-                        val next = exams.filter { record -> runCatching { !LocalDate.parse(record.date.take(10)).isBefore(todayDate) }.getOrDefault(false) }
-                            .minWithOrNull(compareBy({ it.date }, { it.timeText }))
+                        val next = NextExam.find(exams, java.time.LocalDateTime.now(ZoneId.of("Asia/Shanghai")))
                         exam?.text = next?.let { "${it.date} · ${it.course} · ${it.room}" }
                             ?: getString(R.string.today_none)
                     },
@@ -419,13 +419,13 @@ class TodayFragment : Fragment(R.layout.fragment_today), Refreshable {
      * the card did before the calendar existed. It is wrong on a holiday, but it
      * beats declaring no classes at all for a term the app has no data for.
      */
-    private fun nextUpText(timetable: Timetable, now: Calendar, today: LocalDate): String {
-        val currentPeriod = PeriodTimes.currentPeriod(now)
+    private fun nextUpText(timetable: Timetable, now: java.time.LocalDateTime): String {
+        val today = now.toLocalDate()
         val term = timetable.term
         val next = if (term != null) {
-            NextClass.find(timetable.entries, term, today, currentPeriod)
+            NextClass.find(timetable.entries, term, today, now.toLocalTime())
         } else {
-            NextClass.findInWeek(timetable.entries, timetable.week, today, currentPeriod)
+            NextClass.findInWeek(timetable.entries, timetable.week, today, now.toLocalTime())
         }
         if (next != null) {
             val prefix = if (next.date == today) "" else "${requireContext().localizedWeekday(next.date.dayOfWeek.value)} "

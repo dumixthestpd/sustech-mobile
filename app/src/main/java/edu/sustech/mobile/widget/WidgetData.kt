@@ -20,8 +20,8 @@ import edu.sustech.mobile.ui.localizedWeekday
 import edu.sustech.mobile.transit.BusApi
 import edu.sustech.mobile.transit.LocationProbe
 import edu.sustech.mobile.transit.TransitText
-import java.time.LocalDate
-import java.util.Calendar
+import java.time.LocalDateTime
+import java.time.ZoneId
 
 /**
  * What a widget shows, whatever it is configured for.
@@ -211,13 +211,13 @@ object WidgetData {
         val semester = App.tis.currentSemester()
         val week = App.tis.currentWeek()
         val entries = App.tis.semesterSchedule(semester)
-        val today = LocalDate.now()
-        val currentPeriod = PeriodTimes.currentPeriod(Calendar.getInstance())
+        val now = LocalDateTime.now(ZoneId.of("Asia/Shanghai"))
+        val today = now.toLocalDate()
         val term = AcademicCalendar.termAt(context, today)
         val next = if (term != null) {
-            NextClass.find(entries, term, today, currentPeriod)
+            NextClass.find(entries, term, today, now.toLocalTime())
         } else {
-            NextClass.findInWeek(entries, week, today, currentPeriod)
+            NextClass.findInWeek(entries, week, today, now.toLocalTime())
         }
 
         if (next == null) return WidgetSnapshot(titleOf(context, WidgetKind.CLASSES), listOf(context.getString(R.string.widget_no_classes)))
