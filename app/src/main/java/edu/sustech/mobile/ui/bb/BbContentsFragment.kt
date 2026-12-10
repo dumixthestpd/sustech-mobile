@@ -82,7 +82,7 @@ class BbContentsFragment : ListFragment<BbItem>(R.layout.fragment_bb_contents) {
                     maxLines = 2
                     ellipsize = android.text.TextUtils.TruncateAt.END
                     setPadding(16, 8, 16, 12)
-                    setBackgroundColor(android.graphics.Color.rgb(230, 241, 233))
+                    setBackgroundColor(context.getColor(R.color.brand_light))
                 }
                 val openNotices = View.OnClickListener {
                     AlertDialog.Builder(requireContext()).setTitle(getString(R.string.bb_notice_count, notices.size))

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_quick_single_description">1×1 单项快捷入口，可选择要打开的服务。</string>
+    <string name="widget_quick_bar_description">4×1 横排组件，包含四个可自定义的服务快捷入口。</string>
+    <string name="widget_info_standard_label">SUSTech Mobile 南科大信息 2×2</string>
+    <string name="widget_info_compact_label">SUSTech Mobile 南科大紧凑信息 2×1</string>
+    <string name="widget_info_wide_label">SUSTech Mobile 南科大宽版信息 4×2</string>
+    <string name="widget_quick_standard_label">SUSTech Mobile 南科大常用功能 2×2</string>
+    <string name="widget_quick_bar_label">SUSTech Mobile 南科大横排功能 4×1</string>
+    <string name="widget_quick_single_label">SUSTech Mobile 南科大单项功能 1×1</string>
+    <string name="widget_config_action">设置组件</string>
+    <string name="widget_refresh_action">刷新组件</string>
+    <string name="widget_waiting_data">暂无缓存数据</string>
+    <string name="widget_more_rows">另有 %1$d 项</string>
+    <string name="widget_updated_at">更新于 %1$s</string>
+    <string name="widget_cached_at">缓存于 %1$s · %2$s</string>
+    <string name="widget_refresh_needed">需要刷新</string>
+    <string name="widget_single_config_hint">选择这个单项组件打开的功能。</string>
+    <string name="desktop_widget_catalog_help">添加此尺寸：长按桌面空白处，打开组件列表或 Android 小组件，搜索 SUSTech Mobile（南科大）。放到桌面后，点击齿轮设置内容。\n\n下方的桌面添加请求是可选操作，部分桌面可能不响应。只有收到桌面确认后，才表示添加成功。</string>
+    <string name="desktop_widget_request">请求桌面添加</string>
+    <string name="desktop_widgets_manage">设置已添加的组件</string>
+    <string name="desktop_widgets_none">未找到已添加的组件。请先从桌面的组件列表添加，再回到这里设置。</string>
+    <string name="desktop_widget_instance">%1$s\n%2$s · 组件 %3$d</string>
+    <string name="widget_single_action_label">打开的服务</string>
+</resources>

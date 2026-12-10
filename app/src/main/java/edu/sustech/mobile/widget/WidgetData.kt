@@ -20,8 +20,8 @@ import edu.sustech.mobile.ui.localizedWeekday
 import edu.sustech.mobile.transit.BusApi
 import edu.sustech.mobile.transit.LocationProbe
 import edu.sustech.mobile.transit.TransitText
-import java.time.LocalDate
-import java.util.Calendar
+import java.time.LocalDateTime
+import java.time.ZoneId
 
 /**
  * What a widget shows, whatever it is configured for.
@@ -35,6 +35,7 @@ data class WidgetSnapshot(
     val title: String,
     val lines: List<String>,
     val at: Long = System.currentTimeMillis(),
+    val totalLines: Int = lines.size,
 )
 
 /** The widget contents the config screen offers. */
@@ -195,10 +196,11 @@ object WidgetData {
      * says so and the app does the signing in.
      */
     private fun deadlines(context: Context): WidgetSnapshot {
+        // Legacy raw due-date feed: may include submitted work. Keep background relogin disabled.
         val all = App.bb.deadlines(allowRelogin = false)
         val lines = if (all.isEmpty()) listOf(context.getString(R.string.widget_no_deadlines))
-        else all.take(3).map { "${it.due}  ${it.title.take(26)}" }
-        return WidgetSnapshot(titleOf(context, WidgetKind.DEADLINES), lines)
+        else all.take(5).map { "${it.due}  ${it.title}" }
+        return WidgetSnapshot(titleOf(context, WidgetKind.DEADLINES), lines, totalLines = maxOf(all.size, lines.size))
     }
 
     /**
@@ -209,13 +211,13 @@ object WidgetData {
         val semester = App.tis.currentSemester()
         val week = App.tis.currentWeek()
         val entries = App.tis.semesterSchedule(semester)
-        val today = LocalDate.now()
-        val currentPeriod = PeriodTimes.currentPeriod(Calendar.getInstance())
+        val now = LocalDateTime.now(ZoneId.of("Asia/Shanghai"))
+        val today = now.toLocalDate()
         val term = AcademicCalendar.termAt(context, today)
         val next = if (term != null) {
-            NextClass.find(entries, term, today, currentPeriod)
+            NextClass.find(entries, term, today, now.toLocalTime())
         } else {
-            NextClass.findInWeek(entries, week, today, currentPeriod)
+            NextClass.findInWeek(entries, week, today, now.toLocalTime())
         }
 
         if (next == null) return WidgetSnapshot(titleOf(context, WidgetKind.CLASSES), listOf(context.getString(R.string.widget_no_classes)))
@@ -225,7 +227,8 @@ object WidgetData {
             PeriodTimes.range(next.entry.periodFrom, next.entry.periodTo)
         }
         val lines = buildList {
-            add("$prefix$time  ${next.entry.name}")
+            add(next.entry.name)
+            add("$prefix$time")
             if (next.entry.room.isNotEmpty()) add(next.entry.room)
         }
         return WidgetSnapshot(titleOf(context, WidgetKind.CLASSES), lines)

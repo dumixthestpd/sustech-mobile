@@ -79,13 +79,19 @@ class Ui:
         time.sleep(1)
 
     def tree(self) -> ET.Element:
+        dump_output = ""
         for _ in range(5):
-            self.shell("uiautomator", "dump", DUMP_PATH)
+            dump_output = self.shell("uiautomator", "dump", DUMP_PATH)
+            # Some Android builds return exit 0 on an idle-state failure and leave the old XML.
+            # Reading that file would drive a screen that is no longer on display.
+            if "dumped to" not in dump_output:
+                time.sleep(1)
+                continue
             xml = self.shell("cat", DUMP_PATH)
             if xml.strip().startswith("<"):
                 return ET.fromstring(xml)
             time.sleep(1)
-        raise RuntimeError("uiautomator produced no hierarchy")
+        raise RuntimeError(f"uiautomator produced no fresh hierarchy: {dump_output.strip()}")
 
     def find(self, *, rid=None, text=None, desc=None, exact: bool = False, timeout: int = 15) -> tuple[int, int]:
         """Centre of the first matching node.

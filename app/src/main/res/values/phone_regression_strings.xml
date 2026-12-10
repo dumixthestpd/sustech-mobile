@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="desktop_widgets_title">Add a home screen widget</string>
+  <string name="desktop_pin_pending">Placement is not confirmed. If no system prompt appears, add widgets from the home screen widget picker or drag shortcuts from the app icon menu.</string>
+  <string name="desktop_pin_confirmed">The launcher confirmed the item was added.</string>
+  <string name="desktop_pin_rejected">The system did not accept the request. Use the manual adding instructions above, or check home screen permissions in app settings.</string>
+  <string name="desktop_pin_failed_title">Could not add to home screen</string>
+  <string name="desktop_pin_app_settings">App settings</string>
+  <string name="desktop_pin_help">System pin requests depend on launcher support. A request remains unconfirmed until the launcher responds.</string>
+  <string name="desktop_widget_manual_help">This launcher does not support adding widgets from the app. Long-press an empty home screen area, open Widgets (Android widgets), then find SUSTech Mobile.</string>
+  <string name="desktop_widget_preview_hint">Choose courses, deadlines, weather or buses</string>
+</resources>

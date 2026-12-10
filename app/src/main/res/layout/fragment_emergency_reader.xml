@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/background">
+    <ScrollView android:id="@+id/emergency_scroll" android:layout_width="match_parent"
+        android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
+        <edu.sustech.mobile.ui.PaperColumn android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_gravity="center_horizontal"
+            android:orientation="vertical" android:padding="18dp">
+            <LinearLayout android:id="@+id/emergency_content" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical" />
+        </edu.sustech.mobile.ui.PaperColumn>
+    </ScrollView>
+    <edu.sustech.mobile.ui.PaperColumn android:id="@+id/emergency_footer"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal" android:orientation="vertical"
+        android:paddingHorizontal="18dp" android:paddingTop="4dp" android:paddingBottom="8dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton android:id="@+id/emergency_primary_call"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:minHeight="54dp" android:textSize="17sp" android:backgroundTint="@color/bad" android:textColor="@color/on_error" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/emergency_talk"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="8dp"
+                android:minHeight="54dp" android:textSize="16sp" android:text="@string/emergency_large_speech" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/emergency_navigation" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton android:id="@+id/emergency_previous"
+                style="@style/Widget.MaterialComponents.Button.TextButton"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:minHeight="48dp" android:text="@string/emergency_previous" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/emergency_next"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:minHeight="48dp" android:text="@string/emergency_next" />
+        </LinearLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/emergency_urgent_again"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="48dp" android:visibility="gone" />
+    </edu.sustech.mobile.ui.PaperColumn>
+</LinearLayout>

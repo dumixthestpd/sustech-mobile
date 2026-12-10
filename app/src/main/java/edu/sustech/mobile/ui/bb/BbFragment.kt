@@ -5,6 +5,9 @@ import android.view.View
 import android.widget.TextView
 import edu.sustech.mobile.R
 import edu.sustech.mobile.bb.BbApi
+import edu.sustech.mobile.bb.DeadlineEntry
+import edu.sustech.mobile.bb.DeadlineFeed
+import edu.sustech.mobile.ui.HomePreferences
 import edu.sustech.mobile.core.ApiException
 import edu.sustech.mobile.core.App
 import edu.sustech.mobile.core.runIo
@@ -82,26 +85,55 @@ class BbCoursesFragment : ListFragment<BbApi.Course>(R.layout.fragment_list) {
 }
 
 /** Deadlines — every assignment column with a due date, soonest first. */
-class BbDeadlinesFragment : ListFragment<BbApi.Deadline>(R.layout.fragment_list) {
+class BbDeadlinesFragment : ListFragment<DeadlineEntry>(R.layout.fragment_bb_deadlines) {
+    private class FeedRows(val feed: DeadlineFeed, val includeSubmitted: Boolean) : AbstractList<DeadlineEntry>() {
+        override val size get()=feed.items.size
+        override fun get(index:Int)=feed.items[index]
+    }
+    private var displayedMode: Boolean? = null
+    override fun onResume() {
+        super.onResume()
+        val mode=HomePreferences.read(requireContext()).showSubmittedDeadlines
+        if(displayedMode!=null && displayedMode!=mode)load(force=true)
+    }
+    override fun onLoaded(rows: List<DeadlineEntry>) {
+        val report=rows as? FeedRows ?: return
+        displayedMode=report.includeSubmitted
+        val mode=getString(if(report.includeSubmitted)R.string.home_deadlines_all_mode else R.string.home_deadlines_pending_mode)
+        view?.findViewById<TextView>(R.id.bb_deadline_status)?.text=mode+if(!report.feed.complete && rows.isNotEmpty()) "\n"+getString(R.string.home_deadline_partial) else ""
+        if(rows.isEmpty() && !report.feed.complete)showEmpty(true,getString(R.string.home_deadline_partial))
+    }
 
-    override fun cachePrefix() = "bb.pending"
+
+    override fun cachePrefix() = "bb."
 
     override fun rowLayout() = R.layout.item_tis_course
 
-    override fun emptyText() = getString(R.string.bb_deadlines_empty)
+    override fun emptyText() = getString(if (HomePreferences.read(requireContext()).showSubmittedDeadlines) R.string.home_deadline_empty_all else R.string.bb_deadlines_empty)
 
     override fun errorText(error: Throwable): String =
         if (error is ApiException && error.signInRequired)
             context?.getString(R.string.bb_not_signed_in) ?: error.message.orEmpty()
         else super.errorText(error)
 
-    override suspend fun fetch(): List<BbApi.Deadline> = App.bb.pendingDeadlines().items
+    override suspend fun fetch(): List<DeadlineEntry> {
+        val mode=HomePreferences.read(requireContext()).showSubmittedDeadlines
+        return FeedRows(App.bb.deadlineFeed(mode),mode)
+    }
 
-    override fun bindRow(view: View, item: BbApi.Deadline, position: Int) {
+    override fun bindRow(view: View, entry: DeadlineEntry, position: Int) {
+        val item=entry.deadline
         view.findViewById<TextView>(R.id.course_code).text = item.due.take(16).replace("T", " ")
         view.findViewById<TextView>(R.id.course_name).text = item.title
-        view.findViewById<TextView>(R.id.course_meta).text = item.courseName
+        view.findViewById<TextView>(R.id.course_meta).text = listOfNotNull(item.courseName,
+            getString(when { entry.graded -> R.string.home_deadline_graded;entry.submitted -> R.string.home_deadline_submitted;else -> R.string.home_deadline_pending }),
+            entry.assessment?.let { BbAssessmentText.summary(requireContext(),it) }).joinToString("\n")
         view.setOnClickListener {
+            if (entry.submitted && item.contentId.isBlank() && entry.assessment != null) {
+                androidx.appcompat.app.AlertDialog.Builder(requireContext()).setTitle(item.title)
+                    .setMessage(BbAssessmentText.detail(requireContext(),entry.assessment)).setPositiveButton(android.R.string.ok,null).show()
+                return@setOnClickListener
+            }
             if (item.courseId.isEmpty()) return@setOnClickListener
             val target = if (item.contentId.isNotEmpty()) {
                 BbItemFragment.newInstance(item.courseId, item.courseName, item.contentId)

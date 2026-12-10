@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_account_title">账号与登录</string>
+    <string name="settings_display_group">显示与桌面</string>
+    <string name="settings_system_group">通知与权限</string>
+    <string name="settings_app_group">应用</string>
+    <string name="settings_appearance_title">外观与语言</string>
+    <string name="settings_appearance_summary">深浅色主题、应用语言</string>
+    <string name="settings_home_summary">卡片顺序、常用服务、启动页面</string>
+    <string name="settings_desktop_title">桌面组件与快捷方式</string>
+    <string name="settings_desktop_summary">添加信息组件和服务快捷入口</string>
+    <string name="settings_reminders_title">作业截止提醒</string>
+    <string name="settings_reminders_on">已开启，可同时设置多个提醒时间</string>
+    <string name="settings_reminders_off">已关闭，可设置多个提前提醒时间</string>
+    <string name="settings_permissions_title">权限管理</string>
+    <string name="settings_permissions_summary">定位权限、通知权限</string>
+    <string name="settings_about_title">关于与更新</string>
+    <string name="settings_version">版本 %1$s</string>
+    <string name="settings_releases">版本记录</string>
+    <string name="settings_widgets_heading">桌面组件</string>
+    <string name="settings_widget_guide">长按桌面空白处，打开组件列表，搜索 SUSTech Mobile 或「南科大」。选择尺寸后拖到桌面，点组件上的设置图标可更换显示内容。</string>
+    <string name="settings_widget_sizes">组件尺寸与添加方式</string>
+    <string name="settings_widget_manage">调整已添加的组件</string>
+    <string name="settings_shortcuts_heading">服务快捷方式</string>
+    <string name="settings_shortcut_guide">长按 SUSTech Mobile 应用图标，将需要的服务拖到桌面。下方的系统添加请求取决于桌面支持情况。</string>
+    <string name="settings_shortcut_request">请求添加服务快捷方式</string>
+</resources>

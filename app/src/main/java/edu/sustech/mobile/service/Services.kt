@@ -15,6 +15,12 @@ import java.util.Locale
  */
 object Services {
 
+    val emergency = ServiceModule(
+        id = "emergency", title = R.string.service_emergency,
+        summary = R.string.service_emergency_summary, icon = R.drawable.ic_emergency,
+        navId = R.id.nav_services, available = true,
+    ) { edu.sustech.mobile.ui.emergency.EmergencyFragment() }
+
     val ecard = ServiceModule(
         id = "ecard",
         title = R.string.service_ecard,
@@ -134,11 +140,14 @@ object Services {
     ) { ServicePortalFragment.newInstance("wifi") }
 
     val all: List<ServiceModule> = listOf(
+        emergency,
         ecard,
         printing, courses, nces,
         blackboard, library, rooms, booking, transit, faculty, exchange,
         languageHelp, wifi,
     )
+
+    fun visible(context: android.content.Context) = all.filter { edu.sustech.mobile.core.ExperimentalFeatures.allows(context, it.id) }
 
     val available: List<ServiceModule> = all.filter { it.available }
 

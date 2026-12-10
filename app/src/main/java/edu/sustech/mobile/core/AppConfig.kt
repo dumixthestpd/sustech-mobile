@@ -2,6 +2,7 @@ package edu.sustech.mobile.core
 
 import android.content.Context
 import edu.sustech.mobile.BuildConfig
+import edu.sustech.mobile.R
 
 /**
  * Single source of truth for the server the app talks to and the session
@@ -27,6 +28,11 @@ object AppConfig {
 
     fun init(context: Context) {
         appContext = context.applicationContext
+        val oldNote = prefs.getString(KEY_SIGNIN_NOTE, "").orEmpty()
+        if (oldNote.contains("CAS refused") || oldNote.contains("resourceLoadedSuccessfully") ||
+            oldNote.contains("<html", ignoreCase = true)) {
+            prefs.edit().putString(KEY_SIGNIN_NOTE, context.getString(R.string.login_incomplete)).apply()
+        }
         // Rewrite a hand-edited address once instead of leaving a value on disk
         // that the app would never actually use (e.g. plain http to a campus host).
         val stored = prefs.getString(KEY_BASE_URL, "").orEmpty()

@@ -4,6 +4,10 @@ A clean Android app for SUSTech campus services. Anywhere, anytime.
 
 ## Features
 
+- **Emergency (experimental, off by default)** — enable Account → Experimental features for short action cards with at most eight choices, immediate contextual calling and
+  a separate official call checklist. Offline campus building/floor/entrance selection uses buttons,
+  with nearby places ranked by location; no typing is needed. Includes optional campus-bus help.
+
 - **Printing** (`pms`) — 联创 cloud print: upload with all five options, queue + delete, scans, usage report, stations
 - **Courses & grades** (`tis`) — this week's timetable on its real period grid, enrolled courses, grades + GPA, exams
 - **Course reviews** (牛娃社区) — search a course, code or teacher and read the community's evaluation ratings
@@ -19,9 +23,14 @@ A clean Android app for SUSTech campus services. Anywhere, anytime.
 - **Discussion rooms** — availability calendars and search by floor, name and a future time interval
 - **Exchange programs** — searchable WS catalog with combined filters and access to the application platform
 - **Widgets** — one shows the next class, the next bus, campus weather or Blackboard deadlines (you pick); the other is a 2×2 grid of four campus shortcuts you configure
-- **Account** — stored school account, per-service session state, network state (campus / off campus / offline). It also tells you when a new release is out.
+- **Account settings** — a compact directory for appearance/language, Home layout, deadline reminders,
+  desktop widgets/shortcuts, permissions, account/session state, Experimental features and About/updates.
+- **Feedback** — Experimental features opens the official sustech-vibecoding QQ group invitation,
+  with a browser fallback and a separate copy action for group 980133038.
+- **Updates** — the main toolbar shows an update icon when a newer stable release includes an APK;
+  tapping opens that release page. Checks run asynchronously and failures do not interrupt services.
 
-The Services tab combines native campus-service screens with official pages where needed.
+The Services tab uses compact cards and combines native campus-service screens with official pages where needed.
 Exchange combines the native project catalog with official application pages. Language tutoring
 opens the E-Hall booking system through the existing sign-in handoff. Faculty search uses a
 bilingual snapshot of the public roster, so name, title, and
@@ -42,6 +51,10 @@ existing copy, so you will not have to uninstall anything to update.
 ## Sign-in
 
 Your CAS credentials are **stored on your device**. Sessions renew themselves silently.
+
+Devices on which CAS requires human verification may still fail native sign-in. This remains
+tracked in [issue #9](https://github.com/dumixthestpd/sustech-mobile/issues/9);
+shorter sign-in feedback does not resolve that challenge.
 
 **Forget account** on the Account tab clears credentials and sessions.
 
@@ -68,9 +81,60 @@ BB materials and incoming print sharing are included in v0.3.30 and later.
 
 Open **Account → Home layout**. Drag the right-hand handle to reorder cards or service shortcuts;
 switch an item on or off to control whether it appears. The first visible card receives green
-emphasis when enabled. Changes save automatically. Home previews today's timetable; the complete
-day/week browser remains in Courses. Configurable deadline reminder alarms remain a separate demo
-and are not included in this release.
+emphasis when enabled. Changes save automatically. Home previews a three-hour period around now;
+an empty period shows the next class instead of a long empty grid. The complete day/week browser
+remains in Courses. Pending assignments emphasize remaining time and show the exact due date.
+**Show submitted assignments** controls Home and BB Deadlines;
+submitted work shows published grades and feedback without a deadline countdown.
+
+In the local 0.3.32 development candidate, **Account → BB deadline reminders** offers simultaneous
+24/6/2/1-hour reminders and custom lead times. Enable reminders and allow notifications to use them;
+changes made elsewhere in BB are reflected after the next successful sync.
+
+## Account settings
+
+Account shows a school-account summary and category rows. **Appearance & language** contains the
+system/light/dark theme and language choices. **Home layout** contains card/service drag ordering,
+visibility, first-card emphasis, submitted-assignment display and the startup page. **Assignment
+reminders** opens the existing multi-time reminder editor. **Permissions** owns location and
+notification access; opening a category does not request access or enable reminders.
+
+**Account & sign-in** contains saved-account/session/network details and Remove account. **About &
+updates** contains the installed version and release history, with an update card when applicable.
+Session probes run in the account detail page, rather than every time the settings directory opens.
+
+## Desktop widgets and shortcuts
+
+Open **Account → Widgets & shortcuts**. For widgets, long-press an empty area of the Android home
+screen, open its widget list and search for **SUSTech Mobile** (or 南科大 in Chinese). Choose a size
+and drag it into place. Use the widget's settings control or **Configure added widgets** in the app
+to change content. Information cards and service shortcuts have separate configuration pages.
+Information cards offer compact 2×1, standard 2×2 and wide 4×2 choices. Service shortcuts offer
+a single-action 1×1, four-action 2×2 and horizontal 4×1 choice. Actual cell geometry depends on the
+launcher. Existing widget configurations and occupied cells are retained; resize an old widget or add
+one of the new sizes to use less space. BB widgets use the raw deadline feed, which
+can include submitted work; Home and reminders use confirmed pending assignments separately.
+
+Long-press the app icon for **Campus card**, **BB deadlines**, **Campus shuttle** and **Timetable**;
+drag an entry onto the home screen. The app also offers system pin requests as a secondary route.
+These depend on launcher support: a pending request is not proof that an icon/widget was placed.
+Campus card opens the native QR page directly; first-use sign-in retains the requested destination.
+
+## Emergency help
+
+Enable **Account → Experimental features** first (off by default). Emergency help then becomes
+available from the top-bar shield, the first Services card, the sign-in screen,
+and configurable shortcut widgets, without a saved account or campus connection. Entering starts
+foreground location immediately; only Android's required permission dialog is shown. Calls and
+instructions never wait for GPS. If permissions, the location switch or a current fix are unavailable,
+offline building selection and optional floor/entrance buttons remain usable. Dial actions open the system dialer; they never place a call
+automatically. Sharing opens Android's chooser and does not send anything until the user chooses.
+
+Emergency data is owned by this Android project. Validate short cards, the eight-choice limit,
+phone actions, official call-guide sources, campus points and historical map masks with
+`python tools/check_emergency.py` and `python tools/test_emergency_data.py`.
+Original map attribution and CC BY-SA4.0 data licensing remain in
+[`app/src/main/assets/emergency/NOTICE.md`](app/src/main/assets/emergency/NOTICE.md).
 
 ## Build and test
 
@@ -109,8 +173,10 @@ and sent nowhere else.
 ## About the dev
 
 I am [dumixthestpd](https://github.com/dumixthestpd), same maintainer as `sustech_survival` — a
-non-CS undergrad at SUSTech. This repo is also Agent-written code, known and accepted. Issues and PRs
-welcome.
+non-CS undergrad at SUSTech. This repo is also Agent-written code, known and accepted.
+Anyone can report issues. First-time PR authors need SUSTech affiliation review
+through a clear GitHub statement or private verification; functional changes need
+authorized logged-in stability evidence. See [Contributing](CONTRIBUTING.md).
 
 ## License & funding
 

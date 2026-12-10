@@ -1,0 +1,17 @@
+<resources>
+ <string name="home_show_submitted">Показывать сданные задания</string>
+ <string name="home_show_submitted_hint">На главной и в списке сроков BB.</string>
+ <string name="home_deadlines_pending_mode">Только несданные</string>
+ <string name="home_deadlines_all_mode">Включая сданные</string>
+ <string name="home_assignments_title">Задания BB</string>
+ <string name="home_deadline_pending">Не сдано</string>
+ <string name="home_deadline_submitted">Сдано</string>
+ <string name="home_deadline_graded">Оценено</string>
+ <string name="home_deadline_past">Срок сдачи истёк</string>
+ <string name="home_deadline_at">Срок сдачи: %1$s</string>
+ <string name="home_deadline_view">Открыть задание</string>
+ <string name="home_deadline_view_grade">Оценка и комментарий</string>
+ <string name="home_deadline_empty_all">Нет заданий для отображения</string>
+ <string name="home_deadline_loading_submitted">Загрузка сданных работ…</string>
+ <string name="home_deadline_partial">Не удалось подтвердить статус некоторых заданий.</string>
+</resources>

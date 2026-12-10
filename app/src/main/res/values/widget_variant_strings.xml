@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_quick_single_description">A compact 1×1 shortcut to one service of your choice.</string>
+    <string name="widget_quick_bar_description">Four customizable service shortcuts in a 4×1 bar.</string>
+    <string name="widget_info_standard_label">SUSTech Mobile Info 2×2</string>
+    <string name="widget_info_compact_label">SUSTech Mobile Info Compact 2×1</string>
+    <string name="widget_info_wide_label">SUSTech Mobile Info Wide 4×2</string>
+    <string name="widget_quick_standard_label">SUSTech Mobile Quick Access 2×2</string>
+    <string name="widget_quick_bar_label">SUSTech Mobile Quick Access Bar 4×1</string>
+    <string name="widget_quick_single_label">SUSTech Mobile Quick Access Single 1×1</string>
+    <string name="widget_config_action">Configure widget</string>
+    <string name="widget_refresh_action">Refresh widget</string>
+    <string name="widget_waiting_data">No cached data</string>
+    <string name="widget_more_rows">+%1$d more</string>
+    <string name="widget_updated_at">Updated %1$s</string>
+    <string name="widget_cached_at">Saved %1$s · %2$s</string>
+    <string name="widget_refresh_needed">Refresh needed</string>
+    <string name="widget_single_config_hint">Choose the action for this single shortcut.</string>
+    <string name="desktop_widget_catalog_help">To place this size, long-press an empty home screen area, open Widgets or Android widgets, and search for SUSTech Mobile (南科大). After placing it, tap the gear to choose its content.\n\nThe optional launcher request below may be ignored by some launchers. Placement is confirmed only when the launcher reports success.</string>
+    <string name="desktop_widget_request">Request placement</string>
+    <string name="desktop_widgets_manage">Configure placed widgets</string>
+    <string name="desktop_widgets_none">No placed widgets were found. Add one from the home screen widget picker, then return here to configure it.</string>
+    <string name="desktop_widget_instance">%1$s\n%2$s · Widget %3$d</string>
+    <string name="widget_single_action_label">Service</string>
+</resources>

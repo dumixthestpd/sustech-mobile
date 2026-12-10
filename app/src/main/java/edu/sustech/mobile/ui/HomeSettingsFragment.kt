@@ -35,7 +35,8 @@ class HomeSettingsFragment : Fragment(R.layout.fragment_home_settings) {
         val list = view.findViewById<RecyclerView>(R.id.home_reorder_list)
         list.layoutManager = LinearLayoutManager(requireContext())
         rows = HomeReorderAdapter { changed ->
-            value = if (servicesTab) value.copy(services = changed.filter { it.enabled }.map { it.key })
+            value = if (servicesTab) value.copy(services = preserveHiddenServices(value.services,
+                changed.filter { it.enabled }.map { it.key }) { edu.sustech.mobile.core.ExperimentalFeatures.allows(requireContext(), it) })
             else value.copy(hero = "", order = changed.map { it.key }, visible = changed.filter { it.enabled }.map { it.key }.toSet())
             HomePreferences.write(requireContext(), value)
         }
@@ -62,6 +63,13 @@ class HomeSettingsFragment : Fragment(R.layout.fragment_home_settings) {
             isChecked = value.emphasis
             setOnCheckedChangeListener { _, checked -> value = value.copy(emphasis = checked); HomePreferences.write(requireContext(), value) }
         }
+        view.findViewById<SwitchMaterial>(R.id.home_show_submitted).apply {
+            isChecked = value.showSubmittedDeadlines
+            setOnCheckedChangeListener { _, checked ->
+                value = value.copy(showSubmittedDeadlines = checked)
+                HomePreferences.write(requireContext(), value)
+            }
+        }
         view.findViewById<View>(R.id.home_layout_reset).setOnClickListener {
             AlertDialog.Builder(requireContext()).setTitle(R.string.home_layout_reset).setMessage(R.string.home_layout_reset_question)
                 .setNegativeButton(android.R.string.cancel, null).setPositiveButton(android.R.string.ok) { _, _ ->
@@ -69,6 +77,7 @@ class HomeSettingsFragment : Fragment(R.layout.fragment_home_settings) {
                     HomePreferences.write(requireContext(), value)
                     view.findViewById<Spinner>(R.id.home_landing).setSelection(0)
                     view.findViewById<SwitchMaterial>(R.id.home_emphasis).isChecked = value.emphasis
+                    view.findViewById<SwitchMaterial>(R.id.home_show_submitted).isChecked = value.showSubmittedDeadlines
                     renderRows()
                 }.show()
         }
@@ -76,7 +85,7 @@ class HomeSettingsFragment : Fragment(R.layout.fragment_home_settings) {
     }
     private fun renderRows() {
         view?.findViewById<View>(R.id.home_settings_home_panel)?.visibility = if (servicesTab) View.GONE else View.VISIBLE
-        rows.replace(if (servicesTab) (value.services + Services.all.map { it.id }).distinct().mapNotNull { key ->
+        rows.replace(if (servicesTab) (value.services + Services.visible(requireContext()).map { it.id }).distinct().filter { edu.sustech.mobile.core.ExperimentalFeatures.allows(requireContext(), it) }.mapNotNull { key ->
             Services.byId(key)?.let { HomeReorderAdapter.Row(key, getString(it.title), key in value.services) }
         } else value.order.map { HomeReorderAdapter.Row(it, getString(homeModuleTitle(it)), it in value.visible) })
         view?.findViewById<RecyclerView>(R.id.home_reorder_list)?.scrollToPosition(0)

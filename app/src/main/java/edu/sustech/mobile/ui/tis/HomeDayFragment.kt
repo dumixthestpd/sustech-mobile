@@ -22,11 +22,9 @@ class HomeDayFragment : Fragment(), Refreshable {
     private var events = emptyList<AgendaEvent>()
     private var ready = false
     private var examsFailed = false
-    private lateinit var body: LinearLayout
+    private lateinit var body: HomeDayPreview
     override fun onCreateView(inflater: LayoutInflater, parent: ViewGroup?, state: Bundle?): View =
-        LinearLayout(requireContext()).apply {
-            orientation = LinearLayout.VERTICAL; setBackgroundResource(R.drawable.paper_panel); tag = "palette_exempt"; body = this
-        }
+        HomeDayPreview(requireContext()).also { body = it }
     override fun onViewCreated(view: View, state: Bundle?) {
         refresh()
         viewLifecycleOwner.lifecycleScope.launch {
@@ -51,9 +49,6 @@ class HomeDayFragment : Fragment(), Refreshable {
     }
     private fun render() {
         if (!isAdded || body.width <= 0) return
-        body.removeAllViews()
-        if (events.isEmpty()) body.addView(TextView(requireContext()).apply { setText(R.string.today_no_classes); setPadding(12, 8, 12, 8) })
-        body.addView(TimetableGrid(requireContext()).apply { tag = "palette_exempt"; show(listOf(date), events, true, body.width, true, LocalTime.now(zone)) })
-        if (examsFailed) body.addView(TextView(requireContext()).apply { setText(R.string.agenda_exam_error) })
+        body.show(date, events, examsFailed, LocalTime.now(zone))
     }
 }

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_quick_single_description">Компактный ярлык 1×1 для выбранного сервиса.</string>
+    <string name="widget_quick_bar_description">Четыре настраиваемых ярлыка сервисов в панели 4×1.</string>
+    <string name="widget_info_standard_label">SUSTech Mobile Информация 2×2</string>
+    <string name="widget_info_compact_label">SUSTech Mobile Информация компактная 2×1</string>
+    <string name="widget_info_wide_label">SUSTech Mobile Информация широкая 4×2</string>
+    <string name="widget_quick_standard_label">SUSTech Mobile Быстрый доступ 2×2</string>
+    <string name="widget_quick_bar_label">SUSTech Mobile Панель действий 4×1</string>
+    <string name="widget_quick_single_label">SUSTech Mobile Одно действие 1×1</string>
+    <string name="widget_config_action">Настроить виджет</string>
+    <string name="widget_refresh_action">Обновить виджет</string>
+    <string name="widget_waiting_data">Нет сохранённых данных</string>
+    <string name="widget_more_rows">Ещё %1$d</string>
+    <string name="widget_updated_at">Обновлено в %1$s</string>
+    <string name="widget_cached_at">Сохранено в %1$s · %2$s</string>
+    <string name="widget_refresh_needed">Требуется обновление</string>
+    <string name="widget_single_config_hint">Выберите действие для этого одиночного ярлыка.</string>
+    <string name="desktop_widget_catalog_help">Чтобы добавить этот размер, удерживайте пустое место на рабочем столе, откройте виджеты Android и найдите SUSTech Mobile (南科大). После добавления нажмите шестерёнку для настройки.\n\nНеобязательный запрос ниже может быть проигнорирован рабочим столом. Добавление подтверждается только после ответа рабочего стола.</string>
+    <string name="desktop_widget_request">Запросить добавление</string>
+    <string name="desktop_widgets_manage">Настроить размещённые виджеты</string>
+    <string name="desktop_widgets_none">Размещённые виджеты не найдены. Сначала добавьте виджет из списка на рабочем столе, затем вернитесь сюда для настройки.</string>
+    <string name="desktop_widget_instance">%1$s\n%2$s · Виджет %3$d</string>
+    <string name="widget_single_action_label">Сервис</string>
+</resources>

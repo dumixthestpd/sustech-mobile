@@ -35,6 +35,11 @@ class ServiceActivity : AppCompatActivity() {
             return
         }
 
+        if (!edu.sustech.mobile.core.ExperimentalFeatures.allows(this, module.id)) {
+            startActivity(AccountSettingsActivity.intent(this, AccountSettingsSection.EXPERIMENTAL))
+            finish()
+            return
+        }
         setSupportActionBar(findViewById<MaterialToolbar>(R.id.toolbar))
         supportActionBar?.title = getString(module.title)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)

@@ -1,18 +1,19 @@
 package edu.sustech.mobile.ui
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
-import android.widget.Toast
-import android.webkit.CookieManager
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import edu.sustech.mobile.R
 import edu.sustech.mobile.core.App
-import edu.sustech.mobile.core.Credentials
+import edu.sustech.mobile.core.UpdateChecker
+import edu.sustech.mobile.core.ExperimentalFeatures
+import edu.sustech.mobile.core.runIo
 
 /**
  * The shell: three fixed destinations (Today, Services, Account).
@@ -25,10 +26,30 @@ import edu.sustech.mobile.core.Credentials
 class MainActivity : AppCompatActivity() {
 
     private val tabs = LinkedHashMap<Int, Fragment>()
+    private var update: UpdateChecker.Update? = null
+    private var checkingUpdate = false
+    private var lastCheck = 0L
+
+    override fun onResume() {
+        super.onResume()
+        update = UpdateChecker.latest
+        invalidateOptionsMenu()
+        if (!checkingUpdate && (lastCheck == 0L || android.os.SystemClock.elapsedRealtime() - lastCheck > 300_000)) checkUpdate()
+    }
+
+    private fun checkUpdate() {
+        if (checkingUpdate) return
+        checkingUpdate = true
+        lastCheck = android.os.SystemClock.elapsedRealtime()
+        runIo(block = { UpdateChecker.check(App.http.newBuilder().callTimeout(10, java.util.concurrent.TimeUnit.SECONDS).build()) },
+            onOk = { update = it; checkingUpdate = false; invalidateOptionsMenu() },
+            onErr = { checkingUpdate = false })
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         App.init(applicationContext)
+        edu.sustech.mobile.reminders.DeadlineReminderEngine.configure(this)
         setContentView(R.layout.activity_main)
 
         setSupportActionBar(findViewById<MaterialToolbar>(R.id.toolbar))
@@ -63,27 +84,33 @@ class MainActivity : AppCompatActivity() {
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.menu_main, menu)
         for (i in 0 until menu.size()) menu.getItem(i).icon?.setTint(getColor(R.color.brand))
+        menu.findItem(R.id.action_emergency).icon?.setTint(getColor(R.color.bad))
         return true
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean = when (item.itemId) {
+        R.id.action_update -> {
+            update?.let { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(it.pageUrl))) }
+            true
+        }
+        R.id.action_emergency -> {
+            startActivity(ServiceActivity.intent(this, edu.sustech.mobile.service.Services.emergency))
+            true
+        }
         R.id.action_refresh -> {
+            checkUpdate()
             (supportFragmentManager.findFragmentById(R.id.container) as? Refreshable)?.refresh()
             true
         }
-        R.id.action_forget -> {
-            edu.sustech.mobile.core.Cache.clear()
-            // Forget the account AND every session: with credentials stored,
-            // clearing cookies alone would just sign back in on the next launch.
-            Credentials.clear()
-            App.cookies.clear()
-            CookieManager.getInstance().removeAllCookies(null)
-            CookieManager.getInstance().flush()
-            Toast.makeText(this, R.string.account_forgotten, Toast.LENGTH_SHORT).show()
-            startActivity(Intent(this, LoginActivity::class.java))
-            finish()
-            true
-        }
         else -> super.onOptionsItemSelected(item)
+    }
+
+    override fun onPrepareOptionsMenu(menu: Menu): Boolean {
+        menu.findItem(R.id.action_emergency)?.isVisible = ExperimentalFeatures.enabled(this)
+        menu.findItem(R.id.action_update)?.apply {
+            isVisible = update?.apkUrl != null
+            title = getString(R.string.action_update_available, update?.tag.orEmpty())
+        }
+        return super.onPrepareOptionsMenu(menu)
     }
 }

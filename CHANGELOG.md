@@ -1,6 +1,76 @@
 # Changelog
 
+## Unreleased — 0.3.32-dev
+
+- Add Account / Experimental features, off by default, gating Emergency in the service catalog,
+  toolbar, Home shortcuts, login and direct entries without deleting saved Home/widget choices.
+- Open the supplied official sustech-vibecoding QQ group invitation in QQ, fall back to its web
+  invitation, and retain a separate copy-number action for 980133038.
+- Show a main-toolbar update icon when a newer stable GitHub release has an APK; open its release
+  page on tap. Check asynchronously, retain a known update during transient network failures.
+- Defer CAS human-verification completion to issue #9; existing feedback changes do not solve it.
+
+- Distinguish explicit school-account rejection from verification challenges, request
+  throttling and incomplete CAS sign-in. Keep form tokens/cookies together, prevent
+  automatic credential-POST replay, retain service-specific authcenter relays, and
+  show short localized feedback with an official sign-in entry instead of HTML/scripts.
+- Apply first-contribution SUSTech affiliation review, private verification, current-head
+  logged-in stability evidence and affiliation-aware issue triage to future contributions.
+
+- Replace dense emergency pages with short Mobile-owned action cards, a maximum of eight default
+  choices and a separate official call checklist. Remove keyboard/address forms and all emergency
+  dependence on Survival. Add offline nearby building selection, optional floor/entrance buttons,
+  immediate contextual dialing and optional campus-bus equipment assistance.
+
+- Compact Services into shorter cards with inline icons, shorter summaries and status only when useful.
+- Preserve contextual campus/dorm assistance, offline zoomable historical maps and account-free
+  entry points. Share readable selected locations or explicit phone pins without keyboard input.
+
+- Organize Account into category rows for appearance/language, Home layout, widgets/shortcuts,
+  deadline reminders, permissions, account sign-in and About/updates. Move controls and diagnostics
+  into their category pages; preserve existing preferences and all configuration entry points.
+- Add branded, searchable widget size choices (Info 2×1/2×2/4×2, shortcuts 1×1/2×2/4×1), visible
+  content settings, management of placed widgets, resize-aware rows and manual adding instructions.
+- Persist and coalesce widget refresh work outside broadcast lifetimes; reject results for changed
+  configurations and allow campus refreshes on working networks without Android connectivity validation.
+- Limit the Home timetable to a three-hour current period, collapse empty gaps and restore prominent
+  pending deadline times. Remove mismatched timetable/chip background blocks and time-label masks.
+- Restore portable widget previews, preserve both original providers and add an in-app widget pin
+  flow. Pin existing shortcuts by ID on a worker, report rejected requests with a Settings route,
+  and show success only after launcher confirmation. Vivo Android 16 still requires device acceptance.
+- Add launcher and pinned home-screen shortcuts for Campus card, BB deadlines, shuttle buses and
+  timetable. Account offers Add to home screen; first-use login retains the requested destination.
+- Add an Account / Home layout setting to include submitted assignments in Home and BB Deadlines,
+  defaulting off. Show submitted status with published grades/feedback previews;
+  submitted work has no deadline countdown. Preserve assignment swiping and pending-only reminders.
+- Explain location and notification permissions before a user-triggered system request. Add
+  permission status and Settings actions in Account, handle the device location switch, and keep
+  manual stop selection available after cancellation/denial. The transit list no longer prompts
+  on entry; Find nearest stop is its explicit location action.
+- Add a local-test BB deadline reminder page with simultaneous 24/6/2/1-hour selections and
+  custom decimal-hour offsets. Enabling requires notification access and saved credentials;
+  permission alone does not turn reminders on. Schedule native alarms with optional precise
+  access, local notifications/deadline links, deduplication and reboot/settings restoration.
+- Refresh confirmed pending work while using Home and through an hourly network job. Preserve
+  known reminders on incomplete reads, cancel confirmed submitted work and changed deadlines,
+  and clear account-owned state on sign-out. Offline reminders use the latest local snapshot.
+- Add an Account appearance setting: follow system, light or dark, persisted before all entry
+  points. Adapt native cards, dialogs, timetable, booking states and system bars to night colors.
+- Keep bus direction labels readable in both checked states and on emphasized/neutral cards.
+  Make the stop chooser independent of location; explicitly locate the nearest stop with runtime
+  permission and a bounded fresh-position request, instead of reusing stale coordinates.
+- Retain manual stop/direction choices, show whether a stop is manual or nearest, and keep manual
+  selection available when permission is denied or no fix is available.
+- Scroll the service heading with its catalog, remove the fixed explanatory footer and let
+  service summaries grow with the font size. Keep the final row reachable above navigation.
+- Use a transparent outlined action on the emphasized home card and restore its neutral stroke
+  and ripple when the first-card choice changes.
+- Collapse an empty home timetable to its status line. Days with classes/exams retain the complete
+  compact grid and current-time marker; failed exam reads remain visible.
+
 ## 0.3.31 — 2026-11-22
+
+Release and APK download withdrawn on 2026-11-22 at the owner's request; source tag retained.
 
 - Move all layout entry points into Account. Remove the tall home heading and caption.
   Replace per-row move buttons, presets and the independent first-card selector with native drag

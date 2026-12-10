@@ -40,13 +40,16 @@ class TisApi(private val http: OkHttpClient) {
         currentSemesterUncached()
     }
 
-    private fun currentSemesterUncached(): Semester = withRelogin {
+    private fun currentSemesterUncached(): Semester = withRelogin { probeSemester() }
+
+    /** Sign-in owns its credential snapshot and retry; this probe must not start another login. */
+    internal fun probeSemester(): Semester {
         val body = postForm("/component/querydangqianxnxq", emptyMap())
         val json = parse(body) ?: throw ApiException("TIS returned a non-JSON semester", signInRequired = true)
         if (!json.has("XN") || !json.has("XQ")) {
             throw ApiException("TIS did not report the current semester", signInRequired = true)
         }
-        return@withRelogin Semester.from(json)
+        return Semester.from(json)
     }
 
     /**

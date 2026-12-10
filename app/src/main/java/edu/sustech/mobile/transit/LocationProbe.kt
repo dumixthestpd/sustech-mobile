@@ -5,7 +5,13 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.location.Location
 import android.location.LocationManager
+import android.os.CancellationSignal
+import android.os.SystemClock
 import androidx.core.content.ContextCompat
+import androidx.core.location.LocationManagerCompat
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.coroutines.resume
 
 /**
  * Where the phone is, from the platform's own location service.
@@ -29,12 +35,13 @@ object LocationProbe {
         ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED
     }
 
+    fun enabled(context: Context): Boolean = context.getSystemService(LocationManager::class.java)?.let {
+        LocationManagerCompat.isLocationEnabled(it)
+    } ?: false
+
     /**
-     * The freshest fix the platform already has, or null.
-     *
-     * `getLastKnownLocation` is the right call for a screen that opens and
-     * should be useful immediately: waiting for a live GPS fix would leave the
-     * list unranked for ten seconds, and the user is standing still.
+     * Only a recent fix can describe the rider's current nearest stop.
+     * Ignore old locations instead of silently pinning a previously visited stop.
      */
     fun lastKnown(context: Context): Location? {
         if (!granted(context)) return null
@@ -44,7 +51,44 @@ object LocationProbe {
                 .mapNotNull { provider ->
                     runCatching { manager.getLastKnownLocation(provider) }.getOrNull()
                 }
-                .maxByOrNull { it.time }
+                .filter { fresh(it) }
+                .maxByOrNull { it.elapsedRealtimeNanos }
         }.getOrNull()
+    }
+
+    fun fresh(location: Location): Boolean {
+        val age = SystemClock.elapsedRealtimeNanos() - location.elapsedRealtimeNanos
+        return age in 0..60_000_000_000L && location.latitude.isFinite() && location.longitude.isFinite()
+    }
+
+    /** Bounded platform location request; no Google services required. */
+    suspend fun current(context: Context): Location? {
+        if (!granted(context)) return null
+        val manager = context.getSystemService(LocationManager::class.java) ?: return null
+        val providers = runCatching { manager.getProviders(true).filter { it != LocationManager.PASSIVE_PROVIDER } }.getOrDefault(emptyList())
+        if (providers.isEmpty()) return null
+        return withTimeoutOrNull(10_000L) {
+            suspendCancellableCoroutine { continuation ->
+                val signals = providers.map { CancellationSignal() }
+                var remaining = providers.size
+                fun received(location: Location?) {
+                    if (!continuation.isActive) return
+                    remaining--
+                    if (location != null && fresh(location)) {
+                        continuation.resume(location)
+                        signals.forEach { it.cancel() }
+                    } else if (remaining == 0) continuation.resume(null)
+                }
+                continuation.invokeOnCancellation { signals.forEach { it.cancel() } }
+                providers.forEachIndexed { index, provider ->
+                    if (!continuation.isActive) return@forEachIndexed
+                    try {
+                        LocationManagerCompat.getCurrentLocation(manager, provider, signals[index], ContextCompat.getMainExecutor(context)) { received(it) }
+                    } catch (_: Exception) {
+                        ContextCompat.getMainExecutor(context).execute { received(null) }
+                    }
+                }
+            }
+        }
     }
 }
