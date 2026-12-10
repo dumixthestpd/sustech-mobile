@@ -9,25 +9,25 @@
         android:layout_height="wrap_content" android:layout_marginTop="4dp"
         android:textColor="@color/ink_muted" android:textSize="12sp" />
 
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+    <TextView android:id="@+id/widget_shortcut_slot_label_1" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="14dp" android:text="@string/widget_shortcut_slot_1"
         android:textColor="@color/ink_muted" android:textSize="12sp" />
     <Spinner android:id="@+id/widget_shortcut_select_1" android:layout_width="match_parent"
         android:layout_height="wrap_content" />
 
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+    <TextView android:id="@+id/widget_shortcut_slot_label_2" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="8dp" android:text="@string/widget_shortcut_slot_2"
         android:textColor="@color/ink_muted" android:textSize="12sp" />
     <Spinner android:id="@+id/widget_shortcut_select_2" android:layout_width="match_parent"
         android:layout_height="wrap_content" />
 
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+    <TextView android:id="@+id/widget_shortcut_slot_label_3" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="8dp" android:text="@string/widget_shortcut_slot_3"
         android:textColor="@color/ink_muted" android:textSize="12sp" />
     <Spinner android:id="@+id/widget_shortcut_select_3" android:layout_width="match_parent"
         android:layout_height="wrap_content" />
 
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+    <TextView android:id="@+id/widget_shortcut_slot_label_4" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="8dp" android:text="@string/widget_shortcut_slot_4"
         android:textColor="@color/ink_muted" android:textSize="12sp" />
     <Spinner android:id="@+id/widget_shortcut_select_4" android:layout_width="match_parent"

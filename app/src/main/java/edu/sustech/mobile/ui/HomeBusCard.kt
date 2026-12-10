@@ -1,5 +1,6 @@
 package edu.sustech.mobile.ui
 
+import android.location.Location
 import android.view.View
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
@@ -15,67 +16,114 @@ import edu.sustech.mobile.transit.LocationProbe
 import edu.sustech.mobile.transit.TransitText
 import edu.sustech.mobile.ui.transit.TransitSelection
 
-/** A summary over the existing bus contract; no invented nearest stop without a location. */
-class HomeBusCard(private val fragment: Fragment, private val root: View, private val onContent: () -> Unit = {}) {
+/** Manual stops remain usable without permission or a location fix. */
+class HomeBusCard(
+    private val fragment: Fragment,
+    private val root: View,
+    private val requestPermission: () -> Unit,
+    private val onContent: () -> Unit = {},
+) {
     private val context get() = root.context
     private var places = emptyList<BusApi.Landmark>()
     private var selected: BusApi.Landmark? = null
     private var direction = ""
     private var generation = 0
     private var loading = false
+    private var chooserLoading = false
     private var pinned = false
+    private var here: Location? = null
     private val place get() = root.findViewById<TextView>(R.id.home_bus_place)
     private val arrival get() = root.findViewById<TextView>(R.id.home_bus_arrival)
     private val source get() = root.findViewById<TextView>(R.id.home_bus_source)
+    private val mode get() = root.findViewById<TextView>(R.id.home_bus_selection)
 
     init {
-        root.findViewById<View>(R.id.home_bus_choose).setOnClickListener {
-            if (places.isEmpty()) refresh() else AlertDialog.Builder(context).setTitle(R.string.home_bus_choose)
-                .setItems((listOf(context.getString(R.string.widget_stop_auto)) + places.map { it.name }).toTypedArray()) { _, index ->
-                    if (index == 0) {
-                        HomePreferences.busSelection(context, "", ""); selected = null
-                        generation++; loading = false; refresh()
-                    } else choose(places[index - 1], "")
-                }.show()
-        }
+        root.findViewById<View>(R.id.home_bus_choose).setOnClickListener { showChooser() }
         root.findViewById<View>(R.id.home_bus_open).setOnClickListener {
             selected?.let { TransitSelection.landmark = it; TransitSelection.directionId = direction }
             fragment.startActivity(ServiceActivity.intent(context, Services.transit).putExtra("transit_buses", selected != null))
         }
     }
 
-    fun refresh() {
-        if (loading) return
+    private fun showChooser() {
+        if (places.isEmpty()) {
+            if (chooserLoading) return
+            chooserLoading = true
+            fragment.viewLifecycleOwner.runIo(block = { App.bus.landmarks() }, onOk = {
+                chooserLoading = false; places = it
+                if (it.isNotEmpty()) showChooser() else arrival.setText(R.string.transit_no_stops)
+            }, onErr = { chooserLoading = false; arrival.setText(R.string.transit_load_error) })
+            return
+        }
+        val location = LocationProbe.lastKnown(context) ?: here?.takeIf { LocationProbe.fresh(it) }
+        val sorted = if (location != null) places.sortedBy { it.nearestMetres(location.latitude, location.longitude) } else places
+        val names = listOf(context.getString(R.string.bus_locate_nearest)) + sorted.map { landmark ->
+            val metres = location?.let { landmark.nearestMetres(it.latitude, it.longitude) }
+            if (metres == null) landmark.name else "${landmark.name} (${TransitText.distance(context, metres)})"
+        }
+        val current = if (!pinned) 0 else sorted.indexOfFirst { it.name == selected?.name }.takeIf { it >= 0 }?.plus(1) ?: -1
+        AlertDialog.Builder(context).setTitle(R.string.home_bus_choose)
+            .setSingleChoiceItems(names.toTypedArray(), current) { dialog, index ->
+                dialog.dismiss()
+                if (index == 0) locate() else choose(sorted[index - 1], "", true)
+            }.setNegativeButton(R.string.action_cancel, null).show()
+    }
+
+    private fun locate() {
+        generation++; loading = false; pinned = false; selected = null; here = null
+        HomePreferences.busSelection(context, "", "")
+        place.text = ""; mode.setText(R.string.bus_nearest_stop); source.text = ""
+        root.findViewById<ChipGroup>(R.id.home_bus_directions).removeAllViews()
+        if (!LocationProbe.granted(context) || !LocationProbe.enabled(context)) {
+            arrival.setText(R.string.bus_location_permission)
+            requestPermission()
+        } else refresh(forceLocation = true)
+    }
+
+    fun locationPermissionResult() {
+        if (LocationProbe.granted(context)) refresh(forceLocation = true)
+        else arrival.setText(R.string.bus_location_permission)
+    }
+
+    fun refresh(forceLocation: Boolean = false) {
+        if (loading && !forceLocation) return
         loading = true
         val request = ++generation
-        arrival.setText(R.string.empty_loading); source.text = ""
+        val saved = HomePreferences.busSelection(context)
+        arrival.setText(if (forceLocation) R.string.bus_location_loading else R.string.empty_loading)
         fragment.viewLifecycleOwner.runIo(block = {
             val all = App.bus.landmarks()
-            val saved = HomePreferences.busSelection(context)
-            val here = LocationProbe.lastKnown(context)
-            val picked = all.firstOrNull { p -> p.berths.any { it.id == saved.first } }
-                ?: here?.let { all.minByOrNull { p -> p.nearestMetres(it.latitude, it.longitude) } }
-            Triple(all, picked, saved.second)
-        }, onOk = { (all, picked, savedDirection) ->
+            val manual = all.firstOrNull { p -> p.berths.any { it.id == saved.first } }
+            val location = if (manual != null) null else {
+                if (forceLocation) LocationProbe.current(context)
+                else LocationProbe.lastKnown(context) ?: here?.takeIf { LocationProbe.fresh(it) } ?: LocationProbe.current(context)
+            }
+            Triple(all, manual, location)
+        }, onOk = { (all, manual, location) ->
             if (request != generation) return@runIo
-            places = all
+            places = all; loading = false; here = location
+            val picked = manual ?: location?.let { fix ->
+                all.filter { p -> p.berths.any { it.latitude.isFinite() && it.longitude.isFinite() } }
+                    .minByOrNull { p -> p.nearestMetres(fix.latitude, fix.longitude) }
+            }
             if (picked == null) {
-                loading = false
-                place.text = ""; arrival.setText(R.string.home_bus_location_hint)
+                selected = null; place.text = ""; source.text = ""; mode.text = ""
+                arrival.setText(if (LocationProbe.granted(context)) R.string.bus_location_unavailable else R.string.home_bus_location_hint)
                 root.findViewById<ChipGroup>(R.id.home_bus_directions).removeAllViews()
-            } else choose(picked, savedDirection, savedStop = HomePreferences.busSelection(context).first.isNotBlank())
+            } else choose(picked, saved.second, manual != null)
         }, onErr = { if (request == generation) { loading = false; arrival.setText(R.string.transit_load_error) } })
     }
 
-    private fun choose(landmark: BusApi.Landmark, preferred: String, savedStop: Boolean = true) {
-        loading = true
-        pinned = savedStop
-        selected = landmark
+    private fun choose(landmark: BusApi.Landmark, preferred: String, savedStop: Boolean) {
+        loading = true; pinned = savedStop; selected = landmark
         direction = preferred.takeIf { key -> landmark.directions.any { it.directionId == key } }
             ?: landmark.directions.firstOrNull()?.directionId.orEmpty()
-        val stop = landmark.berths.firstOrNull()?.id.orEmpty()
-        HomePreferences.busSelection(context, if (pinned) stop else "", direction)
+        HomePreferences.busSelection(context, if (pinned) landmark.berths.firstOrNull()?.id.orEmpty() else "", direction)
         place.text = landmark.name
+        mode.text = if (pinned) context.getString(R.string.bus_manual_stop) else {
+            val distance = here?.let { TransitText.distance(context, landmark.nearestMetres(it.latitude, it.longitude)) }
+            listOfNotNull(context.getString(R.string.bus_nearest_stop), distance).joinToString(" · ")
+        }
         val group = root.findViewById<ChipGroup>(R.id.home_bus_directions)
         group.removeAllViews()
         landmark.directions.forEach { serve ->

@@ -10,7 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="@color/brand"
-        app:titleTextColor="@color/white" />
+        app:titleTextColor="@color/on_brand" app:navigationIconTint="@color/on_brand" />
 
     <TextView
         android:id="@+id/bb_page_of"

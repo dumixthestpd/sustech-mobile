@@ -9,6 +9,8 @@
    <TextView style="@style/FieldLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/home_layout_landing" />
    <Spinner android:id="@+id/home_landing" style="@style/PaperSelector" android:layout_width="match_parent" android:layout_height="48dp" />
    <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/home_emphasis" android:layout_width="match_parent" android:layout_height="48dp" android:text="@string/home_emphasize_first" />
+   <com.google.android.material.switchmaterial.SwitchMaterial android:id="@+id/home_show_submitted" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/home_show_submitted" />
+   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/home_show_submitted_hint" android:textSize="12sp" android:textColor="@color/ink_muted" />
   </LinearLayout>
   <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/home_drag_hint" android:textSize="12sp" android:textColor="@color/ink_muted" android:paddingVertical="8dp" />
   <androidx.recyclerview.widget.RecyclerView android:id="@+id/home_reorder_list" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:clipToPadding="false" android:paddingBottom="8dp" />

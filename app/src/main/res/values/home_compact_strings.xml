@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="home_schedule_window">Current period · %1$s</string>
+  <string name="home_schedule_next_period">Next · %1$s\n%2$s · %3$s</string>
+  <string name="home_schedule_finished">Today’s classes have ended</string>
+  <string name="home_schedule_more">%1$d events today · Full day in Courses</string>
+  <string name="home_deadline_days_hours">%1$d d %2$d h left</string>
+</resources>

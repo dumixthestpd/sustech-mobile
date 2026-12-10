@@ -6,6 +6,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Bundle
 import android.widget.RemoteViews
 import androidx.core.content.ContextCompat
 import edu.sustech.mobile.R
@@ -13,16 +14,24 @@ import edu.sustech.mobile.ui.ServiceActivity
 import edu.sustech.mobile.ui.ServicePortalActivity
 
 /** The configurable 2×2 quick-access widget (keeps its original component id for upgrades). */
-class CampusCardWidgetProvider : AppWidgetProvider() {
+open class CampusCardWidgetProvider : AppWidgetProvider() {
 
     override fun onUpdate(context: Context, manager: AppWidgetManager, widgetIds: IntArray) {
         widgetIds.forEach { updateWidget(context, it) }
+        InfoWidgetProvider.scheduleTicks(context)
     }
 
     override fun onDeleted(context: Context, appWidgetIds: IntArray) {
         appWidgetIds.forEach { QuickAccessWidgetPrefs.clear(context, it) }
         super.onDeleted(context, appWidgetIds)
+        InfoWidgetProvider.scheduleTicks(context)
     }
+
+    override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, id: Int, options: Bundle) {
+        updateWidget(context, id)
+    }
+
+    override fun onDisabled(context: Context) { InfoWidgetProvider.scheduleTicks(context); super.onDisabled(context) }
 
     companion object {
         private val TILE_IDS = intArrayOf(
@@ -40,19 +49,43 @@ class CampusCardWidgetProvider : AppWidgetProvider() {
 
         fun updateWidget(context: Context, widgetId: Int) {
             val manager = AppWidgetManager.getInstance(context)
-            val actions = QuickAccessWidgetPrefs.actions(context, widgetId)
-            val views = RemoteViews(context.packageName, R.layout.widget_ecard)
+            val variant = WidgetVariant.forId(context, widgetId) ?: return
+            if (variant.info) return
+            val (width, height) = WidgetVariant.bounds(context, widgetId, variant)
+            manager.updateAppWidget(widgetId, renderViews(context, widgetId, variant, width, height, QuickAccessWidgetPrefs.actions(context, widgetId)))
+        }
+
+        fun renderViews(context: Context, widgetId: Int, variant: WidgetVariant, width: Int, height: Int,
+            selected: List<QuickShortcut>): RemoteViews {
+            val single = variant == WidgetVariant.QUICK_SINGLE
+            val bar = WidgetLayoutPolicy.quickBar(width, height, single)
+            val actions = selected.take(variant.slots).mapIndexed { index, action ->
+                if (action == QuickShortcut.EMERGENCY && !edu.sustech.mobile.core.ExperimentalFeatures.enabled(context))
+                    QuickShortcut.defaults[index] else action
+            }
+            val views = RemoteViews(context.packageName, when {
+                single -> R.layout.widget_quick_single
+                bar -> R.layout.widget_quick_bar
+                else -> R.layout.widget_ecard
+            })
+            views.setTextViewTextSize(R.id.widget_config, android.util.TypedValue.COMPLEX_UNIT_DIP, when { single -> 12f; bar -> 18f; else -> 16f })
+            if (single && width < 65) {
+                fun dp(n: Int) = (n * context.resources.displayMetrics.density).toInt()
+                views.setViewPadding(TILE_IDS[0], dp(2), dp(2), dp(18), dp(2))
+            }
             val tint = ContextCompat.getColor(context, R.color.brand)
             actions.forEachIndexed { index, action ->
                 views.setImageViewResource(ICON_IDS[index], action.icon)
                 views.setInt(ICON_IDS[index], "setColorFilter", tint)
                 views.setTextViewText(LABEL_IDS[index], context.getString(action.label))
+                views.setViewVisibility(LABEL_IDS[index], if (single && height < 58 || height < 45) android.view.View.GONE else android.view.View.VISIBLE)
                 views.setContentDescription(TILE_IDS[index], context.getString(action.label))
                 views.setOnClickPendingIntent(
                     TILE_IDS[index], shortcutPendingIntent(context, widgetId, index, action),
                 )
             }
-            manager.updateAppWidget(widgetId, views)
+            WidgetVariant.configurationPendingIntent(context, widgetId)?.let { views.setOnClickPendingIntent(R.id.widget_config, it) }
+            return views
         }
 
         private fun shortcutPendingIntent(
@@ -71,6 +104,9 @@ class CampusCardWidgetProvider : AppWidgetProvider() {
         }
     }
 }
+
+class QuickBarWidgetProvider : CampusCardWidgetProvider()
+class QuickSingleWidgetProvider : CampusCardWidgetProvider()
 
 /** Destinations users can assign to the four shortcut tiles. */
 enum class QuickShortcut(
@@ -91,6 +127,7 @@ enum class QuickShortcut(
     BLACKBOARD("blackboard", R.string.shortcut_blackboard, R.drawable.ic_doc, "blackboard"),
     EXCHANGE("exchange", R.string.shortcut_exchange, R.drawable.ic_school, "exchange"),
     FACULTY("faculty", R.string.shortcut_faculty, R.drawable.ic_person, "faculty"),
+    EMERGENCY("emergency", R.string.service_emergency, R.drawable.ic_emergency, "emergency"),
     ;
 
     fun intent(context: Context): Intent = if (portalUrl != null) {

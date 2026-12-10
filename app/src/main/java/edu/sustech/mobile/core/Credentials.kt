@@ -40,10 +40,13 @@ object Credentials {
     fun save(sid: String, password: String) {
         val cleanSid = sid.trim()
         if (cleanSid.isEmpty() || password.isEmpty()) return
+        if (this.sid.isNotBlank() && this.sid != cleanSid)
+            edu.sustech.mobile.reminders.DeadlineReminderEngine.forgetAccount(appContext)
         prefs.edit().putString(KEY_SID, cleanSid).putString(KEY_PASSWORD, password).apply()
     }
 
     fun clear() {
+        edu.sustech.mobile.reminders.DeadlineReminderEngine.forgetAccount(appContext)
         prefs.edit().clear().apply()
     }
 }

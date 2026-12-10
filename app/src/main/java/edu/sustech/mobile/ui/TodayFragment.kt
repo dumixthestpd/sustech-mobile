@@ -24,12 +24,18 @@ import edu.sustech.mobile.tis.Semester
 import java.time.LocalDate
 import java.util.Calendar
 import edu.sustech.mobile.bb.BbApi
+import edu.sustech.mobile.bb.DeadlineEntry
+import edu.sustech.mobile.bb.DeadlineFeed
+import edu.sustech.mobile.bb.DeadlineDisplay
+import edu.sustech.mobile.ui.bb.BbAssessmentText
 import edu.sustech.mobile.service.Services
 import java.time.Instant
 import java.time.Duration
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import androidx.lifecycle.lifecycleScope
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.result.ActivityResultLauncher
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -47,21 +53,36 @@ import kotlinx.coroutines.launch
  */
 class TodayFragment : Fragment(R.layout.fragment_today), Refreshable {
     private var activeDeadline: BbApi.Deadline? = null
-    private var deadlineRows = emptyList<BbApi.Deadline>()
+    private var deadlineRows = emptyList<DeadlineEntry>()
+    private var activeEntry: DeadlineEntry? = null
+    private var selectedDeadlineKey: String? = null
+    private var deadlineComplete = true
+    private var loadingSubmitted = false
     private var deadlineIndex = 0
     private var deadlineUnknown = 0
     private var deadlineGeneration = 0
+    private var deadlineSelectionGeneration = 0
     private var cards = emptyMap<String, View>()
     private var busCard: HomeBusCard? = null
     private var applied: HomeLayout? = null
+    private var appliedExperimental: Boolean? = null
     private var busTicker: Job? = null
+    private lateinit var busLocationPermission: ActivityResultLauncher<Array<String>>
+
+    override fun onCreate(state: Bundle?) {
+        super.onCreate(state)
+        // MainActivity removes and reattaches its cached tabs. Register again for each lifecycle.
+        busLocationPermission = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+            busCard?.locationPermissionResult()
+        }
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         cards = mapOf("ddl" to R.id.today_card_ddl, "schedule" to R.id.today_card_schedule,
             "bus" to R.id.today_card_bus, "services" to R.id.today_card_services,
             "weather" to R.id.today_card_weather, "exams" to R.id.today_card_exams).mapValues { view.findViewById(it.value) }
-        busCard = HomeBusCard(this, cards.getValue("bus")) { styleCards() }
+        busCard = HomeBusCard(this, cards.getValue("bus"), { PermissionPrompts.location(this, busLocationPermission) { busCard?.locationPermissionResult() } }) { styleCards() }
         view.findViewById<AssignmentPagerCard>(R.id.today_card_ddl).onPage = { step -> moveDeadline(step) }
         view.findViewById<View>(R.id.today_deadline_prev).setOnClickListener { moveDeadline(-1) }
         view.findViewById<View>(R.id.today_deadline_next).setOnClickListener { moveDeadline(1) }
@@ -78,6 +99,12 @@ class TodayFragment : Fragment(R.layout.fragment_today), Refreshable {
         view.findViewById<View>(R.id.today_deadline_open).setOnClickListener {
             val intent = ServiceActivity.intent(requireContext(), Services.blackboard)
             val deadline = activeDeadline
+            val entry = activeEntry
+            if (entry?.submitted == true && deadline?.contentId.isNullOrBlank() && entry.assessment != null) {
+                androidx.appcompat.app.AlertDialog.Builder(requireContext()).setTitle(entry.deadline.title)
+                    .setMessage(BbAssessmentText.detail(requireContext(), entry.assessment)).setPositiveButton(android.R.string.ok, null).show()
+                return@setOnClickListener
+            }
             if (deadline != null && deadline.courseId.isNotBlank()) {
                 intent.putExtra("bb_course", deadline.courseId).putExtra("bb_content", deadline.contentId)
                     .putExtra("bb_course_name", deadline.courseName)
@@ -112,7 +139,7 @@ class TodayFragment : Fragment(R.layout.fragment_today), Refreshable {
     }
 
     override fun refresh() {
-        Cache.invalidate("bb.pending"); Cache.invalidate("bb.assessment."); Cache.invalidate("bb.deadlines"); load()
+        Cache.invalidate("bb.pending"); Cache.invalidate("bb.assessment."); Cache.invalidate("bb.deadlines"); Cache.invalidate("bb.deadlineFeed."); load()
         (childFragmentManager.findFragmentById(R.id.today_schedule_preview) as? Refreshable)?.refresh()
         view?.let { loadDeadline(it) }
         if ("bus" in HomePreferences.read(requireContext()).visible) busCard?.refresh()
@@ -121,8 +148,10 @@ class TodayFragment : Fragment(R.layout.fragment_today), Refreshable {
     private fun applyHomeLayout() {
         val root = view ?: return
         val layout = HomePreferences.read(requireContext())
-        if (layout == applied) return
+        val experimental = edu.sustech.mobile.core.ExperimentalFeatures.enabled(requireContext())
+        if (layout == applied && experimental == appliedExperimental) return
         applied = layout
+        appliedExperimental = experimental
         val column = root.findViewById<LinearLayout>(R.id.today_cards)
         cards.values.forEach { column.removeView(it) }
         (layout.displayed() + layout.order).distinct().forEach { id ->
@@ -147,7 +176,7 @@ class TodayFragment : Fragment(R.layout.fragment_today), Refreshable {
     private fun buildShortcuts(grid: GridLayout) {
         fun dp(n: Int) = (n * resources.displayMetrics.density).toInt()
         grid.removeAllViews()
-        val modules = HomePreferences.read(requireContext()).services.mapNotNull { Services.byId(it) }
+        val modules = HomePreferences.read(requireContext()).services.mapNotNull { Services.byId(it) }.filter { edu.sustech.mobile.core.ExperimentalFeatures.allows(requireContext(), it.id) }
         view?.findViewById<View>(R.id.today_shortcuts_empty)?.visibility = if (modules.isEmpty()) View.VISIBLE else View.GONE
         modules.forEachIndexed { index, module ->
             val tile = LinearLayout(requireContext()).apply {
@@ -171,39 +200,89 @@ class TodayFragment : Fragment(R.layout.fragment_today), Refreshable {
 
     private fun loadDeadline(view: View) {
         val request = ++deadlineGeneration
-        activeDeadline = null
-        val title = view.findViewById<TextView>(R.id.today_deadline_name)
-        val clock = view.findViewById<TextView>(R.id.today_deadline_clock)
-        val meta = view.findViewById<TextView>(R.id.today_deadline_meta)
-        clock.setText(R.string.ui_recent_deadline)
-        meta.text = ""
-        title.setText(R.string.empty_loading)
+        val selectionAtRequest = selectedDeadlineKey
+        val selectionGeneration = deadlineSelectionGeneration
+        val showSubmitted = HomePreferences.read(requireContext()).showSubmittedDeadlines
+        activeDeadline = null; activeEntry = null; loadingSubmitted = false
+        view.findViewById<TextView>(R.id.today_deadline_filter).setText(if (showSubmitted) R.string.home_deadlines_all_mode else R.string.home_deadlines_pending_mode)
+        view.findViewById<TextView>(R.id.today_deadline_clock).setText(R.string.empty_loading)
+        view.findViewById<TextView>(R.id.today_deadline_name).setText(R.string.empty_loading)
+        view.findViewById<TextView>(R.id.today_deadline_meta).text = ""
+        view.findViewById<View>(R.id.today_deadline_due_hint).visibility = View.GONE
+        view.findViewById<View>(R.id.today_deadline_feedback).visibility = View.GONE
+        view.findViewById<View>(R.id.today_deadline_open).isEnabled = false
+        val reminderOwner = edu.sustech.mobile.reminders.DeadlineReminderEngine.ownerToken()
         viewLifecycleOwner.runIo(block = { App.bb.pendingDeadlines() }, onOk = { result ->
             if (request != deadlineGeneration) return@runIo
-            deadlineRows = result.items; deadlineUnknown = result.unknown
-            deadlineIndex = deadlineIndex.coerceIn(0, (deadlineRows.size-1).coerceAtLeast(0)); renderDeadline()
-        }, onErr = { if (request == deadlineGeneration) { clock.setText(R.string.ui_recent_deadline); title.setText(R.string.ui_deadline_unavailable); meta.text = "" } })
+            edu.sustech.mobile.reminders.DeadlineReminderEngine.update(requireContext(), result.items, reminderOwner, result.complete)
+            loadingSubmitted = showSubmitted
+            acceptDeadlines(DeadlineFeed(DeadlineDisplay.select(result.items,emptyList(),false,Instant.now()),result.complete))
+            if (showSubmitted) viewLifecycleOwner.runIo(block = { App.bb.deadlineFeed(true) }, onOk = { feed ->
+                if (request == deadlineGeneration) { loadingSubmitted = false; acceptDeadlines(feed, if (selectionGeneration == deadlineSelectionGeneration) selectionAtRequest else selectedDeadlineKey) }
+            }, onErr = { if (request == deadlineGeneration) { loadingSubmitted=false;deadlineComplete=false;renderDeadline() } })
+        }, onErr = { if (request == deadlineGeneration) {
+            deadlineRows=emptyList();deadlineComplete=false;loadingSubmitted=false;renderDeadline()
+        } })
+    }
+
+    private fun acceptDeadlines(feed: DeadlineFeed, preferredKey: String? = selectedDeadlineKey) {
+        deadlineRows=feed.items;deadlineComplete=feed.complete
+        deadlineIndex=deadlineRows.indexOfFirst { it.key==preferredKey }.takeIf { it>=0 } ?: 0
+        renderDeadline()
     }
 
     private fun moveDeadline(step: Int) {
-        if (deadlineRows.isNotEmpty()) { deadlineIndex = (deadlineIndex + step + deadlineRows.size) % deadlineRows.size; renderDeadline() }
+        if (deadlineRows.isNotEmpty()) { deadlineSelectionGeneration++; deadlineIndex = (deadlineIndex + step + deadlineRows.size) % deadlineRows.size; renderDeadline() }
     }
 
     private fun renderDeadline() {
         val root = view ?: return
-        val next = deadlineRows.getOrNull(deadlineIndex); activeDeadline = next
-        root.findViewById<TextView>(R.id.today_deadline_name).text = next?.title ?: getString(R.string.bb_pending_empty)
-        root.findViewById<TextView>(R.id.today_deadline_meta).text = listOfNotNull(next?.courseName, next?.due,
-            if (deadlineUnknown > 0) getString(R.string.bb_pending_unknown, deadlineUnknown) else null).filter { it.isNotBlank() }.joinToString("\n")
-        val seconds = next?.at?.let { Duration.between(Instant.now(), it).seconds.coerceAtLeast(0) }
-        root.findViewById<TextView>(R.id.today_deadline_clock).text = when {
-            seconds == null -> getString(R.string.ui_recent_deadline)
-            seconds >= 172800 -> getString(R.string.ui_days_left, seconds / 86400)
-            seconds >= 3600 -> getString(R.string.ui_hours_left, seconds / 3600)
-            else -> getString(R.string.ui_minutes_left, (seconds + 59) / 60)
+        val entry = deadlineRows.getOrNull(deadlineIndex);activeEntry=entry
+        val next = entry?.deadline;activeDeadline=next;selectedDeadlineKey=entry?.key
+        val showSubmitted=HomePreferences.read(requireContext()).showSubmittedDeadlines
+        root.findViewById<TextView>(R.id.today_deadline_name).text=next?.title ?: getString(when {
+            loadingSubmitted -> R.string.home_deadline_loading_submitted
+            !deadlineComplete -> R.string.ui_deadline_unavailable
+            showSubmitted -> R.string.home_deadline_empty_all
+            else -> R.string.bb_pending_empty
+        })
+        root.findViewById<TextView>(R.id.today_deadline_clock).apply {
+            visibility=if(entry==null)View.GONE else View.VISIBLE
+            setText(when { entry?.graded==true -> R.string.home_deadline_graded;entry?.submitted==true -> R.string.home_deadline_submitted;else -> R.string.home_deadline_pending })
+            textSize=if(entry?.submitted==true)12f else 26f
+            if(entry!=null && !entry.submitted)next?.at?.let { due ->
+                val remaining=Duration.between(Instant.now(),due).seconds
+                text=when { remaining<=0 -> getString(R.string.home_deadline_past)
+                    remaining>=86400 -> getString(R.string.home_deadline_days_hours,remaining/86400,(remaining%86400)/3600)
+                    remaining>=3600 -> getString(R.string.ui_hours_left,remaining/3600)
+                    else -> getString(R.string.ui_minutes_left,(remaining+59)/60) }
+            }
         }
-        root.findViewById<TextView>(R.id.today_deadline_page).text = if (deadlineRows.isEmpty()) "" else getString(R.string.home_assignment_page, deadlineIndex+1, deadlineRows.size)
-        listOf(R.id.today_deadline_prev, R.id.today_deadline_next).forEach { root.findViewById<View>(it).isEnabled = deadlineRows.size > 1 }
+        root.findViewById<TextView>(R.id.today_deadline_meta).text=listOfNotNull(next?.courseName,
+            next?.due?.takeIf{entry?.submitted==true && it.isNotBlank()}?.let { getString(R.string.home_deadline_at,it) },
+            entry?.takeIf { it.submitted }?.assessment?.let { BbAssessmentText.summary(requireContext(),it) }
+        ).joinToString("\n")
+        root.findViewById<TextView>(R.id.today_deadline_due_hint).apply {
+            visibility=if(entry!=null && !entry.submitted && !next?.due.isNullOrBlank())View.VISIBLE else View.GONE
+            text=next?.due?.takeIf { it.isNotBlank() }?.let { getString(R.string.home_deadline_at,it) }.orEmpty()
+            textSize=14f
+        }
+        root.findViewById<TextView>(R.id.today_deadline_feedback).apply {
+            val feedback=entry?.assessment?.attempts?.lastOrNull { it.status in setOf("Completed","NeedsGrading","NeedsGradingAgain") }
+                ?.feedback?.let(BbAssessmentText::plain).orEmpty()
+            text=if(feedback.isBlank()) "" else getString(R.string.bb_teacher_feedback)+"\n"+feedback
+            visibility=if(entry?.submitted==true && feedback.isNotBlank())View.VISIBLE else View.GONE
+        }
+        root.findViewById<TextView>(R.id.today_deadline_notice).apply {
+            text=when { loadingSubmitted -> getString(R.string.home_deadline_loading_submitted);!deadlineComplete -> getString(R.string.home_deadline_partial);else -> "" }
+            visibility=if(text.isBlank())View.GONE else View.VISIBLE
+        }
+        root.findViewById<TextView>(R.id.today_deadline_open).apply {
+            setText(when { entry==null -> R.string.ui_open_deadlines;entry.submitted -> R.string.home_deadline_view_grade;else -> R.string.home_deadline_view })
+            isEnabled=!loadingSubmitted || entry!=null
+        }
+        root.findViewById<TextView>(R.id.today_deadline_page).text=if(deadlineRows.isEmpty())"" else getString(R.string.home_assignment_page,deadlineIndex+1,deadlineRows.size)
+        listOf(R.id.today_deadline_prev,R.id.today_deadline_next).forEach { root.findViewById<View>(it).isEnabled=deadlineRows.size>1 }
     }
 
     private fun load() {

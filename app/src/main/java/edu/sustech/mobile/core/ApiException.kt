@@ -21,7 +21,11 @@ open class ApiException(
     val signInRequired: Boolean = false,
     val refused: Boolean = false,
     val httpStatus: Int? = null,
+    val signInIssue: SignInIssue? = null,
 ) : Exception(message)
+
+/** Only explicit rejection establishes bad credentials. */
+enum class SignInIssue { CREDENTIALS, INTERACTIVE, THROTTLED, INCOMPLETE }
 
 /**
  * What a service's status line should say when its probe fails.

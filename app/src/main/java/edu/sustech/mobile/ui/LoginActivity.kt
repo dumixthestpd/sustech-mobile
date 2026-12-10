@@ -31,16 +31,30 @@ import edu.sustech.mobile.sso.Session
  */
 class LoginActivity : AppCompatActivity() {
 
+    override fun onResume() {
+        super.onResume()
+        findViewById<View>(R.id.login_emergency).visibility =
+            if (edu.sustech.mobile.core.ExperimentalFeatures.enabled(this)) View.VISIBLE else View.GONE
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         App.init(applicationContext)
         setContentView(R.layout.activity_login)
+        findViewById<View>(R.id.login_emergency).visibility = if (edu.sustech.mobile.core.ExperimentalFeatures.enabled(this)) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.login_emergency).setOnClickListener {
+            startActivity(ServiceActivity.intent(this, edu.sustech.mobile.service.Services.emergency))
+        }
 
         val inputSid = findViewById<TextInputEditText>(R.id.input_username)
         val inputPassword = findViewById<TextInputEditText>(R.id.input_password)
         val progress = findViewById<ProgressBar>(R.id.login_progress)
         val button = findViewById<MaterialButton>(R.id.btn_login)
         val status = findViewById<TextView>(R.id.login_status)
+        val schoolSignIn = findViewById<MaterialButton>(R.id.login_school_sign_in)
+        schoolSignIn.setOnClickListener {
+            startActivity(ServicePortalActivity.intent(this, "https://cas.sustech.edu.cn/cas/login"))
+        }
 
         inputSid.setText(Credentials.sid)
 
@@ -58,8 +72,7 @@ class LoginActivity : AppCompatActivity() {
         // No account needed to look around: the catalog, the campus weather and
         // the service screens (which say what they need) all work without one.
         findViewById<MaterialButton>(R.id.btn_skip).setOnClickListener {
-            startActivity(Intent(this, MainActivity::class.java))
-            finish()
+            openMain()
         }
 
         status.text = AppConfig.lastSignInNote
@@ -75,6 +88,7 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun signIn(progress: ProgressBar, button: MaterialButton, status: TextView) {
+        val schoolSignIn = findViewById<MaterialButton>(R.id.login_school_sign_in)
         progress.visibility = View.VISIBLE
         button.isEnabled = false
         runIo(
@@ -83,8 +97,8 @@ class LoginActivity : AppCompatActivity() {
                 progress.visibility = View.GONE
                 button.isEnabled = true
                 // Show (and remember) the reason, not just the verdict.
-                status.text = report.detail
-                AppConfig.lastSignInNote = report.detail
+                LoginFeedback.show(report, status, schoolSignIn)
+                AppConfig.lastSignInNote = report.userMessage(this)
                 if (report.detail.isNotEmpty()) Log.w(TAG, "sign-in: $report.detail")
                 when (report.access) {
                     Session.Access.ACCEPTED -> openMain()
@@ -97,6 +111,7 @@ class LoginActivity : AppCompatActivity() {
                     // network fact, not a credential fact: let the user in and
                     // say what happened.
                     Session.Access.UNREACHABLE -> {
+                        if (report.issue != null) return@runIo
                         Toast.makeText(this, R.string.login_unreachable, Toast.LENGTH_LONG).show()
                         openMain()
                     }
@@ -111,7 +126,8 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun openMain() {
-        startActivity(Intent(this, MainActivity::class.java))
+        val destination = LauncherShortcuts.resolve(intent.getStringExtra(LauncherShortcuts.EXTRA_DESTINATION))
+        startActivity(destination?.target(this) ?: Intent(this, MainActivity::class.java))
         finish()
     }
 

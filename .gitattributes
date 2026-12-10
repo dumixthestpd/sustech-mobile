@@ -14,3 +14,6 @@ gradlew.bat text eol=crlf
 *.png binary
 *.jks binary
 *.keystore binary
+
+# Match the canonical Survival bundle exactly, including metadata/attribution bytes.
+app/src/main/assets/emergency/* -text

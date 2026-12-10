@@ -6,6 +6,7 @@
    <Button android:id="@+id/home_bus_choose" style="@style/Widget.MaterialComponents.Button.TextButton" android:layout_width="wrap_content" android:layout_height="48dp" android:text="@string/home_bus_choose" />
   </LinearLayout>
   <TextView android:id="@+id/home_bus_place" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="20sp" android:textColor="@color/ink" />
+  <TextView android:id="@+id/home_bus_selection" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="11sp" android:textColor="@color/ink_muted" />
   <com.google.android.material.chip.ChipGroup android:id="@+id/home_bus_directions" android:layout_width="match_parent" android:layout_height="wrap_content" />
   <TextView android:id="@+id/home_bus_arrival" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="@string/home_bus_location_hint" android:textSize="16sp" android:textColor="@color/brand" />
   <TextView android:id="@+id/home_bus_source" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textSize="11sp" android:textColor="@color/ink_muted" />

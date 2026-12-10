@@ -1,0 +1,898 @@
+{
+  "schema": 1,
+  "checked_on": "2026-11-29",
+  "source": {
+    "title": "SUSTech CRA campus facilities",
+    "urls": [
+      "https://bus.sustcra.com/geojson/sustech_bldg.json",
+      "https://bus.sustcra.com/geojson/sustech_gate.json",
+      "https://buseta.sustcra.com/stops"
+    ],
+    "kind": "community"
+  },
+  "places": [
+    {
+      "id": "building:台州楼",
+      "name": "台州楼",
+      "nameEn": "Taizhou Hall",
+      "kind": "building",
+      "lat": 22.59765486387274,
+      "lng": 113.9907631537436,
+      "routes": []
+    },
+    {
+      "id": "building:生物楼",
+      "name": "生物楼",
+      "nameEn": "Biology Bldg",
+      "kind": "building",
+      "lat": 22.59820964385288,
+      "lng": 113.9908425567642,
+      "routes": []
+    },
+    {
+      "id": "building:第二科研楼",
+      "name": "第二科研楼",
+      "nameEn": "Research Building 2",
+      "kind": "building",
+      "lat": 22.59875275615553,
+      "lng": 113.9910641569347,
+      "routes": []
+    },
+    {
+      "id": "building:第一科研楼",
+      "name": "第一科研楼",
+      "nameEn": "Research Building 1",
+      "kind": "building",
+      "lat": 22.59932174085947,
+      "lng": 113.9915748907359,
+      "routes": []
+    },
+    {
+      "id": "building:琳恩图书馆",
+      "name": "琳恩图书馆",
+      "nameEn": "LYNN Lib",
+      "kind": "building",
+      "lat": 22.59797885174465,
+      "lng": 113.9933731088948,
+      "routes": []
+    },
+    {
+      "id": "building:行政楼",
+      "name": "行政楼",
+      "nameEn": "Administration Bldg.",
+      "kind": "building",
+      "lat": 22.59730826604403,
+      "lng": 113.9931525947498,
+      "routes": []
+    },
+    {
+      "id": "building:理学院",
+      "name": "理学院",
+      "nameEn": "College of Science",
+      "kind": "building",
+      "lat": 22.59687557282208,
+      "lng": 113.994122602933,
+      "routes": []
+    },
+    {
+      "id": "building:商学院",
+      "name": "商学院",
+      "nameEn": "College of Business",
+      "kind": "building",
+      "lat": 22.59855813834066,
+      "lng": 113.9956660326321,
+      "routes": []
+    },
+    {
+      "id": "building:人文社科学院",
+      "name": "人文社科学院",
+      "nameEn": "School of Humanities and Social Sciences",
+      "kind": "building",
+      "lat": 22.6004629960415,
+      "lng": 113.9969043006462,
+      "routes": []
+    },
+    {
+      "id": "building:行政楼2 Administration Bldg 2",
+      "name": "行政楼2 Administration Bldg 2",
+      "nameEn": "",
+      "kind": "building",
+      "lat": 22.60131854499912,
+      "lng": 113.9965436196498,
+      "routes": []
+    },
+    {
+      "id": "building:一丹图书馆",
+      "name": "一丹图书馆",
+      "nameEn": "Yidan Library",
+      "kind": "building",
+      "lat": 22.60036695712506,
+      "lng": 113.9931979856845,
+      "routes": []
+    },
+    {
+      "id": "building:南科大中心",
+      "name": "南科大中心",
+      "nameEn": "SUSTech Center",
+      "kind": "building",
+      "lat": 22.59998770717294,
+      "lng": 113.9923345196037,
+      "routes": []
+    },
+    {
+      "id": "building:食堂",
+      "name": "食堂",
+      "nameEn": "Cateen",
+      "kind": "building",
+      "lat": 22.59966968372195,
+      "lng": 113.9927883819649,
+      "routes": []
+    },
+    {
+      "id": "building:风雨操场",
+      "name": "风雨操场",
+      "nameEn": "Playground",
+      "kind": "building",
+      "lat": 22.60185680880889,
+      "lng": 113.994816978185,
+      "routes": []
+    },
+    {
+      "id": "building:第一教学楼",
+      "name": "第一教学楼",
+      "nameEn": "Lecture Hall 1",
+      "kind": "building",
+      "lat": 22.5988846578466,
+      "lng": 113.9922702841826,
+      "routes": []
+    },
+    {
+      "id": "building:第二教学楼",
+      "name": "第二教学楼",
+      "nameEn": "Lecture Hall 2",
+      "kind": "building",
+      "lat": 22.59755416724839,
+      "lng": 113.9918579476737,
+      "routes": []
+    },
+    {
+      "id": "building:第三教学楼",
+      "name": "第三教学楼",
+      "nameEn": "Lecture Hall 3",
+      "kind": "building",
+      "lat": 22.59899611118461,
+      "lng": 113.9949015660505,
+      "routes": []
+    },
+    {
+      "id": "building:荔园1栋",
+      "name": "荔园1栋",
+      "nameEn": "Lychee Hill 1",
+      "kind": "building",
+      "lat": 22.60700091013526,
+      "lng": 113.9950113421513,
+      "routes": []
+    },
+    {
+      "id": "building:荔园2栋",
+      "name": "荔园2栋",
+      "nameEn": "Lychee Hill 2",
+      "kind": "building",
+      "lat": 22.60730764195983,
+      "lng": 113.9950636225548,
+      "routes": []
+    },
+    {
+      "id": "building:荔园3栋",
+      "name": "荔园3栋",
+      "nameEn": "Lychee Hill 3",
+      "kind": "building",
+      "lat": 22.60762328091417,
+      "lng": 113.9951584942216,
+      "routes": []
+    },
+    {
+      "id": "building:荔园4栋",
+      "name": "荔园4栋",
+      "nameEn": "Lychee Hill 4",
+      "kind": "building",
+      "lat": 22.60731224355823,
+      "lng": 113.9945415511727,
+      "routes": []
+    },
+    {
+      "id": "building:荔园6栋",
+      "name": "荔园6栋",
+      "nameEn": "Lychee Hill 6",
+      "kind": "building",
+      "lat": 22.60771970512268,
+      "lng": 113.9945731132471,
+      "routes": []
+    },
+    {
+      "id": "building:荔园7栋",
+      "name": "荔园7栋",
+      "nameEn": "Lychee Hill 7",
+      "kind": "building",
+      "lat": 22.60815940114856,
+      "lng": 113.9945899115783,
+      "routes": []
+    },
+    {
+      "id": "building:荔园8栋",
+      "name": "荔园8栋",
+      "nameEn": "Lychee Hill 8",
+      "kind": "building",
+      "lat": 22.60832151568041,
+      "lng": 113.9949128536457,
+      "routes": []
+    },
+    {
+      "id": "building:荔园9栋",
+      "name": "荔园9栋",
+      "nameEn": "Lychee Hill 9",
+      "kind": "building",
+      "lat": 22.60803107161255,
+      "lng": 113.9951178755016,
+      "routes": []
+    },
+    {
+      "id": "building:创园1栋",
+      "name": "创园1栋",
+      "nameEn": "ChuangYuan 1",
+      "kind": "building",
+      "lat": 22.60645615496597,
+      "lng": 113.9974300807139,
+      "routes": []
+    },
+    {
+      "id": "building:创园2栋",
+      "name": "创园2栋",
+      "nameEn": "ChuangYuan 2",
+      "kind": "building",
+      "lat": 22.60629682009857,
+      "lng": 113.9973344142933,
+      "routes": []
+    },
+    {
+      "id": "building:创园4栋",
+      "name": "创园4栋",
+      "nameEn": "ChuangYuan 4",
+      "kind": "building",
+      "lat": 22.60644601606944,
+      "lng": 113.9968632570269,
+      "routes": []
+    },
+    {
+      "id": "building:创园5栋",
+      "name": "创园5栋",
+      "nameEn": "ChuangYuan 5",
+      "kind": "building",
+      "lat": 22.60729882670885,
+      "lng": 113.9963998056258,
+      "routes": []
+    },
+    {
+      "id": "building:创园6栋",
+      "name": "创园6栋",
+      "nameEn": "ChuangYuan 6",
+      "kind": "building",
+      "lat": 22.60701162881869,
+      "lng": 113.9963385227664,
+      "routes": []
+    },
+    {
+      "id": "building:创园7栋",
+      "name": "创园7栋",
+      "nameEn": "ChuangYuan 7",
+      "kind": "building",
+      "lat": 22.60671501752677,
+      "lng": 113.9962267952793,
+      "routes": []
+    },
+    {
+      "id": "building:创园8栋",
+      "name": "创园8栋",
+      "nameEn": "ChuangYuan 8",
+      "kind": "building",
+      "lat": 22.60745060405609,
+      "lng": 113.9957634599221,
+      "routes": []
+    },
+    {
+      "id": "building:创园9栋",
+      "name": "创园9栋",
+      "nameEn": "ChuangYuan 9",
+      "kind": "building",
+      "lat": 22.60715452726275,
+      "lng": 113.9956686449012,
+      "routes": []
+    },
+    {
+      "id": "building:创园10栋",
+      "name": "创园10栋",
+      "nameEn": "ChuangYuan 10",
+      "kind": "building",
+      "lat": 22.60686719416151,
+      "lng": 113.9956031349589,
+      "routes": []
+    },
+    {
+      "id": "building:慧园1栋",
+      "name": "慧园1栋",
+      "nameEn": "HuiYuan 1",
+      "kind": "building",
+      "lat": 22.60697534450349,
+      "lng": 113.9985240265514,
+      "routes": []
+    },
+    {
+      "id": "building:慧园2栋",
+      "name": "慧园2栋",
+      "nameEn": "HuiYuan 2",
+      "kind": "building",
+      "lat": 22.60783775980513,
+      "lng": 113.9986105034714,
+      "routes": []
+    },
+    {
+      "id": "building:慧园3栋",
+      "name": "慧园3栋",
+      "nameEn": "HuiYuan 3",
+      "kind": "building",
+      "lat": 22.60699275821627,
+      "lng": 113.9982101484446,
+      "routes": []
+    },
+    {
+      "id": "building:慧园4栋",
+      "name": "慧园4栋",
+      "nameEn": "HuiYuan 4",
+      "kind": "building",
+      "lat": 22.60767940283904,
+      "lng": 113.9982989211118,
+      "routes": []
+    },
+    {
+      "id": "building:慧园5栋",
+      "name": "慧园5栋",
+      "nameEn": "HuiYuan 5",
+      "kind": "building",
+      "lat": 22.60702201431165,
+      "lng": 113.9979000630204,
+      "routes": []
+    },
+    {
+      "id": "building:慧园6栋",
+      "name": "慧园6栋",
+      "nameEn": "HuiYuan 6",
+      "kind": "building",
+      "lat": 22.60766155499116,
+      "lng": 113.9979821184581,
+      "routes": []
+    },
+    {
+      "id": "building:慧园7栋",
+      "name": "慧园7栋",
+      "nameEn": "HuiYuan 7",
+      "kind": "building",
+      "lat": 22.60636293907001,
+      "lng": 113.9979414860913,
+      "routes": []
+    },
+    {
+      "id": "building:欣园1栋",
+      "name": "欣园1栋",
+      "nameEn": "Joy Highland 1",
+      "kind": "building",
+      "lat": 22.61091646294405,
+      "lng": 113.9975874687464,
+      "routes": []
+    },
+    {
+      "id": "building:欣园2栋",
+      "name": "欣园2栋",
+      "nameEn": "Joy Highland 2",
+      "kind": "building",
+      "lat": 22.61112280100105,
+      "lng": 113.9973705751732,
+      "routes": []
+    },
+    {
+      "id": "building:欣园3栋",
+      "name": "欣园3栋",
+      "nameEn": "Joy Highland 3",
+      "kind": "building",
+      "lat": 22.61133731708208,
+      "lng": 113.9971450848699,
+      "routes": []
+    },
+    {
+      "id": "building:欣园4栋",
+      "name": "欣园4栋",
+      "nameEn": "Joy Highland 4",
+      "kind": "building",
+      "lat": 22.61151333399933,
+      "lng": 113.9969120450964,
+      "routes": []
+    },
+    {
+      "id": "building:欣园5栋",
+      "name": "欣园5栋",
+      "nameEn": "Joy Highland 5",
+      "kind": "building",
+      "lat": 22.61077469869861,
+      "lng": 113.9969860541597,
+      "routes": []
+    },
+    {
+      "id": "building:网球场",
+      "name": "网球场",
+      "nameEn": "",
+      "kind": "building",
+      "lat": 22.60905973757128,
+      "lng": 113.998763139297,
+      "routes": []
+    },
+    {
+      "id": "building:篮球场",
+      "name": "篮球场",
+      "nameEn": "",
+      "kind": "building",
+      "lat": 22.60736451833002,
+      "lng": 113.9993135696368,
+      "routes": []
+    },
+    {
+      "id": "building:教师公寓1栋",
+      "name": "教师公寓1栋",
+      "nameEn": "Faculty Apartment 1",
+      "kind": "building",
+      "lat": 22.60291952355365,
+      "lng": 113.997065373439,
+      "routes": []
+    },
+    {
+      "id": "building:教师公寓2栋",
+      "name": "教师公寓2栋",
+      "nameEn": "Faculty Apartment 2",
+      "kind": "building",
+      "lat": 22.60313589497749,
+      "lng": 113.9976508912237,
+      "routes": []
+    },
+    {
+      "id": "building:教师公寓3栋",
+      "name": "教师公寓3栋",
+      "nameEn": "Faculty Apartment 3",
+      "kind": "building",
+      "lat": 22.60249947987196,
+      "lng": 113.9972184049903,
+      "routes": []
+    },
+    {
+      "id": "building:教师公寓4栋",
+      "name": "教师公寓4栋",
+      "nameEn": "Faculty Apartment 4",
+      "kind": "building",
+      "lat": 22.60269478730844,
+      "lng": 113.99770184724,
+      "routes": []
+    },
+    {
+      "id": "building:教师公寓5栋",
+      "name": "教师公寓5栋",
+      "nameEn": "Faculty Apartment 5",
+      "kind": "building",
+      "lat": 22.60205395553942,
+      "lng": 113.9972808439828,
+      "routes": []
+    },
+    {
+      "id": "building:教师公寓6栋",
+      "name": "教师公寓6栋",
+      "nameEn": "Faculty Apartment 6",
+      "kind": "building",
+      "lat": 22.60221440188855,
+      "lng": 113.9979024750906,
+      "routes": []
+    },
+    {
+      "id": "building:专家公寓",
+      "name": "专家公寓",
+      "nameEn": "Guest House 1",
+      "kind": "building",
+      "lat": 22.60163313339219,
+      "lng": 113.9974939333906,
+      "routes": []
+    },
+    {
+      "id": "building:宿舍1栋",
+      "name": "宿舍1栋",
+      "nameEn": "Dorm Block 1",
+      "kind": "building",
+      "lat": 22.60204436704687,
+      "lng": 113.9935577078307,
+      "routes": []
+    },
+    {
+      "id": "building:宿舍2栋",
+      "name": "宿舍2栋",
+      "nameEn": "Dorm Block 2",
+      "kind": "building",
+      "lat": 22.60256709207901,
+      "lng": 113.9936615061042,
+      "routes": []
+    },
+    {
+      "id": "building:宿舍3栋",
+      "name": "宿舍3栋",
+      "nameEn": "Dorm Block 3",
+      "kind": "building",
+      "lat": 22.60313627638934,
+      "lng": 113.9933563695198,
+      "routes": []
+    },
+    {
+      "id": "building:宿舍4栋",
+      "name": "宿舍4栋",
+      "nameEn": "Dorm Block 4",
+      "kind": "building",
+      "lat": 22.60355736453147,
+      "lng": 113.9938187745061,
+      "routes": []
+    },
+    {
+      "id": "building:宿舍5栋",
+      "name": "宿舍5栋",
+      "nameEn": "Dorm Block 5",
+      "kind": "building",
+      "lat": 22.60387971448749,
+      "lng": 113.9942119766206,
+      "routes": []
+    },
+    {
+      "id": "building:宿舍6栋",
+      "name": "宿舍6栋",
+      "nameEn": "Dorm Block 6",
+      "kind": "building",
+      "lat": 22.60360673914736,
+      "lng": 113.9945108166665,
+      "routes": []
+    },
+    {
+      "id": "building:宿舍7栋",
+      "name": "宿舍7栋",
+      "nameEn": "Dorm Block 7",
+      "kind": "building",
+      "lat": 22.60422235995791,
+      "lng": 113.9922616620257,
+      "routes": []
+    },
+    {
+      "id": "building:宿舍8栋",
+      "name": "宿舍8栋",
+      "nameEn": "Dorm Block 8",
+      "kind": "building",
+      "lat": 22.60470923605414,
+      "lng": 113.9923175274251,
+      "routes": []
+    },
+    {
+      "id": "building:宿舍9栋",
+      "name": "宿舍9栋",
+      "nameEn": "Dorm Block 9",
+      "kind": "building",
+      "lat": 22.60450115768556,
+      "lng": 113.9928876431837,
+      "routes": []
+    },
+    {
+      "id": "building:宿舍10栋",
+      "name": "宿舍10栋",
+      "nameEn": "Dorm Block 10",
+      "kind": "building",
+      "lat": 22.60484820237446,
+      "lng": 113.9933109778568,
+      "routes": []
+    },
+    {
+      "id": "building:宿舍11栋",
+      "name": "宿舍11栋",
+      "nameEn": "Dorm Block 11",
+      "kind": "building",
+      "lat": 22.60503138537687,
+      "lng": 113.9941226436831,
+      "routes": []
+    },
+    {
+      "id": "building:宿舍12栋",
+      "name": "宿舍12栋",
+      "nameEn": "Dorm Block 12",
+      "kind": "building",
+      "lat": 22.60545173551884,
+      "lng": 113.9947209753874,
+      "routes": []
+    },
+    {
+      "id": "building:宿舍13栋",
+      "name": "宿舍13栋",
+      "nameEn": "Dorm Block 13",
+      "kind": "building",
+      "lat": 22.60443733292754,
+      "lng": 113.9944537911504,
+      "routes": []
+    },
+    {
+      "id": "building:宿舍14栋",
+      "name": "宿舍14栋",
+      "nameEn": "Dorm Block 14",
+      "kind": "building",
+      "lat": 22.60467356198323,
+      "lng": 113.9949806225423,
+      "routes": []
+    },
+    {
+      "id": "building:宿舍15栋",
+      "name": "宿舍15栋",
+      "nameEn": "Dorm Block 15",
+      "kind": "building",
+      "lat": 22.60504180349547,
+      "lng": 113.9952891995979,
+      "routes": []
+    },
+    {
+      "id": "building:宿舍16栋",
+      "name": "宿舍16栋",
+      "nameEn": "Dorm Block 16",
+      "kind": "building",
+      "lat": 22.60526760762141,
+      "lng": 113.99577840247,
+      "routes": []
+    },
+    {
+      "id": "building:宿舍17栋",
+      "name": "宿舍17栋",
+      "nameEn": "Dorm Block 17",
+      "kind": "building",
+      "lat": 22.60570880221054,
+      "lng": 113.9958687225845,
+      "routes": []
+    },
+    {
+      "id": "building:润扬体育馆",
+      "name": "润扬体育馆",
+      "nameEn": "RunYang Stadium",
+      "kind": "building",
+      "lat": 22.60468132052073,
+      "lng": 113.9991933544682,
+      "routes": []
+    },
+    {
+      "id": "building:松禾体育场",
+      "name": "松禾体育场",
+      "nameEn": "GP&CP Stadium",
+      "kind": "building",
+      "lat": 22.60443469521305,
+      "lng": 113.9982713915166,
+      "routes": []
+    },
+    {
+      "id": "building:棒球场",
+      "name": "棒球场",
+      "nameEn": "Baseball Field",
+      "kind": "building",
+      "lat": 22.60088083905487,
+      "lng": 113.9981621920037,
+      "routes": []
+    },
+    {
+      "id": "gate:一号门",
+      "name": "一号门",
+      "nameEn": "Gate1",
+      "kind": "gate",
+      "lat": 22.59560217717079,
+      "lng": 113.9944801104224,
+      "routes": []
+    },
+    {
+      "id": "gate:二号门",
+      "name": "二号门",
+      "nameEn": "Gate2",
+      "kind": "gate",
+      "lat": 22.59732218938587,
+      "lng": 113.9965006148086,
+      "routes": []
+    },
+    {
+      "id": "gate:三号门",
+      "name": "三号门",
+      "nameEn": "Gate3",
+      "kind": "gate",
+      "lat": 22.60012903298195,
+      "lng": 113.9995141167612,
+      "routes": []
+    },
+    {
+      "id": "gate:四号门",
+      "name": "四号门",
+      "nameEn": "Gate4",
+      "kind": "gate",
+      "lat": 22.59964122261607,
+      "lng": 114.0024938223459,
+      "routes": []
+    },
+    {
+      "id": "gate:五号门",
+      "name": "五号门",
+      "nameEn": "Gate5",
+      "kind": "gate",
+      "lat": 22.60500289590148,
+      "lng": 113.9898698482805,
+      "routes": []
+    },
+    {
+      "id": "gate:六号门",
+      "name": "六号门",
+      "nameEn": "Gate6",
+      "kind": "gate",
+      "lat": 22.5996927843014,
+      "lng": 113.9916634797894,
+      "routes": []
+    },
+    {
+      "id": "gate:七号门",
+      "name": "七号门",
+      "nameEn": "Gate7",
+      "kind": "gate",
+      "lat": 22.59739021525446,
+      "lng": 113.9901767710489,
+      "routes": []
+    },
+    {
+      "id": "stop:stop_admin_bldg_1",
+      "name": "行政楼站",
+      "nameEn": "Administration Building stop",
+      "kind": "bus_stop",
+      "lat": 22.596967,
+      "lng": 113.992534
+    },
+    {
+      "id": "stop:stop_chuang_yuan_1",
+      "name": "创园站",
+      "nameEn": "Chuang Yuan stop",
+      "kind": "bus_stop",
+      "lat": 22.606339,
+      "lng": 113.99663
+    },
+    {
+      "id": "stop:stop_coe_1",
+      "name": "工学院站",
+      "nameEn": "College of Engineering stop",
+      "kind": "bus_stop",
+      "lat": 22.60351,
+      "lng": 113.990252
+    },
+    {
+      "id": "stop:stop_coe_s_1",
+      "name": "工学院南站",
+      "nameEn": "College of Engineering S stop",
+      "kind": "bus_stop",
+      "lat": 22.6021449,
+      "lng": 113.991791
+    },
+    {
+      "id": "stop:stop_faculty_cafeteria_1",
+      "name": "教工餐厅站",
+      "nameEn": "Faculty Cafeteria stop",
+      "kind": "bus_stop",
+      "lat": 22.603247,
+      "lng": 113.997772
+    },
+    {
+      "id": "stop:stop_gate_1_1",
+      "name": "一号门站",
+      "nameEn": "Gate 1 stop",
+      "kind": "bus_stop",
+      "lat": 22.596219,
+      "lng": 113.994624
+    },
+    {
+      "id": "stop:stop_gate_2_1",
+      "name": "二号门站",
+      "nameEn": "Gate 2 stop",
+      "kind": "bus_stop",
+      "lat": 22.598158,
+      "lng": 113.996147
+    },
+    {
+      "id": "stop:stop_gate_3_1",
+      "name": "三号门站",
+      "nameEn": "Gate 3 stop",
+      "kind": "bus_stop",
+      "lat": 22.600305,
+      "lng": 113.998451
+    },
+    {
+      "id": "stop:stop_gate_7_1",
+      "name": "七号门站",
+      "nameEn": "Gate 7 stop",
+      "kind": "bus_stop",
+      "lat": 22.597073,
+      "lng": 113.990338
+    },
+    {
+      "id": "stop:stop_guest_houses_1",
+      "name": "专家公寓站",
+      "nameEn": "Guest Houses stop",
+      "kind": "bus_stop",
+      "lat": 22.601994,
+      "lng": 113.998239
+    },
+    {
+      "id": "stop:stop_health_service_1",
+      "name": "社康中心站",
+      "nameEn": "Community Health Service stop",
+      "kind": "bus_stop",
+      "lat": 22.602831,
+      "lng": 113.995718
+    },
+    {
+      "id": "stop:stop_hui_yuan_1",
+      "name": "慧园站",
+      "nameEn": "Hui Yuan stop",
+      "kind": "bus_stop",
+      "lat": 22.606057,
+      "lng": 113.998255
+    },
+    {
+      "id": "stop:stop_joy_highland_1",
+      "name": "欣园总站站",
+      "nameEn": "Joy Highland Terminus stop",
+      "kind": "bus_stop",
+      "lat": 22.6105,
+      "lng": 113.997448
+    },
+    {
+      "id": "stop:stop_lychee_hills_s_1",
+      "name": "荔园站",
+      "nameEn": "Lychee Hills stop",
+      "kind": "bus_stop",
+      "lat": 22.606319,
+      "lng": 113.995562
+    },
+    {
+      "id": "stop:stop_research_bldg_1",
+      "name": "科研楼站",
+      "nameEn": "Research Buildings stop",
+      "kind": "bus_stop",
+      "lat": 22.59946,
+      "lng": 113.991386
+    },
+    {
+      "id": "stop:stop_research_bldg_3_1",
+      "name": "第三科研楼站",
+      "nameEn": "Research Building 3 stop",
+      "kind": "bus_stop",
+      "lat": 22.604823,
+      "lng": 113.990322
+    },
+    {
+      "id": "stop:stop_stu_dorm_1",
+      "name": "学生宿舍站",
+      "nameEn": "Student Dormitories stop",
+      "kind": "bus_stop",
+      "lat": 22.604391,
+      "lng": 113.993996
+    },
+    {
+      "id": "stop:stop_stu_dorm_n_1",
+      "name": "学生宿舍北站",
+      "nameEn": "Student Dormitories N stop",
+      "kind": "bus_stop",
+      "lat": 22.605378,
+      "lng": 113.993353
+    }
+  ],
+  "coordinateSystem": "WGS84"
+}
