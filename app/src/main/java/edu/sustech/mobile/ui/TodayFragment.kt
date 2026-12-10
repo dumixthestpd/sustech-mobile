@@ -18,6 +18,7 @@ import edu.sustech.mobile.core.App
 import edu.sustech.mobile.core.ApiException
 import edu.sustech.mobile.core.Cache
 import edu.sustech.mobile.core.Credentials
+import edu.sustech.mobile.core.RequestOwnership
 import edu.sustech.mobile.core.runIo
 import edu.sustech.mobile.tis.ClassEntry
 import edu.sustech.mobile.tis.NextClass
@@ -69,6 +70,7 @@ class TodayFragment : Fragment(R.layout.fragment_today), Refreshable {
     private var applied: HomeLayout? = null
     private var appliedExperimental: Boolean? = null
     private var busTicker: Job? = null
+    private val timetableRequests = RequestOwnership()
     private lateinit var busLocationPermission: ActivityResultLauncher<Array<String>>
 
     override fun onCreate(state: Bundle?) {
@@ -139,6 +141,7 @@ class TodayFragment : Fragment(R.layout.fragment_today), Refreshable {
     }
 
     override fun onDestroyView() {
+        timetableRequests.invalidate()
         cards = emptyMap(); busCard = null; applied = null
         super.onDestroyView()
     }
@@ -291,6 +294,7 @@ class TodayFragment : Fragment(R.layout.fragment_today), Refreshable {
     }
 
     private fun load() {
+        if (view == null) return
         view?.let {
             it.findViewById<TextView>(R.id.today_date).text = LocalDate.now(ZoneId.of("Asia/Shanghai"))
                 .format(DateTimeFormatter.ofPattern("yyyy-MM-dd EEEE", resources.configuration.locales[0]))
@@ -332,7 +336,11 @@ class TodayFragment : Fragment(R.layout.fragment_today), Refreshable {
             aqi?.text = air.aqi?.let { getString(R.string.air_model, it, air.observedAt.replace('T', ' ')) } ?: getString(R.string.air_unavailable)
         }, onErr = { aqi?.setText(R.string.air_unavailable) })
 
-        runIo(
+        val credentialAttempt = Credentials.snapshot()
+        val request = timetableRequests.begin {
+            if (credentialAttempt != null) Credentials.isCurrent(credentialAttempt) else !Credentials.configured
+        }
+        viewLifecycleOwner.runIo(
             block = {
                 val semester = App.tis.currentSemester()
                 val currentWeek = App.tis.currentWeek()
@@ -341,7 +349,7 @@ class TodayFragment : Fragment(R.layout.fragment_today), Refreshable {
                 Timetable(semester, currentWeek, entries, AcademicCalendar.termAt(App.context, todayDate))
             },
             onOk = { timetable ->
-                swipe?.isRefreshing = false
+                if (!request.complete { swipe?.isRefreshing = false }) return@runIo
                 // TIS owns the period times; ask once and the card shows the
                 // clock hours the rooms actually use.
                 week?.text = if (timetable.week == null) getString(R.string.today_week_unknown)
@@ -350,20 +358,25 @@ class TodayFragment : Fragment(R.layout.fragment_today), Refreshable {
                 classes?.text = nextUpText(timetable, today, todayDate)
                 hint?.visibility = View.GONE
 
-                runIo(
+                viewLifecycleOwner.runIo(
                     block = { App.tis.exams() },
-                    onOk = { exams ->
+                    onOk = examsReady@{ exams ->
+                        if (!request.accepts()) return@examsReady
                         val next = exams.filter { record -> runCatching { !LocalDate.parse(record.date.take(10)).isBefore(todayDate) }.getOrDefault(false) }
                             .minWithOrNull(compareBy({ it.date }, { it.timeText }))
                         exam?.text = next?.let { "${it.date} · ${it.course} · ${it.room}" }
                             ?: getString(R.string.today_none)
                     },
-                    onErr = { exam?.setText(R.string.today_none) },
+                    onErr = { if (request.accepts()) exam?.setText(R.string.today_none) },
                 )
             },
             onErr = { error ->
-                if ((error as? ApiException)?.refused == true) Credentials.markRejected()
-                swipe?.isRefreshing = false
+                // A TIS request can finish after the account editor saved a new password.
+                if (!request.complete { swipe?.isRefreshing = false }) return@runIo
+                if (credentialAttempt != null) {
+                    if ((error as? ApiException)?.refused == true && !Credentials.markRejected(credentialAttempt))
+                        return@runIo
+                }
                 week?.setText(R.string.today_week_unknown)
                 val rejected = Credentials.validation == Credentials.Validation.REJECTED
                 classes?.setText(

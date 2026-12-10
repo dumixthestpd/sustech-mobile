@@ -43,10 +43,13 @@ public class ShareFlowCheck extends Instrumentation {
     private boolean login;
     private boolean loginLive;
     private boolean experimental;
+    private boolean credentialRace;
     private edu.sustech.mobile.reminders.ReminderSettings originalReminders;
 
     @Override public void onCreate(Bundle arguments) {
         super.onCreate(arguments);
+        credentialRace = arguments != null && "credential-race".equals(arguments.getString("suite"));
+        if (credentialRace) { start(); return; }
         edu.sustech.mobile.core.App.INSTANCE.init(getTargetContext());
         originalReminders = edu.sustech.mobile.reminders.ReminderPreferences.INSTANCE.read(getTargetContext());
         // Synthetic Today fixtures must never replace the user's real reminder snapshot.
@@ -82,6 +85,7 @@ public class ShareFlowCheck extends Instrumentation {
     }
 
     @Override public void onStart() {
+        if (credentialRace) { new CredentialRaceCheck(this).run(); return; }
         if (experimental) { new ExperimentalCheck(this).run(); return; }
         if (loginLive) { new LoginLiveCheck(this).run(); return; }
         if (login) { new LoginCheck(this).run(); return; }

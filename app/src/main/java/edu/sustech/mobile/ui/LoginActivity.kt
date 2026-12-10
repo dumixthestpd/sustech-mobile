@@ -14,6 +14,7 @@ import edu.sustech.mobile.R
 import edu.sustech.mobile.core.App
 import edu.sustech.mobile.core.AppConfig
 import edu.sustech.mobile.core.Credentials
+import edu.sustech.mobile.core.CredentialAttempt
 import edu.sustech.mobile.core.friendly
 import edu.sustech.mobile.core.runIo
 import edu.sustech.mobile.sso.Session
@@ -65,9 +66,8 @@ class LoginActivity : AppCompatActivity() {
                 Toast.makeText(this, R.string.login_missing_fields, Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
-            Credentials.save(sid, password)
-            AppConfig.lastUsername = sid
-            signIn(progress, button, status)
+            val attempt = Credentials.save(sid, password) ?: return@setOnClickListener
+            signIn(attempt, progress, button, status)
         }
 
         // No account needed to look around: the catalog, the campus weather and
@@ -88,18 +88,18 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 
-    private fun signIn(progress: ProgressBar, button: MaterialButton, status: TextView) {
+    private fun signIn(attempt: CredentialAttempt, progress: ProgressBar, button: MaterialButton, status: TextView) {
         val schoolSignIn = findViewById<MaterialButton>(R.id.login_school_sign_in)
         progress.visibility = View.VISIBLE
         button.isEnabled = false
         runIo(
-            block = { Session.signIn() },
+            block = { Session.signIn(attempt) },
             onOk = { report ->
                 progress.visibility = View.GONE
                 button.isEnabled = true
+                if (!Credentials.rememberSignInNote(attempt, report.userMessage(this))) return@runIo
                 // Show (and remember) the reason, not just the verdict.
                 LoginFeedback.show(report, status, schoolSignIn)
-                AppConfig.lastSignInNote = report.userMessage(this)
                 if (report.detail.isNotEmpty()) Log.w(TAG, "sign-in: $report.detail")
                 when (report.access) {
                     Session.Access.ACCEPTED -> openMain()
@@ -122,6 +122,7 @@ class LoginActivity : AppCompatActivity() {
             onErr = { error ->
                 progress.visibility = View.GONE
                 button.isEnabled = true
+                if (!Credentials.isCurrent(attempt)) return@runIo
                 Toast.makeText(this, error.friendly(this), Toast.LENGTH_LONG).show()
             },
         )
