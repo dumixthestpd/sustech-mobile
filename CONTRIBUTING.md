@@ -3,6 +3,14 @@
 Issues are open to everyone. Pull requests are accepted from SUSTech-related contributors
 after first-contribution affiliation review. Unaffiliated issues have lower default priority.
 
+## Trusted dependency automation
+
+GitHub's official Dependabot account is exempt from human campus-affiliation and
+login declarations for dependency-only changes. Its immutable account ID, bot type,
+same-repository head and Dependabot branch are checked. A maintainer must still review
+and record the exact head as dependency-only; normal CI and code review remain required.
+Other bots and human contributors do not inherit this exception.
+
 ## First contribution: affiliation review
 
 Before your first PR, identify your relationship to SUSTech. There are two routes:
