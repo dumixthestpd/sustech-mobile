@@ -1,6 +1,7 @@
 package edu.sustech.mobile.ui.library
 
 import android.view.View
+import android.os.Bundle
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.TextView
@@ -37,8 +38,8 @@ private fun Fragment.libraryShell(): LibraryFragment? = hostShell() as? LibraryF
  * 3. Tap a hit → **Where**: every copy, its building, its collection, its call
  *    number and whether it is on the shelf.
  *
- * Nothing here needs an account, so the screens work on the way to the library
- * rather than after getting there.
+ * Public headcounts and books work without an account; loans and discussion-room
+ * reservations use the signed-in account. Rooms keep their own availability filters.
  */
 class LibraryFragment : TabbedServiceFragment(R.layout.fragment_tabs) {
 
@@ -47,6 +48,7 @@ class LibraryFragment : TabbedServiceFragment(R.layout.fragment_tabs) {
         ServicePage(R.string.library_inside) { LibraryInsideFragment() },
         ServicePage(R.string.library_books) { LibraryBooksFragment() },
         ServicePage(R.string.library_where) { LibraryWhereFragment() },
+        ServicePage(R.string.service_rooms) { edu.sustech.mobile.ui.room.RoomFragment() },
     )
 
     override fun onServiceViewReady(view: View) {
@@ -77,8 +79,12 @@ class LibraryFragment : TabbedServiceFragment(R.layout.fragment_tabs) {
         banner(parts.joinToString(" · "), null)
     }
 
-    private companion object {
-        const val WHERE = 2
+    companion object {
+        private const val WHERE = 3
+
+        fun rooms() = LibraryFragment().apply {
+            arguments = Bundle().apply { putInt(ARG_INITIAL_PAGE, 4) }
+        }
     }
 }
 

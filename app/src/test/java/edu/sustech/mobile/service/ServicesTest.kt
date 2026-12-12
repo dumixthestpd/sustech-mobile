@@ -39,6 +39,20 @@ class ServicesTest {
     }
 
     @Test
+    fun `grouped destinations retain deep links without duplicate catalog cards`() {
+        assertEquals("tis", Services.topLevelId("evaluations"))
+        assertEquals("library", Services.topLevelId("rooms"))
+        assertNotNull(Services.byId("evaluations")?.root)
+        assertNotNull(Services.byId("rooms")?.root)
+        val ids = Services.catalog.map { it.id }
+        assertTrue("tis" in ids && "library" in ids)
+        assertTrue("evaluations" !in ids && "rooms" !in ids)
+        Services.all.filter { it.parentId != null }.forEach {
+            assertTrue(Services.byId(it.parentId) in Services.catalog)
+        }
+    }
+
+    @Test
     fun `byId round-trips every module and rejects junk`() {
         Services.all.forEach { module ->
             assertEquals(module, Services.byId(module.id))

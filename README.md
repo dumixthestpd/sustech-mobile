@@ -9,20 +9,20 @@ A clean Android app for SUSTech campus services. Anywhere, anytime.
   with nearby places ranked by location; no typing is needed. Includes optional campus-bus help.
 
 - **Printing** (`pms`) — 联创 cloud print: upload with all five options, queue + delete, scans, usage report, stations
-- **Courses & grades** (`tis`) — this week's timetable on its real period grid, enrolled courses, grades + GPA, exams
-- **Teaching evaluation** (`evaluations`, local development build) — current TIS tasks, quick ratings,
-  per-question edits and verified draft saves; formal submission stays on TIS
+- **Courses & grades** (`tis`) — this week's timetable on its real period grid, enrolled courses,
+  grades + GPA, exams and **Teaching evaluation**: current tasks, quick ratings, per-question edits
+  and verified draft saves; formal evaluation submission stays on TIS
 - **Course reviews** (牛娃社区) — search a course, code or teacher and read the community's evaluation ratings
 - **Blackboard** (`bb`) — course materials and notices, in-app PDF/image/Word-text previews,
   file sharing to other apps, outstanding assignments, submitted work with grades/feedback and submissions
 - **Campus card** (一卡通) — balance and recent bills, with a recharge handoff to WeChat
-- **Library** — how many people are inside each library, where a book is (floor, shelf, availability), and **your borrowed books with due dates and renewal**
+- **Library** — building occupancy, book locations (floor, shelf, availability), borrowed books with
+  due dates and renewal, and **Discussion rooms** with availability calendars and future-time filters
 - **Transit** — the campus shuttle: every stop as a *place*, nearest first; pick a direction and see the buses on the way, live
 - **Today** — outstanding assignments, today's timetable and current-time marker, campus weather,
   modeled AQI, next exam and an optional bus summary
 - **Home layout** — Account settings for drag ordering and visibility of cards/service shortcuts,
   optional first-card emphasis and the launch destination
-- **Discussion rooms** — availability calendars and search by floor, name and a future time interval
 - **Exchange programs** — searchable WS catalog with combined filters and access to the application platform
 - **Widgets** — one shows the next class, the next bus, campus weather or Blackboard deadlines (you pick); the other is a 2×2 grid of four campus shortcuts you configure
 - **Account settings** — a compact directory for appearance/language, Home layout, deadline reminders,
@@ -44,7 +44,7 @@ Course selection, bidding and formal evaluation submission stay on the school we
 
 ## Teaching evaluation (local development candidate)
 
-Open **Services → Teaching evaluation**, or the **Teaching evaluation** tab in Courses & grades.
+Open **Services → Courses & grades → Teaching evaluation**.
 Choose a pending task or saved draft. **Quick rating** fills only unanswered rating questions;
 check **Replace existing ratings** explicitly to replace ratings already present. Workload choices
 and written comments stay yours to fill. Every answer can be changed individually, and Previous /

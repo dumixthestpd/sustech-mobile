@@ -73,7 +73,7 @@ class BbCoursesFragment : ListFragment<BbApi.Course>(R.layout.fragment_list) {
             item.lastAccessed,
         ).filter { it.isNotEmpty() }.joinToString(" · ")
         view.setOnClickListener {
-            parentFragmentManager.beginTransaction()
+            requireActivity().supportFragmentManager.beginTransaction()
                 .replace(
                     R.id.service_container,
                     BbContentsFragment.newInstance(item.id, item.name),
@@ -138,7 +138,7 @@ class BbDeadlinesFragment : ListFragment<DeadlineEntry>(R.layout.fragment_bb_dea
             val target = if (item.contentId.isNotEmpty()) {
                 BbItemFragment.newInstance(item.courseId, item.courseName, item.contentId)
             } else BbContentsFragment.newInstance(item.courseId, item.courseName)
-            parentFragmentManager.beginTransaction().replace(R.id.service_container, target)
+            requireActivity().supportFragmentManager.beginTransaction().replace(R.id.service_container, target)
                 .addToBackStack("bb_deadline").commit()
         }
     }

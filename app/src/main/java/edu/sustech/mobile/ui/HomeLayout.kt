@@ -17,12 +17,12 @@ data class HomeLayout(
 
     companion object {
         val MODULES = listOf("ddl", "schedule", "bus", "services", "weather", "exams")
-        val DEFAULT_SERVICES = listOf("blackboard", "transit", "tis", "rooms", "pms", "exchange", "library", "booking")
+        val DEFAULT_SERVICES = listOf("blackboard", "transit", "tis", "library", "pms", "exchange", "booking")
         fun normalize(value: HomeLayout, knownServices: List<String>): HomeLayout = value.copy(
             hero = value.hero.takeIf { it in MODULES && it in value.visible }.orEmpty(),
             order = (value.order + MODULES).filter { it in MODULES }.distinct(),
             visible = value.visible.intersect(MODULES.toSet()),
-            services = value.services.filter { it in knownServices }.distinct(),
+            services = value.services.map(edu.sustech.mobile.service.Services::topLevelId).filter { it in knownServices }.distinct(),
             landing = value.landing.takeIf { it in listOf("home", "bb", "bus") } ?: "home",
             schedule = "day",
         )

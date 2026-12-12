@@ -67,7 +67,7 @@ class ExperimentalCheck(private val instrument: Instrumentation) {
             prefs.edit().remove("enabled").commit()
             check(!ExperimentalFeatures.enabled(context)) { "Must default off" }
             check(Services.visible(context).none { it.id == "emergency" })
-            check(Services.visible(context).size == Services.all.size - 1)
+            check(Services.visible(context).size == Services.catalog.size - 1)
             val redirected = instrument.addMonitor(AccountSettingsActivity::class.java.name, null, false)
             val blocked = instrument.startActivitySync(ServiceActivity.intent(context, Services.emergency)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))

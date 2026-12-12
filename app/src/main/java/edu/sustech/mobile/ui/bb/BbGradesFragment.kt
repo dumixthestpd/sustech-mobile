@@ -34,7 +34,7 @@ class BbGradesFragment : Fragment() {
             row.findViewById<TextView>(R.id.course_code).text = BbAssessmentText.summary(requireContext(), item)
             row.findViewById<TextView>(R.id.course_meta).text = item.attempts.map { BbAssessmentText.plain(it.feedback) }.filter { it.isNotBlank() }.joinToString("\n").take(160)
             row.setOnClickListener {
-                if (item.contentId.isNotBlank()) parentFragmentManager.beginTransaction()
+                if (item.contentId.isNotBlank()) requireActivity().supportFragmentManager.beginTransaction()
                     .replace(R.id.service_container, BbItemFragment.newInstance(item.courseId, "", item.contentId)).addToBackStack("bb-grade").commit()
                 else androidx.appcompat.app.AlertDialog.Builder(requireContext()).setTitle(item.title).setMessage(BbAssessmentText.detail(requireContext(), item)).setPositiveButton(android.R.string.ok, null).show()
             }

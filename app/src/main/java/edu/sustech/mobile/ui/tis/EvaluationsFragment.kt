@@ -28,7 +28,7 @@ class EvaluationsFragment : ListFragment<EvaluationTask>(R.layout.fragment_list)
         view.findViewById<TextView>(R.id.course_meta).text = listOf(item.teacher,
             item.deadline.takeIf { it.isNotBlank() }?.let { getString(R.string.eval_deadline, it) }).filterNotNull().filter { it.isNotBlank() }.joinToString("\n")
         view.setOnClickListener {
-            if (item.editable) parentFragmentManager.beginTransaction()
+            if (item.editable) requireActivity().supportFragmentManager.beginTransaction()
                 .replace(R.id.service_container, EvaluationEditorFragment.newInstance(item))
                 .addToBackStack("evaluation").commit()
             else openEvaluationWebsite(requireContext())

@@ -2,6 +2,13 @@
 
 ## Unreleased — 0.3.32-dev
 
+- Group Teaching evaluation under Courses & grades and Discussion rooms under Library, removing
+  duplicate service cards. Retain old deep links into the corresponding tab, group existing Home
+  shortcuts without duplicates, and preserve the selected tab when returning from detail screens.
+- Honor a new service shortcut delivered to an already-open service activity and retain that
+  destination through recreation, rather than leaving the previous service on screen.
+- Correct book-search results to open the holdings tab after the Loans tab was added.
+
 - Add native official TIS teaching evaluation tasks, distinct from community course reviews.
   Read the current questionnaire pages, quick-fill unanswered ratings, edit individual ratings,
   workload choices and comments, and save anonymous editable drafts with readback verification.

@@ -16,13 +16,11 @@ data class ServicePage(@StringRes val title: Int, val factory: () -> Fragment)
 /**
  * The shell that hosts the calling page.
  *
- * `parentFragment` is **null** for these pages: `replace()` sets a container
- * but not the child→parent link. A page that needs to talk to its shell
- * (switch tabs, update the banner) has to find it through the activity's
- * FragmentManager instead.
+ * Tab pages belong to the shell's child manager, so their lifecycle and restored
+ * selection travel with the shell when a detail page is pushed above it.
  */
 fun Fragment.hostShell(): TabbedServiceFragment? =
-    activity?.supportFragmentManager?.fragments?.filterIsInstance<TabbedServiceFragment>()?.firstOrNull()
+    generateSequence(parentFragment) { it.parentFragment }.filterIsInstance<TabbedServiceFragment>().firstOrNull()
 
 /**
  * A service whose own navigation is a tab strip.
@@ -38,19 +36,31 @@ abstract class TabbedServiceFragment(@LayoutRes layoutRes: Int) : Fragment(layou
     protected abstract fun pages(): List<ServicePage>
 
     private val cache = LinkedHashMap<Int, Fragment>()
+    private var selectedPage = 0
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        selectedPage = savedInstanceState?.getInt(STATE_PAGE)
+            ?: arguments?.getInt(ARG_INITIAL_PAGE) ?: 0
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(STATE_PAGE, selectedPage)
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val tabLayout = view.findViewById<TabLayout>(R.id.tabs)
         for (page in pages()) {
-            tabLayout.addTab(tabLayout.newTab().setText(page.title))
+            tabLayout.addTab(tabLayout.newTab().setText(page.title), false)
         }
         tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab) = show(tab.position)
             override fun onTabUnselected(tab: TabLayout.Tab) = Unit
             override fun onTabReselected(tab: TabLayout.Tab) = Unit
         })
-        show(0)
+        tabLayout.getTabAt(selectedPage.coerceIn(0, (tabLayout.tabCount - 1).coerceAtLeast(0)))?.select()
         onServiceViewReady(view)
     }
 
@@ -59,9 +69,13 @@ abstract class TabbedServiceFragment(@LayoutRes layoutRes: Int) : Fragment(layou
 
     protected fun show(position: Int) {
         val page = pages().getOrNull(position) ?: return
-        val fragment = cache.getOrPut(position) { page.factory() }
-        parentFragmentManager.beginTransaction()
-            .replace(R.id.tabs_container, fragment)
+        selectedPage = position
+        val tag = "service-page-$position"
+        val fragment = childFragmentManager.findFragmentByTag(tag)
+            ?: cache.getOrPut(position) { page.factory() }
+        if (childFragmentManager.findFragmentById(R.id.tabs_container) === fragment) return
+        childFragmentManager.beginTransaction()
+            .replace(R.id.tabs_container, fragment, tag)
             .commitAllowingStateLoss()
     }
 
@@ -79,7 +93,9 @@ abstract class TabbedServiceFragment(@LayoutRes layoutRes: Int) : Fragment(layou
         val position = (view?.findViewById<TabLayout>(R.id.tabs))?.selectedTabPosition ?: 0
         val page = pages().getOrNull(position) ?: return
         cache[position] = page.factory()
-        show(position)
+        childFragmentManager.beginTransaction()
+            .replace(R.id.tabs_container, cache.getValue(position), "service-page-$position")
+            .commitAllowingStateLoss()
     }
 
     protected fun banner(message: String?, signIn: (() -> Unit)?) {
@@ -95,6 +111,11 @@ abstract class TabbedServiceFragment(@LayoutRes layoutRes: Int) : Fragment(layou
     }
 
     override fun refresh() {
-        (parentFragmentManager.findFragmentById(R.id.tabs_container) as? Refreshable)?.refresh()
+        (childFragmentManager.findFragmentById(R.id.tabs_container) as? Refreshable)?.refresh()
+    }
+
+    companion object {
+        const val ARG_INITIAL_PAGE = "initial_page"
+        private const val STATE_PAGE = "selected_page"
     }
 }

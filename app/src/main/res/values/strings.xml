@@ -66,7 +66,7 @@
     <string name="service_pms">Printing</string>
     <string name="service_pms_summary">Cloud print queue, stations, scans, usage</string>
     <string name="service_tis">Courses &amp; grades</string>
-    <string name="service_tis_summary">Weekly timetable, courses, grades, exams</string>
+    <string name="service_tis_summary">Timetable, grades, exams, teaching evaluation</string>
     <string name="service_blackboard">Blackboard</string>
     <string name="service_blackboard_summary">Assignments, deadlines, course content</string>
     <string name="bb_courses">Courses</string>
@@ -190,7 +190,7 @@
     <string name="widget_save">Save</string>
     <string name="widget_cancel">Cancel</string>
     <string name="service_library">Library</string>
-    <string name="service_library_summary">How full it is, and where a book is</string>
+    <string name="service_library_summary">Books, loans, occupancy, discussion rooms</string>
     <string name="service_booking">Venue booking</string>
     <string name="service_booking_summary">E-Hall venue and facility reservations</string>
     <string name="booking_rooms">Venues</string>

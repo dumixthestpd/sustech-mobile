@@ -29,6 +29,7 @@ import edu.sustech.mobile.ui.pms.UploadActivity;
 public class ShareFlowCheck extends Instrumentation {
     private File output;
     private boolean evaluationRender;
+    private boolean serviceGrouping;
     private String evaluationState;
     private boolean evaluationLive;
     private boolean dashboard;
@@ -52,6 +53,8 @@ public class ShareFlowCheck extends Instrumentation {
 
     @Override public void onCreate(Bundle arguments) {
         super.onCreate(arguments);
+        serviceGrouping = arguments != null && "service-grouping".equals(arguments.getString("suite"));
+        if (serviceGrouping) { start(); return; }
         evaluationRender = arguments != null && "evaluation-render".equals(arguments.getString("suite"));
         if (evaluationRender) { start(); return; }
         evaluationState = arguments == null ? null : arguments.getString("evaluation-state");
@@ -96,6 +99,7 @@ public class ShareFlowCheck extends Instrumentation {
     }
 
     @Override public void onStart() {
+        if (serviceGrouping) { new ServiceGroupingCheck(this).run(); return; }
         if (evaluationRender) { new EvaluationRenderCheck(this).run(); return; }
         if (evaluationState != null) { new EvaluationStateCheck(this).run(evaluationState); return; }
         if (evaluationLive) { new EvaluationLiveCheck(this).run(); return; }

@@ -23,11 +23,37 @@ import edu.sustech.mobile.service.Services
  *     adb shell am start -n edu.sustech.mobile/.ui.ServiceActivity --es service tis
  */
 class ServiceActivity : AppCompatActivity() {
+    private var pendingRoute = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         App.init(applicationContext)
         setContentView(R.layout.activity_service)
+        @Suppress("DEPRECATION")
+        savedInstanceState?.getParcelable<Intent>(STATE_INTENT)?.let(::setIntent)
+        openService(replaceRoot = savedInstanceState == null)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        pendingRoute = true
+    }
+
+    override fun onResumeFragments() {
+        super.onResumeFragments()
+        if (pendingRoute) {
+            pendingRoute = false
+            openService(replaceRoot = true)
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putParcelable(STATE_INTENT, intent)
+    }
+
+    private fun openService(replaceRoot: Boolean) {
 
         val module = Services.byId(intent.getStringExtra(EXTRA_SERVICE))
         if (module == null || module.root == null) {
@@ -41,7 +67,7 @@ class ServiceActivity : AppCompatActivity() {
             return
         }
         setSupportActionBar(findViewById<MaterialToolbar>(R.id.toolbar))
-        supportActionBar?.title = getString(module.title)
+        supportActionBar?.title = getString((Services.byId(module.parentId) ?: module).title)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         findViewById<MaterialToolbar>(R.id.toolbar).setNavigationOnClickListener {
             if (supportFragmentManager.backStackEntryCount > 0) {
@@ -51,7 +77,8 @@ class ServiceActivity : AppCompatActivity() {
             }
         }
 
-        if (savedInstanceState == null) {
+        if (replaceRoot) {
+            supportFragmentManager.popBackStackImmediate(null, androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE)
             val course = intent.getStringExtra("bb_course")
             val content = intent.getStringExtra("bb_content")
             val root = if (module.id == Services.blackboard.id && !course.isNullOrBlank()) {
@@ -68,6 +95,7 @@ class ServiceActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_SERVICE = "service"
+        private const val STATE_INTENT = "service_intent"
 
         fun intent(context: Context, module: ServiceModule): Intent =
             Intent(context, ServiceActivity::class.java).putExtra(EXTRA_SERVICE, module.id)

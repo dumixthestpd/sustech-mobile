@@ -1,6 +1,7 @@
 package edu.sustech.mobile.ui.tis
 
 import android.content.Intent
+import android.os.Bundle
 import android.view.View
 import edu.sustech.mobile.R
 import edu.sustech.mobile.core.App
@@ -43,5 +44,11 @@ class TisFragment : TabbedServiceFragment(R.layout.fragment_tabs) {
                 }
             },
         )
+    }
+
+    companion object {
+        fun evaluations() = TisFragment().apply {
+            arguments = Bundle().apply { putInt(ARG_INITIAL_PAGE, 4) }
+        }
     }
 }

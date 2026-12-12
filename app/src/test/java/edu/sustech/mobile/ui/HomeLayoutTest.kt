@@ -4,6 +4,12 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class HomeLayoutTest {
+    @Test fun `legacy nested shortcuts merge at their first position without enabling other choices`() {
+        val value = HomeLayout.normalize(HomeLayout(services = listOf("rooms", "transit", "library", "evaluations", "tis")),
+            listOf("library", "transit", "tis", "blackboard"))
+        assertEquals(listOf("library", "transit", "tis"), value.services)
+        assertTrue(HomeLayout.normalize(HomeLayout(services = emptyList()), listOf("library", "tis")).services.isEmpty())
+    }
     @Test fun `old or edited preferences cannot expose removed services or duplicate cards`() {
         val value = HomeLayout.normalize(HomeLayout(hero = "removed", order = listOf("bus", "bus", "removed"),
             visible = setOf("bus", "removed"), services = listOf("removed", "tis", "tis"),

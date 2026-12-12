@@ -55,7 +55,7 @@
     <string name="service_pms">Печать</string>
     <string name="service_pms_summary">Очередь печати, принтеры, сканы, история</string>
     <string name="service_tis">Курсы и оценки</string>
-    <string name="service_tis_summary">Расписание, курсы, оценки, экзамены</string>
+    <string name="service_tis_summary">Расписание, оценки, экзамены, оценка преподавания</string>
     <string name="service_blackboard_summary">Задания, сроки сдачи, материалы курсов</string>
     <string name="bb_courses">Курсы</string>
     <string name="bb_deadlines">Сроки сдачи</string>
@@ -175,7 +175,7 @@
     <string name="widget_save">Сохранить</string>
     <string name="widget_cancel">Отмена</string>
     <string name="service_library">Библиотека</string>
-    <string name="service_library_summary">Число посетителей и расположение книг</string>
+    <string name="service_library_summary">Книги, выдачи, посетители, комнаты</string>
     <string name="service_booking">Бронирование помещений</string>
     <string name="service_booking_summary">Бронирование помещений и оборудования через E-Hall</string>
     <string name="booking_rooms">Помещения</string>

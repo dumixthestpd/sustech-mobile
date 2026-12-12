@@ -55,7 +55,7 @@
     <string name="service_pms">打印</string>
     <string name="service_pms_summary">云打印队列、打印点、扫描、使用记录</string>
     <string name="service_tis">课程与成绩</string>
-    <string name="service_tis_summary">每周课表、课程、成绩、考试</string>
+    <string name="service_tis_summary">课表、成绩、考试、教学评价</string>
     <string name="service_blackboard">Blackboard</string>
     <string name="service_blackboard_summary">作业、截止日期、课程内容</string>
     <string name="bb_courses">课程</string>
@@ -170,7 +170,7 @@
     <string name="widget_save">保存</string>
     <string name="widget_cancel">取消</string>
     <string name="service_library">图书馆</string>
-    <string name="service_library_summary">馆内人数及图书位置</string>
+    <string name="service_library_summary">图书、借阅、馆内人数、研讨间</string>
     <string name="service_booking">场地预约</string>
     <string name="service_booking_summary">E-Hall 场地与设施预约</string>
     <string name="booking_rooms">场地</string>

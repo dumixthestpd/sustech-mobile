@@ -51,8 +51,8 @@ object Services {
     val evaluations = ServiceModule(
         id = "evaluations", title = R.string.service_evaluations,
         summary = R.string.service_evaluations_summary, icon = R.drawable.ic_school,
-        navId = R.id.nav_tis, available = true,
-    ) { edu.sustech.mobile.ui.tis.EvaluationsFragment() }
+        navId = R.id.nav_tis, available = true, parentId = courses.id,
+    ) { TisFragment.evaluations() }
 
     val blackboard = ServiceModule(
         id = "blackboard",
@@ -80,7 +80,8 @@ object Services {
         icon = R.drawable.ic_grid,
         navId = R.id.nav_pms,
         available = true,
-    ) { edu.sustech.mobile.ui.room.RoomFragment() }
+        parentId = library.id,
+    ) { edu.sustech.mobile.ui.library.LibraryFragment.rooms() }
 
     val booking = ServiceModule(
         id = "booking",
@@ -153,7 +154,12 @@ object Services {
         languageHelp, wifi,
     )
 
-    fun visible(context: android.content.Context) = all.filter { edu.sustech.mobile.core.ExperimentalFeatures.allows(context, it.id) }
+    /** Top-level cards; nested ids remain in [all] for existing links. */
+    val catalog: List<ServiceModule> = all.filter { it.parentId == null }
+
+    fun visible(context: android.content.Context) = catalog.filter { edu.sustech.mobile.core.ExperimentalFeatures.allows(context, it.id) }
+
+    fun topLevelId(id: String): String = byId(id)?.parentId ?: id
 
     val available: List<ServiceModule> = all.filter { it.available }
 

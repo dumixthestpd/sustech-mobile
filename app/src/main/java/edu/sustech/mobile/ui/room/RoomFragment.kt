@@ -118,7 +118,7 @@ class RoomFragment : ListFragment<RoomInfo>(R.layout.fragment_rooms), BookDialog
         // and they are worth reading before a slot is taken.
         view.findViewById<View>(R.id.rooms_info).setOnClickListener { showRules() }
         mine?.setOnClickListener {
-            parentFragmentManager.beginTransaction()
+            requireActivity().supportFragmentManager.beginTransaction()
                 .replace(R.id.service_container, MyRoomsFragment())
                 .addToBackStack("rooms_mine")
                 .commit()

@@ -27,5 +27,7 @@ data class ServiceModule(
     @DrawableRes val icon: Int,
     @IdRes val navId: Int,
     val available: Boolean = false,
+    /** Nested destinations retain their deep-link id, but appear inside this service. */
+    val parentId: String? = null,
     val root: (() -> Fragment)? = null,
 )
