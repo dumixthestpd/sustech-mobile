@@ -68,6 +68,10 @@ object App {
 
     val tis: TisApi by lazy { TisApi(http) }
 
+    val evaluations: edu.sustech.mobile.tis.evaluation.EvaluationApi by lazy {
+        edu.sustech.mobile.tis.evaluation.EvaluationApi(http)
+    }
+
     val bb: BbApi by lazy { BbApi(http) }
 
     val bus: BusApi by lazy {

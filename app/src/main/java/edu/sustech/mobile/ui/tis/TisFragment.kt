@@ -13,8 +13,7 @@ import edu.sustech.mobile.ui.TabbedServiceFragment
  * Courses & grades: the TIS reads worth having on a phone — this week's
  * timetable, the term's courses, posted grades, exam schedule.
  *
- * Sign-in is the school page in a WebView; grading and course selection stay
- * on the website.
+ * Evaluation drafts are edited natively; formal submission stays on the website.
  */
 class TisFragment : TabbedServiceFragment(R.layout.fragment_tabs) {
 
@@ -23,6 +22,7 @@ class TisFragment : TabbedServiceFragment(R.layout.fragment_tabs) {
         ServicePage(R.string.tis_courses) { CoursesFragment() },
         ServicePage(R.string.tis_grades) { GradesFragment() },
         ServicePage(R.string.tis_exams) { ExamsFragment() },
+        ServicePage(R.string.service_evaluations) { EvaluationsFragment() },
     )
 
     override fun onServiceViewReady(view: View) = checkSession()

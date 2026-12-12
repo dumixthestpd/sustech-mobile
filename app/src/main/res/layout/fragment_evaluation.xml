@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:paddingHorizontal="16dp">
+    <TextView android:id="@+id/eval_course_title" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:textSize="20sp" android:textStyle="bold"
+        android:textColor="@color/ink" android:paddingTop="12dp" android:maxLines="2" android:ellipsize="end" />
+    <TextView android:id="@+id/eval_note" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:textColor="@color/ink_muted" android:textSize="13sp" android:paddingVertical="6dp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <com.google.android.material.button.MaterialButton android:id="@+id/eval_quick"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/eval_quick_score" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/eval_save"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:layout_marginStart="12dp" android:text="@string/eval_save_draft" />
+    </LinearLayout>
+    <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/eval_loading"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:indeterminate="true" />
+    <ScrollView android:id="@+id/eval_scroll" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1" android:fillViewport="true" android:clipToPadding="false">
+        <LinearLayout android:id="@+id/eval_questions" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="16dp" />
+    </ScrollView>
+    <TextView android:id="@+id/eval_page" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingTop="8dp" android:textColor="@color/ink_muted" android:textSize="13sp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <com.google.android.material.button.MaterialButton android:id="@+id/eval_previous"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/eval_previous" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/eval_next"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/eval_next" />
+    </LinearLayout>
+</LinearLayout>

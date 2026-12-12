@@ -10,6 +10,8 @@ A clean Android app for SUSTech campus services. Anywhere, anytime.
 
 - **Printing** (`pms`) — 联创 cloud print: upload with all five options, queue + delete, scans, usage report, stations
 - **Courses & grades** (`tis`) — this week's timetable on its real period grid, enrolled courses, grades + GPA, exams
+- **Teaching evaluation** (`evaluations`, local development build) — current TIS tasks, quick ratings,
+  per-question edits and verified draft saves; formal submission stays on TIS
 - **Course reviews** (牛娃社区) — search a course, code or teacher and read the community's evaluation ratings
 - **Blackboard** (`bb`) — course materials and notices, in-app PDF/image/Word-text previews,
   file sharing to other apps, outstanding assignments, submitted work with grades/feedback and submissions
@@ -38,7 +40,21 @@ department searches work offline; selecting a person opens their official profil
 system loads its schedule through dynamic requests that are not exposed by its public page, so a
 native appointment list still needs a verified request/response schema.
 
-Course selection, bidding and evaluation are intentionally **not** in the app.
+Course selection, bidding and formal evaluation submission stay on the school website.
+
+## Teaching evaluation (local development candidate)
+
+Open **Services → Teaching evaluation**, or the **Teaching evaluation** tab in Courses & grades.
+Choose a pending task or saved draft. **Quick rating** fills only unanswered rating questions;
+check **Replace existing ratings** explicitly to replace ratings already present. Workload choices
+and written comments stay yours to fill. Every answer can be changed individually, and Previous /
+Next navigate the actual questionnaire pages. Unsaved local edits are private to this account and
+device; newer answers from TIS take precedence when edits conflict.
+
+**Save draft** saves all questionnaire pages anonymously, then reads them back. This does not
+formally submit an evaluation. If a save cannot be confirmed, edits remain available and another
+save requires reloading first. Save the draft before opening **TIS** to review and submit there.
+Completed, closed, delegated or unsupported forms open on the official page instead.
 
 ## Install
 

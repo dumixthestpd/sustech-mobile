@@ -28,6 +28,9 @@ import edu.sustech.mobile.ui.pms.UploadActivity;
 /** Device checks; file fixtures never upload. Login suites use the authorized saved account. */
 public class ShareFlowCheck extends Instrumentation {
     private File output;
+    private boolean evaluationRender;
+    private String evaluationState;
+    private boolean evaluationLive;
     private boolean dashboard;
     private boolean search;
     private boolean homeLayout;
@@ -49,6 +52,12 @@ public class ShareFlowCheck extends Instrumentation {
 
     @Override public void onCreate(Bundle arguments) {
         super.onCreate(arguments);
+        evaluationRender = arguments != null && "evaluation-render".equals(arguments.getString("suite"));
+        if (evaluationRender) { start(); return; }
+        evaluationState = arguments == null ? null : arguments.getString("evaluation-state");
+        if (evaluationState != null) { start(); return; }
+        evaluationLive = arguments != null && "evaluation-live".equals(arguments.getString("suite"));
+        if (evaluationLive) { start(); return; }
         credentialRace = arguments != null && "credential-race".equals(arguments.getString("suite"));
         if (credentialRace) { start(); return; }
         edu.sustech.mobile.core.App.INSTANCE.init(getTargetContext());
@@ -87,6 +96,9 @@ public class ShareFlowCheck extends Instrumentation {
     }
 
     @Override public void onStart() {
+        if (evaluationRender) { new EvaluationRenderCheck(this).run(); return; }
+        if (evaluationState != null) { new EvaluationStateCheck(this).run(evaluationState); return; }
+        if (evaluationLive) { new EvaluationLiveCheck(this).run(); return; }
         if (credentialRace) { new CredentialRaceCheck(this).run(); return; }
         if (ecardOrientation) { new EcardOrientationCheck(this).run(); return; }
         if (experimental) { new ExperimentalCheck(this).run(); return; }

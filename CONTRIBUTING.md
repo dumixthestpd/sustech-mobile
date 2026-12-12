@@ -258,3 +258,29 @@ existing user has to uninstall and reinstall once. A signing key cannot be rotat
 The project is under the PolyForm Noncommercial License 1.0.0. **The license may change in the
 future** — we are trying to solve the budget problems for iOS publishing. By contributing you accept
 that your contribution may be carried into such a future license.
+
+
+## TIS evaluation verification
+
+The local development entry is `--es service evaluations`. The implementation follows Survival
+`ba13f96` and the dated TIS evaluation reference in `sustech-dev`. Unit tests use synthetic account
+metadata and captured public question structure, never real cookies or personal answers.
+
+After installing the release-variant test companion, `adb shell am instrument -w -e suite
+evaluation-live edu.sustech.mobile.test/edu.sustech.mobile.ShareFlowCheck` runs authorized device
+reads only: task list, all pages per category, manual/quick scoring in memory and anonymous draft
+previews. It never calls saveDraft or submission. Do not test a real save merely to exercise the
+button. JVM transport tests cover sequential receipts, account changes, uncertain writes and
+readback mismatch. Visually check phone-width light/dark/enlarged-font lists and editor pages,
+Previous/Next, manual overrides, rotation and restored local edits; keep all real evaluations
+unchanged. Only sanitized counts and local screenshots belong in verification evidence.
+
+
+When Windows has no foreground desktop, regular WSA screenshots can be black despite working
+API reads. `-e suite evaluation-render` measures and draws the real editor views at360dp,
+light/dark/font1.0/1.3, checks page controls and text-field identity, and restores private edits
+and the resource configuration. Images are under the target external-files `evaluation-render/`
+directory. This is native content rendering, not a claim that real foreground gestures or a
+physical-phone IME were exercised. The cloned render form has no account revision, so its save
+path cannot write. `-e evaluation-state backup|restore` brackets a separate foreground UI check;
+`light|dark` requires that backup and restores the original appearance with the edits afterward.

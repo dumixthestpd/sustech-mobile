@@ -2,6 +2,13 @@
 
 ## Unreleased — 0.3.32-dev
 
+- Add native official TIS teaching evaluation tasks, distinct from community course reviews.
+  Read the current questionnaire pages, quick-fill unanswered ratings, edit individual ratings,
+  workload choices and comments, and save anonymous editable drafts with readback verification.
+  Preserve manual answers, protect account identity and uncertain writes, and keep formal
+  submission on the official page. Local edits merge with newer remote answers without erasing
+  untouched fields. Protocol first verified in Survival (`ba13f96`).
+
 - Add Account / Experimental features, off by default, gating Emergency in the service catalog,
   toolbar, Home shortcuts, login and direct entries without deleting saved Home/widget choices.
 - Open the supplied official sustech-vibecoding QQ group invitation in QQ, fall back to its web

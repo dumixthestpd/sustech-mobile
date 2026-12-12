@@ -48,6 +48,12 @@ object Services {
         available = true,
     ) { TisFragment() }
 
+    val evaluations = ServiceModule(
+        id = "evaluations", title = R.string.service_evaluations,
+        summary = R.string.service_evaluations_summary, icon = R.drawable.ic_school,
+        navId = R.id.nav_tis, available = true,
+    ) { edu.sustech.mobile.ui.tis.EvaluationsFragment() }
+
     val blackboard = ServiceModule(
         id = "blackboard",
         title = R.string.service_blackboard,
@@ -142,7 +148,7 @@ object Services {
     val all: List<ServiceModule> = listOf(
         emergency,
         ecard,
-        printing, courses, nces,
+        printing, courses, evaluations, nces,
         blackboard, library, rooms, booking, transit, faculty, exchange,
         languageHelp, wifi,
     )
