@@ -80,7 +80,9 @@ class ExperimentalCheck(private val instrument: Instrumentation) {
             ui {
                 val toggle = settings.findViewById<SwitchMaterial>(R.id.experimental_enabled)
                 check(!toggle.isChecked)
+                check(!settings.findViewById<View>(R.id.experimental_web_login).isShown)
                 toggle.performClick()
+                check(settings.findViewById<View>(R.id.experimental_web_login).isShown)
                 check(ExperimentalFeatures.enabled(context))
                 check(Services.visible(context).any { it.id == "emergency" })
                 settings.findViewById<View>(R.id.experimental_copy_group).performClick()
@@ -177,6 +179,7 @@ class ExperimentalCheck(private val instrument: Instrumentation) {
                     root.addView(content, LinearLayout.LayoutParams(-1, 0, 1f))
                     LayoutInflater.from(themed).inflate(R.layout.settings_experimental_content, content.findViewById(R.id.account_settings_content), true)
                     content.findViewById<SwitchMaterial>(R.id.experimental_enabled).isChecked = true
+                    content.findViewById<View>(R.id.experimental_web_login).visibility = View.VISIBLE
                     main.setContentView(root)
                 }
                 instrument.waitForIdleSync()

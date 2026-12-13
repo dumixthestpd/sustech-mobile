@@ -47,12 +47,17 @@ public class ShareFlowCheck extends Instrumentation {
     private boolean login;
     private boolean loginLive;
     private boolean experimental;
+    private boolean manualWebLogin;
+    private boolean webLogin;
     private boolean credentialRace;
     private boolean ecardOrientation;
     private edu.sustech.mobile.reminders.ReminderSettings originalReminders;
 
     @Override public void onCreate(Bundle arguments) {
         super.onCreate(arguments);
+        webLogin = arguments != null && "web-login".equals(arguments.getString("suite"));
+        manualWebLogin = arguments != null && "web-login-manual".equals(arguments.getString("suite"));
+        if (webLogin || manualWebLogin) { start(); return; }
         serviceGrouping = arguments != null && "service-grouping".equals(arguments.getString("suite"));
         if (serviceGrouping) { start(); return; }
         evaluationRender = arguments != null && "evaluation-render".equals(arguments.getString("suite"));
@@ -99,6 +104,7 @@ public class ShareFlowCheck extends Instrumentation {
     }
 
     @Override public void onStart() {
+        if (webLogin || manualWebLogin) { new WebLoginCheck(this).run(manualWebLogin); return; }
         if (serviceGrouping) { new ServiceGroupingCheck(this).run(); return; }
         if (evaluationRender) { new EvaluationRenderCheck(this).run(); return; }
         if (evaluationState != null) { new EvaluationStateCheck(this).run(evaluationState); return; }

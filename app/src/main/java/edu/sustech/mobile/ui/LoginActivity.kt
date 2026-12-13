@@ -13,36 +13,36 @@ import com.google.android.material.textfield.TextInputEditText
 import edu.sustech.mobile.R
 import edu.sustech.mobile.core.App
 import edu.sustech.mobile.core.AppConfig
+import edu.sustech.mobile.core.SignInIssue
+import edu.sustech.mobile.core.ExperimentalFeatures
 import edu.sustech.mobile.core.Credentials
 import edu.sustech.mobile.core.CredentialAttempt
 import edu.sustech.mobile.core.friendly
 import edu.sustech.mobile.core.runIo
 import edu.sustech.mobile.sso.Session
 
-/**
- * The app's only sign-in screen, and the only time credentials are ever typed.
- *
- * One school account is stored and reused for every service; sessions are
- * re-established silently from it afterwards, so this is a first-run stop, not
- * a gate.
- *
- * There is no per-service sign-in and no browser sign-in: TIS refuses mobile
- * browser sign-ins, and a native client has no reason to show someone else's
- * login page.
- */
+/** Normal password login and an opt-in interactive CAS fallback. */
 class LoginActivity : AppCompatActivity() {
+
+    private var offerWeb = false
+
+    private fun showWebLogin(button: MaterialButton) {
+        offerWeb = true
+        button.setText(R.string.web_login)
+        button.visibility = View.VISIBLE
+    }
 
     override fun onResume() {
         super.onResume()
         findViewById<View>(R.id.login_emergency).visibility =
-            if (edu.sustech.mobile.core.ExperimentalFeatures.enabled(this)) View.VISIBLE else View.GONE
+            if (ExperimentalFeatures.enabled(this)) View.VISIBLE else View.GONE
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         App.init(applicationContext)
         setContentView(R.layout.activity_login)
-        findViewById<View>(R.id.login_emergency).visibility = if (edu.sustech.mobile.core.ExperimentalFeatures.enabled(this)) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.login_emergency).visibility = if (ExperimentalFeatures.enabled(this)) View.VISIBLE else View.GONE
         findViewById<View>(R.id.login_emergency).setOnClickListener {
             startActivity(ServiceActivity.intent(this, edu.sustech.mobile.service.Services.emergency))
         }
@@ -53,7 +53,15 @@ class LoginActivity : AppCompatActivity() {
         val button = findViewById<MaterialButton>(R.id.btn_login)
         val status = findViewById<TextView>(R.id.login_status)
         val schoolSignIn = findViewById<MaterialButton>(R.id.login_school_sign_in)
+        if (ExperimentalFeatures.enabled(this) || savedInstanceState?.getBoolean("offer_web") == true ||
+            Credentials.needsBrowser) {
+            showWebLogin(schoolSignIn)
+        }
         schoolSignIn.setOnClickListener {
+            if (offerWeb) {
+                startActivity(Intent(this, WebLoginActivity::class.java))
+                return@setOnClickListener
+            }
             startActivity(ServicePortalActivity.intent(this, "https://cas.sustech.edu.cn/cas/login"))
         }
 
@@ -77,13 +85,13 @@ class LoginActivity : AppCompatActivity() {
         }
 
         status.text = AppConfig.lastSignInNote
-        if (Credentials.configured && !intent.getBooleanExtra(EXTRA_FORCE_LOGIN, false)) {
+        if (Credentials.signedIn && !intent.getBooleanExtra(EXTRA_FORCE_LOGIN, false)) {
             // Nothing left to ask: the account is already saved, so open the
             // app and let the verification run alongside it. Waiting here is
             // what made "continue without credentials, then refresh" the fast
             // path — the verdict is the same a moment later, and the timeout
             // only ever bought a spinner.
-            Session.verifyInBackground()
+            if (!Credentials.webSession) Session.verifyInBackground()
             openMain()
         }
     }
@@ -92,14 +100,22 @@ class LoginActivity : AppCompatActivity() {
         val schoolSignIn = findViewById<MaterialButton>(R.id.login_school_sign_in)
         progress.visibility = View.VISIBLE
         button.isEnabled = false
+        schoolSignIn.isEnabled = false
         runIo(
             block = { Session.signIn(attempt) },
             onOk = { report ->
                 progress.visibility = View.GONE
                 button.isEnabled = true
+                schoolSignIn.isEnabled = true
                 if (!Credentials.rememberSignInNote(attempt, report.userMessage(this))) return@runIo
                 // Show (and remember) the reason, not just the verdict.
                 LoginFeedback.show(report, status, schoolSignIn)
+                val needsBrowser = report.issue == SignInIssue.INTERACTIVE || report.issue == SignInIssue.INCOMPLETE
+                if (needsBrowser) {
+                    Credentials.discardInteractive(attempt)
+                    findViewById<TextInputEditText>(R.id.input_password).text?.clear()
+                }
+                if (needsBrowser || ExperimentalFeatures.enabled(this)) showWebLogin(schoolSignIn)
                 if (report.detail.isNotEmpty()) Log.w(TAG, "sign-in: $report.detail")
                 when (report.access) {
                     Session.Access.ACCEPTED -> openMain()
@@ -122,10 +138,16 @@ class LoginActivity : AppCompatActivity() {
             onErr = { error ->
                 progress.visibility = View.GONE
                 button.isEnabled = true
+                schoolSignIn.isEnabled = true
                 if (!Credentials.isCurrent(attempt)) return@runIo
                 Toast.makeText(this, error.friendly(this), Toast.LENGTH_LONG).show()
             },
         )
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putBoolean("offer_web", offerWeb)
+        super.onSaveInstanceState(outState)
     }
 
     private fun openMain() {

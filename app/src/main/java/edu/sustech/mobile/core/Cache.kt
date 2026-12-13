@@ -26,6 +26,7 @@ object Cache {
 
     private const val FAILURE_TTL_MS = 5_000L
 
+    private var generation = 0L
     private val entries = HashMap<String, Entry>()
 
     /** One monitor per key, so a slow key cannot block the others. */
@@ -33,7 +34,7 @@ object Cache {
 
     /** Everything, e.g. when the account changes. */
     fun clear() {
-        synchronized(entries) { entries.clear() }
+        synchronized(entries) { generation++; entries.clear() }
     }
 
     /** Every entry whose key starts with [prefix]. */
@@ -50,13 +51,14 @@ object Cache {
         synchronized(lock) {
             // Another caller may have filled the entry while we waited.
             if (!force) lookup<T>(key)?.let { return it }
+            val epoch = synchronized(entries) { generation }
             val now = System.currentTimeMillis()
             return try {
                 val value = load()
-                synchronized(entries) { entries[key] = Entry(value, now + ttlMs, null) }
+                synchronized(entries) { if (epoch == generation) entries[key] = Entry(value, now + ttlMs, null) }
                 value
             } catch (e: ApiException) {
-                synchronized(entries) { entries[key] = Entry(null, now + FAILURE_TTL_MS, e) }
+                synchronized(entries) { if (epoch == generation) entries[key] = Entry(null, now + FAILURE_TTL_MS, e) }
                 throw e
             }
         }

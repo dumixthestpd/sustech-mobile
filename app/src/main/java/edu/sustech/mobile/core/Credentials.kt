@@ -20,6 +20,7 @@ object Credentials {
     private const val PREFS = "sustech_mobile_creds"
     private const val KEY_SID = "sid"
     private const val KEY_PASSWORD = "password"
+    private const val KEY_WEB = "web_session"
     private const val KEY_VALIDATION = "validation"
 
     enum class Validation {
@@ -39,6 +40,25 @@ object Credentials {
 
     /** True once a student ID and password have been entered. */
     val configured: Boolean get() = sid.isNotEmpty() && password.isNotEmpty()
+
+    val needsBrowser: Boolean get() = prefs.getBoolean("needs_browser", false)
+    val webSession: Boolean get() = prefs.getBoolean(KEY_WEB, false)
+    val signedIn: Boolean get() = configured || webSession
+
+    /** Only invoked after the user explicitly accepts verified service sessions. */
+    fun useWebSession(cookies: List<okhttp3.Cookie>) {
+        require(cookies.isNotEmpty())
+        clear()
+        App.resetSessions(cookies)
+        AppConfig.lastUsername = ""
+        prefs.edit().putBoolean(KEY_WEB, true).apply()
+    }
+
+    fun discardInteractive(attempt: CredentialAttempt) = revisions.ifCurrent(attempt) {
+        revisions.replace {
+            prefs.edit().remove(KEY_PASSWORD).remove(KEY_SID).putBoolean("needs_browser", true).apply()
+        }
+    }
 
     val sid: String get() = prefs.getString(KEY_SID, "").orEmpty()
 
@@ -65,7 +85,10 @@ object Credentials {
             val previousSid = this.sid.ifBlank { AppConfig.lastUsername }
             if (previousSid.isNotBlank() && previousSid != cleanSid)
                 edu.sustech.mobile.reminders.DeadlineReminderEngine.forgetAccount(appContext)
+            if (webSession) App.resetSessions(emptyList())
             prefs.edit()
+                .remove("needs_browser")
+                .remove(KEY_WEB)
                 .putString(KEY_SID, cleanSid)
                 .putString(KEY_PASSWORD, password)
                 .putString(KEY_VALIDATION, Validation.UNVERIFIED.name)

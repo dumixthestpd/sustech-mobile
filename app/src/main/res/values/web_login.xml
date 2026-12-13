@@ -1,0 +1,15 @@
+<resources>
+    <string name="web_login">Web sign-in (experimental)</string>
+    <string name="web_renew">Sign in again on the web</string>
+    <string name="web_session_note">Service sessions only. Sign in again when they expire.</string>
+    <string name="web_intro">Sign in and complete verification on the university page. The app does not read the password.\n\nStarting clears sign-ins in the in-app browser. The test uses a separate session. Your native account stays in place until you confirm.</string>
+    <string name="web_begin">Open university sign-in</string>
+    <string name="web_checking">Checking %1$s…</string>
+    <string name="web_result">Verified %1$d of %2$d services</string>
+    <string name="web_ok">%1$s · Verified</string>
+    <string name="web_unknown">%1$s · Unverified</string>
+    <string name="web_failed">Sign-in could not be verified. Retry or return to your previous account.</string>
+    <string name="web_replace">Continuing removes your existing account, saved password and reminders. Unverified services may be unavailable. Cancel to keep your account.</string>
+    <string name="web_use">Use this session</string>
+    <string name="web_retry">Retry</string>
+</resources>

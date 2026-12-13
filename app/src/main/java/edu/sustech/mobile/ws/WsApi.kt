@@ -175,6 +175,11 @@ class WsApi(private val http: OkHttpClient) {
     }
 
     /** The listing's `userToken`/`ts`, taken from the exchange page in the menu. */
+    internal fun resetSession() {
+        token = null
+        ts = null
+    }
+
     private fun session(): Pair<String, String> {
         token?.let { cached -> ts?.let { return cached to it } }
         ensureSignedIn()

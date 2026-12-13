@@ -34,6 +34,13 @@ object App {
         Credentials.init(appContext)
     }
 
+    fun resetSessions(sessions: List<okhttp3.Cookie>) {
+        http.dispatcher.cancelAll()
+        cookies.replaceSessions(sessions)
+        ws.resetSession()
+        Cache.clear()
+    }
+
     val cookies: CookieStore by lazy { CookieStore(appContext) }
 
     /** 校园卡（一卡通）API */

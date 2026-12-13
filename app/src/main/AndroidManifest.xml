@@ -89,6 +89,10 @@
             android:launchMode="singleTop"
             android:label="@string/app_name" />
 
+        <activity android:name=".ui.WebLoginActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" android:label="@string/web_login"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+
         <activity
             android:name=".ui.ServicePortalActivity"
             android:exported="false"

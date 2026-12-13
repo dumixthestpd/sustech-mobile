@@ -22,6 +22,7 @@ class AccountFragment : Fragment(R.layout.fragment_account), Refreshable {
             }
         }
         val accountSummary = when {
+            Credentials.webSession -> getString(R.string.web_login)
             Credentials.configured -> Credentials.sid
             Credentials.validation == Credentials.Validation.REJECTED ->
                 AppConfig.lastUsername.ifEmpty { getString(R.string.account_verification_failed) }

@@ -1,0 +1,15 @@
+<resources>
+    <string name="web_login">Вход через сайт (тест)</string>
+    <string name="web_renew">Войти снова через сайт</string>
+    <string name="web_session_note">Сохраняются только сеансы сервисов. Когда срок истечёт, войдите снова.</string>
+    <string name="web_intro">Войдите на сайте университета и пройдите проверку. Приложение не читает пароль.\n\nВстроенный браузер завершит текущие сеансы. Проверка проходит отдельно от аккаунта приложения.</string>
+    <string name="web_begin">Войти через университет</string>
+    <string name="web_checking">Проверка %1$s…</string>
+    <string name="web_result">Проверено сервисов %1$d из %2$d</string>
+    <string name="web_ok">%1$s · Подтверждено</string>
+    <string name="web_unknown">%1$s · Не подтверждено</string>
+    <string name="web_failed">Не удалось проверить вход. Повторите попытку или вернитесь к своему аккаунту.</string>
+    <string name="web_replace">Продолжение удалит прежний аккаунт, пароль и напоминания. Непроверенные сервисы могут быть недоступны. Отмените, чтобы сохранить аккаунт.</string>
+    <string name="web_use">Использовать сеанс</string>
+    <string name="web_retry">Повторить</string>
+</resources>

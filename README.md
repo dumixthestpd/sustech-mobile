@@ -66,11 +66,22 @@ existing copy, so you will not have to uninstall anything to update.
 
 ## Sign-in
 
-Your CAS credentials are **stored on your device**. Sessions renew themselves silently.
+Password sign-in stores CAS credentials on the device for automatic renewal.
 
-Devices on which CAS requires human verification may still fail native sign-in. This remains
-tracked in [issue #9](https://github.com/dumixthestpd/sustech-mobile/issues/9);
-shorter sign-in feedback does not resolve that challenge.
+**Web sign-in (experimental)** is available under Account → Experimental features.
+You can also try it when CAS asks for interactive verification during password sign-in.
+Starting a trial signs out existing pages in the in-app browser. Enter credentials only
+on the university CAS page. The trial uses fresh native service sessions and checks
+Blackboard, TIS, campus card and exchange separately. Cancel at the result screen to
+keep your native account. Choosing **Use this session** removes saved credentials and
+disables account reminders. Only verified service sessions are kept on the device.
+Return to Account → Account → Sign in again on the web when they expire.
+Password-dependent services such as printing and evaluation submission may be unavailable.
+
+[Issue #9](https://github.com/dumixthestpd/sustech-mobile/issues/9) remains open pending
+real-device CAPTCHA validation. A normal login or a simulated challenge alone cannot
+demonstrate that the university accepts verification in WebView. Share only the device,
+app version and which services passed. Never share passwords, cookies or callback URLs.
 
 **Forget account** on the Account tab clears credentials and sessions.
 

@@ -67,8 +67,12 @@ class AccountSettingsFragment : Fragment(R.layout.fragment_account_settings), Re
             AccountSettingsSection.EXPERIMENTAL -> {
                 val toggle = view.findViewById<com.google.android.material.switchmaterial.SwitchMaterial>(R.id.experimental_enabled)
                 toggle.isChecked = edu.sustech.mobile.core.ExperimentalFeatures.enabled(requireContext())
+                val web = view.findViewById<View>(R.id.experimental_web_login)
+                web.visibility = if (toggle.isChecked) View.VISIBLE else View.GONE
+                web.setOnClickListener { startActivity(Intent(requireContext(), WebLoginActivity::class.java)) }
                 toggle.setOnCheckedChangeListener { _, enabled ->
                     edu.sustech.mobile.core.ExperimentalFeatures.setEnabled(requireContext(), enabled)
+                    web.visibility = if (enabled) View.VISIBLE else View.GONE
                     val manager = android.appwidget.AppWidgetManager.getInstance(requireContext())
                     manager.installedProviders.filter { it.provider.packageName == requireContext().packageName }.forEach { provider ->
                         manager.getAppWidgetIds(provider.provider).forEach { id ->
@@ -118,13 +122,13 @@ class AccountSettingsFragment : Fragment(R.layout.fragment_account_settings), Re
             load()
         }
         view.findViewById<View>(R.id.btn_forget).setOnClickListener {
-            if (!Credentials.configured) {
+            if (!Credentials.signedIn) {
                 startActivity(Intent(requireContext(), LoginActivity::class.java))
                 return@setOnClickListener
             }
             edu.sustech.mobile.core.Cache.clear()
             Credentials.clear()
-            App.cookies.clear()
+            App.resetSessions(emptyList())
             CookieManager.getInstance().removeAllCookies(null)
             CookieManager.getInstance().flush()
             Toast.makeText(requireContext(), R.string.account_forgotten, Toast.LENGTH_SHORT).show()
@@ -234,16 +238,21 @@ class AccountSettingsFragment : Fragment(R.layout.fragment_account_settings), Re
         val printSession = view?.findViewById<TextView>(R.id.account_print_session)
         val tisSession = view?.findViewById<TextView>(R.id.account_tis_session)
         val network = view?.findViewById<TextView>(R.id.account_network)
-        val hasAccount = Credentials.configured
+        val hasAccount = Credentials.signedIn
+        view?.findViewById<View>(R.id.web_renew)?.apply {
+            visibility = if (Credentials.webSession) View.VISIBLE else View.GONE
+            setOnClickListener { startActivity(Intent(requireContext(), WebLoginActivity::class.java)) }
+        }
 
         account?.text = when {
+            Credentials.webSession -> getString(R.string.web_login)
             hasAccount -> Credentials.sid
             Credentials.validation == Credentials.Validation.REJECTED ->
                 AppConfig.lastUsername.ifEmpty { getString(R.string.account_unknown) }
             else -> getString(R.string.account_unknown)
         }
         accountState?.setText(
-            when (Credentials.validation) {
+            if (Credentials.webSession) R.string.web_session_note else when (Credentials.validation) {
                 Credentials.Validation.VERIFIED -> R.string.account_creds_verified
                 Credentials.Validation.REJECTED -> R.string.account_verification_failed
                 Credentials.Validation.UNVERIFIED ->

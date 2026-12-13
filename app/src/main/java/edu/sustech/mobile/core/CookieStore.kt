@@ -151,6 +151,13 @@ class CookieStore(context: Context) : CookieJar {
     }
 
     @Synchronized
+    internal fun replaceSessions(sessions: List<Cookie>) {
+        cookies.clear()
+        sessions.forEach { cookies[key(it)] = it }
+        save()
+    }
+
+    @Synchronized
     fun clear() {
         cookies.clear()
         prefs.edit().remove(KEY).apply()

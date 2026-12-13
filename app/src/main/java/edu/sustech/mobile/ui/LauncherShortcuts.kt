@@ -38,7 +38,7 @@ object LauncherShortcuts {
             .putExtra(EXTRA_DESTINATION, destination.id)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
 
-    fun route(context: Context, destination: Destination, signedIn: Boolean = Credentials.configured): Intent =
+    fun route(context: Context, destination: Destination, signedIn: Boolean = Credentials.signedIn): Intent =
         if (destination.requiresAccount && !signedIn) {
             Intent(context, LoginActivity::class.java).putExtra(EXTRA_DESTINATION, destination.id)
         } else destination.target(context)
