@@ -238,7 +238,7 @@
     <string name="service_rooms">Discussion rooms</string>
     <string name="service_rooms_summary">Library rooms free right now</string>
     <string name="rooms_refused">The library\'s booking service refused this request. Try again, and if it repeats check your sign-in on its official page.</string>
-    <string name="rooms_note">%1$d of %2$d free · your bookings: %3$d</string>
+    <string name="rooms_note">%1$d of %2$d free</string>
     <string name="rooms_loading">Checking the rooms…</string>
     <string name="rooms_mine_link">My bookings: %1$d ›</string>
     <string name="rooms_free_now">Free</string>
@@ -668,7 +668,7 @@
         <item quantity="other">%d days before</item>
     </plurals>
     <string name="settings_experimental_title">Experimental features</string>
-    <string name="experimental_description">Experimental features may have stability and usability issues. Feedback is welcome in the sustech-vibecoding QQ group.</string>
+    <string name="experimental_description">These features are early concepts. Experimental features may have stability and usability issues. Feedback is welcome in the sustech-vibecoding QQ group.</string>
     <string name="experimental_services">Enabling adds these services:</string>
     <string name="experimental_on">Enabled</string>
     <string name="experimental_off">Disabled</string>

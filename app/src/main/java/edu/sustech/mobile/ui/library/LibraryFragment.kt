@@ -52,7 +52,14 @@ class LibraryFragment : TabbedServiceFragment(R.layout.fragment_tabs) {
     )
 
     override fun onServiceViewReady(view: View) {
-        banner(getString(R.string.library_credit), null)
+        val tabs = view.findViewById<com.google.android.material.tabs.TabLayout>(R.id.tabs)
+        fun updateCredit() = banner(if (tabs.selectedTabPosition == ROOMS) null else getString(R.string.library_credit), null)
+        updateCredit()
+        tabs.addOnTabSelectedListener(object : com.google.android.material.tabs.TabLayout.OnTabSelectedListener {
+            override fun onTabSelected(tab: com.google.android.material.tabs.TabLayout.Tab) = updateCredit()
+            override fun onTabUnselected(tab: com.google.android.material.tabs.TabLayout.Tab) = Unit
+            override fun onTabReselected(tab: com.google.android.material.tabs.TabLayout.Tab) = Unit
+        })
     }
 
     /** Called by a search hit: show that record's holdings. */
@@ -80,10 +87,11 @@ class LibraryFragment : TabbedServiceFragment(R.layout.fragment_tabs) {
     }
 
     companion object {
+        private const val ROOMS = 4
         private const val WHERE = 3
 
         fun rooms() = LibraryFragment().apply {
-            arguments = Bundle().apply { putInt(ARG_INITIAL_PAGE, 4) }
+            arguments = Bundle().apply { putInt(ARG_INITIAL_PAGE, ROOMS) }
         }
     }
 }

@@ -214,7 +214,7 @@
     <string name="service_rooms">Комнаты для занятий</string>
     <string name="service_rooms_summary">Свободные комнаты библиотеки сейчас</string>
     <string name="rooms_refused">Сервис записи библиотеки отклонил запрос. Попробуйте ещё раз, а если повторяется — проверьте вход на официальной странице.</string>
-    <string name="rooms_note">Свободно %1$d из %2$d · ваших записей: %3$d</string>
+    <string name="rooms_note">Свободно %1$d из %2$d</string>
     <string name="rooms_loading">Проверяю комнаты…</string>
     <string name="rooms_mine_link">Мои записи: %1$d ›</string>
     <string name="rooms_free_now">Свободно</string>
@@ -619,7 +619,7 @@
         <item quantity="other">За %d дня</item>
     </plurals>
     <string name="settings_experimental_title">Экспериментальные функции</string>
-    <string name="experimental_description">Стабильность и удобство этих функций ещё улучшаются. Отзывы — в группе QQ sustech-vibecoding.</string>
+    <string name="experimental_description">Эти функции пока на стадии концепции. Стабильность и удобство этих функций ещё улучшаются. Отзывы — в группе QQ sustech-vibecoding.</string>
     <string name="experimental_services">После включения появятся:</string>
     <string name="experimental_on">Включено</string>
     <string name="experimental_off">Выключено</string>

@@ -32,6 +32,11 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/surface"
+        android:requiresFadingEdge="horizontal"
+        android:fadingEdgeLength="12dp"
+        app:tabMinWidth="56dp"
+        app:tabPaddingStart="10dp"
+        app:tabPaddingEnd="10dp"
         app:tabMode="scrollable" />
 
     <FrameLayout

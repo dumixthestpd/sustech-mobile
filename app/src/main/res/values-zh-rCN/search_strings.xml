@@ -7,9 +7,9 @@
     <string name="ws_type_all">全部类型</string>
     <string name="ws_eligible_only">仅可申请</string>
     <string name="filters_clear">重置筛选</string>
-    <string name="rooms_find_interval">按时段找空闲</string>
+    <string name="rooms_find_interval">指定时段</string>
     <string name="rooms_target_day">查询日期</string>
-    <string name="rooms_floor_all">全部楼层／场馆</string>
+    <string name="rooms_floor_all">全部楼层</string>
     <string name="rooms_interval_from">开始 %1$s</string>
     <string name="rooms_interval_until">结束 %1$s</string>
     <string name="rooms_find_action">查找空闲</string>

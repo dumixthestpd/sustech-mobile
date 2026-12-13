@@ -104,8 +104,14 @@ class RoomFragment : ListFragment<RoomInfo>(R.layout.fragment_rooms), BookDialog
         // scannable without taking away the tap-to-book affordance.
         list.layoutManager = GridLayoutManager(
             requireContext(),
-            if (resources.configuration.screenWidthDp >= 600) 3 else 2,
+            when {
+                resources.configuration.screenWidthDp / resources.configuration.fontScale < 310 -> 1
+                resources.configuration.screenWidthDp >= 600 -> 3
+                else -> 2
+            },
         )
+        val bar = view.findViewById<com.google.android.material.appbar.AppBarLayout>(R.id.room_bar)
+        swipe.setOnChildScrollUpCallback { _, _ -> bar.top < 0 || list.canScrollVertically(-1) }
         note = view.findViewById(R.id.rooms_note)
         mine = view.findViewById(R.id.rooms_mine)
         search = view.findViewById(R.id.rooms_search)
@@ -168,7 +174,7 @@ class RoomFragment : ListFragment<RoomInfo>(R.layout.fragment_rooms), BookDialog
 
         val free = all.count { it.free }
         note?.text = when {
-            !future -> getString(R.string.rooms_note, free, all.size, booked)
+            !future -> getString(R.string.rooms_note, free, all.size)
             searching -> getString(R.string.rooms_interval_loading)
             !hasSearched -> getString(R.string.rooms_interval_dirty)
             else -> getString(R.string.rooms_interval_summary,
@@ -194,7 +200,7 @@ class RoomFragment : ListFragment<RoomInfo>(R.layout.fragment_rooms), BookDialog
         view?.findViewById<Spinner>(R.id.rooms_floor)?.apply {
             onItemSelectedListener = null
             adapter = ArrayAdapter(requireContext(), R.layout.paper_spinner_item,
-                options.map { it.ifEmpty { getString(R.string.rooms_floor_all) } }).apply {
+                options.map { localLabel(it).ifEmpty { getString(R.string.rooms_floor_all) } }).apply {
                 setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
             }
             setSelection(options.indexOf(floor).coerceAtLeast(0))
@@ -368,6 +374,11 @@ class RoomFragment : ListFragment<RoomInfo>(R.layout.fragment_rooms), BookDialog
             .show()
     }
 
+    private fun localLabel(label: String): String {
+        if (resources.configuration.locales[0].language != "zh") return label
+        return label.replace(Regex("""[（(][0-9 ]*[A-Za-z][^()（）]*[）)]"""), "").trim().ifEmpty { label }
+    }
+
     override fun bindRow(view: View, item: RoomInfo, position: Int) {
         val availability = if (future) state(item) else null
         val available = if (future) availability == RoomAvailability.AVAILABLE else item.free
@@ -379,9 +390,9 @@ class RoomFragment : ListFragment<RoomInfo>(R.layout.fragment_rooms), BookDialog
         card?.setCardBackgroundColor(requireContext().getColor(R.color.surface))
         card?.strokeColor = stroke
         card?.strokeWidth = resources.getDimensionPixelSize(R.dimen.room_card_stroke)
-        view.findViewById<TextView>(R.id.room_name).text = item.name
+        view.findViewById<TextView>(R.id.room_name).text = localLabel(item.name)
         view.findViewById<TextView>(R.id.room_where).text = listOf(
-            item.lab,
+            localLabel(item.lab).takeUnless { it == localLabel(item.name) }.orEmpty(),
             when {
                 item.lending -> getString(R.string.rooms_lending_tag)
                 item.needsMembers -> {
@@ -389,7 +400,7 @@ class RoomFragment : ListFragment<RoomInfo>(R.layout.fragment_rooms), BookDialog
                 }
                 else -> ""
             },
-        ).filter { it.isNotBlank() }.joinToString(" · ")
+        ).filter { it.isNotBlank() }.joinToString("\n")
         val status = view.findViewById<TextView>(R.id.room_status)
         val occupied = availability == RoomAvailability.OCCUPIED || (!future && !item.free)
         status.setBackgroundResource(when {

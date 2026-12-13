@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<edu.sustech.mobile.ui.PaperColumn xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_gravity="center_horizontal" android:orientation="vertical" android:padding="12dp">
- <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/service_rooms" android:textSize="26sp" android:fontFamily="sans-serif-medium" android:textColor="@color/ink" />
- <TextView android:id="@+id/rooms_page_caption" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:layout_marginBottom="12dp" android:text="@string/ui_rooms_caption" android:textColor="@color/ink_muted" android:textSize="12sp" />
- <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp" android:background="@drawable/paper_panel">
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_gravity="center_horizontal" android:orientation="vertical">
+ <com.google.android.material.appbar.AppBarLayout android:id="@+id/room_bar" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@color/surface" app:elevation="0dp">
+ <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="16dp" app:layout_scrollFlags="scroll|enterAlways|snap">
   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
    <TextView android:id="@+id/rooms_note" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textSize="12sp" android:textColor="@color/ink_muted" />
-   <TextView android:id="@+id/rooms_info" android:layout_width="36dp" android:layout_height="36dp" android:gravity="center" android:text="ⓘ" android:textColor="@color/brand" android:contentDescription="@string/rooms_info" />
+  <TextView android:id="@+id/rooms_mine" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48dp" android:gravity="center" android:paddingHorizontal="6dp" android:background="?attr/selectableItemBackground" android:paddingVertical="4dp" android:textColor="@color/brand" android:textSize="12sp" android:visibility="gone" />
+   <TextView android:id="@+id/rooms_info" android:layout_width="48dp" android:layout_height="48dp" android:gravity="center" android:text="ⓘ" android:textColor="@color/brand" android:contentDescription="@string/rooms_info" />
   </LinearLayout>
-  <TextView android:id="@+id/rooms_mine" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:paddingVertical="4dp" android:textColor="@color/brand" android:textSize="12sp" android:visibility="gone" />
   <EditText android:id="@+id/rooms_search" style="@style/PaperSearch" android:layout_width="match_parent" android:layout_height="48dp" android:hint="@string/rooms_search" android:inputType="text" android:importantForAutofill="no" />
-  <LinearLayout android:id="@+id/rooms_time_tools" android:layout_width="match_parent" android:layout_height="54dp" android:gravity="center_vertical" android:layout_marginTop="6dp">
-   <CheckBox android:id="@+id/rooms_future" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:text="@string/rooms_find_interval" android:textSize="13sp" />
+  <LinearLayout android:id="@+id/rooms_time_tools" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="6dp">
+   <CheckBox android:id="@+id/rooms_future" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="48dp" android:layout_weight="1" android:text="@string/rooms_find_interval" android:textSize="13sp" />
    <Spinner android:id="@+id/rooms_floor" style="@style/PaperSelector" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:contentDescription="@string/rooms_floor_all" />
   </LinearLayout>
   <LinearLayout android:id="@+id/rooms_time_controls" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
@@ -21,14 +20,16 @@
     <Button android:id="@+id/rooms_find" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:paddingHorizontal="4dp" android:text="@string/rooms_find_action" />
    </LinearLayout>
   </LinearLayout>
-  <HorizontalScrollView android:id="@+id/rooms_filter_scroll" android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none" android:layout_marginTop="4dp">
+  <HorizontalScrollView android:id="@+id/rooms_filter_scroll" android:layout_width="match_parent" android:layout_height="wrap_content" android:requiresFadingEdge="horizontal" android:fadingEdgeLength="12dp" android:layout_marginTop="4dp">
    <com.google.android.material.chip.ChipGroup android:id="@+id/rooms_filters" android:layout_width="wrap_content" android:layout_height="wrap_content" app:singleSelection="true" app:singleLine="true" app:selectionRequired="true" />
   </HorizontalScrollView>
  </LinearLayout>
- <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp">
+  <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/divider" />
+ </com.google.android.material.appbar.AppBarLayout>
+ <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior">
   <androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:id="@+id/swipe" android:layout_width="match_parent" android:layout_height="match_parent">
-   <androidx.recyclerview.widget.RecyclerView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:paddingBottom="20dp" />
+   <androidx.recyclerview.widget.RecyclerView android:id="@+id/list" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:paddingHorizontal="8dp" android:paddingTop="4dp" android:scrollbars="vertical" android:paddingBottom="20dp" />
   </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
-  <TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center" android:gravity="center" android:padding="24dp" android:textColor="@color/ink_muted" />
+  <TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="top" android:gravity="center" android:padding="24dp" android:textColor="@color/ink_muted" />
  </FrameLayout>
-</edu.sustech.mobile.ui.PaperColumn>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -33,7 +33,8 @@ class MyRoomsFragment : ListFragment<RoomReservation>(R.layout.fragment_rooms) {
         view.findViewById<View>(R.id.rooms_search).visibility = View.GONE
         view.findViewById<View>(R.id.rooms_filter_scroll).visibility = View.GONE
         view.findViewById<View>(R.id.rooms_time_tools).visibility = View.GONE
-        view.findViewById<View>(R.id.rooms_page_caption).visibility = View.GONE
+        note?.minHeight = (48 * resources.displayMetrics.density).toInt()
+        note?.gravity = android.view.Gravity.CENTER_VERTICAL
         view.findViewById<View>(R.id.rooms_info).visibility = View.GONE
         view.findViewById<View>(R.id.rooms_mine).visibility = View.GONE
     }
