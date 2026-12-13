@@ -1,33 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical">
-
-    <TextView
-        android:id="@+id/booking_summary"
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_gravity="center_horizontal" android:orientation="vertical">
+ <com.google.android.material.appbar.AppBarLayout android:id="@+id/booking_bar" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@color/surface" app:elevation="0dp">
+ <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"  app:layout_scrollFlags="scroll|enterAlways|snap">
+    <com.google.android.material.chip.ChipGroup
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingStart="16dp"
-        android:paddingTop="10dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="2dp"
-        android:textColor="@color/ink_muted"
-        android:textSize="13sp" />
+        android:paddingHorizontal="12dp"
+        app:chipSpacingVertical="0dp">
 
-    <TextView
-        android:id="@+id/booking_date"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:padding="8dp"
-        android:textColor="@color/brand"
-        android:textStyle="bold"
-        android:clickable="true"
-        android:focusable="true" />
+        <Button
+            android:id="@+id/booking_date"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:textColor="@color/brand" />
 
-    <EditText
+        <TextView
+            android:id="@+id/booking_summary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:gravity="center_vertical"
+            android:textColor="@color/ink_muted"
+            android:textSize="13sp" />
+    </com.google.android.material.chip.ChipGroup>
+
+    <EditText style="@style/PaperSearch" android:minHeight="48dp"
         android:id="@+id/booking_search"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -46,7 +45,7 @@
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:scrollbars="none">
+        android:requiresFadingEdge="horizontal" android:fadingEdgeLength="14dp" android:scrollbars="horizontal">
 
         <com.google.android.material.chip.ChipGroup
             android:id="@+id/booking_filters"
@@ -59,17 +58,15 @@
             app:selectionRequired="true" />
     </HorizontalScrollView>
 
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
-
+ </LinearLayout>
+ </com.google.android.material.appbar.AppBarLayout>
+ <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent" app:layout_behavior="@string/appbar_scrolling_view_behavior">
         <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
             android:id="@+id/swipe"
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
-            <androidx.recyclerview.widget.RecyclerView
+            <androidx.recyclerview.widget.RecyclerView android:scrollbars="vertical"
                 android:id="@+id/list"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
@@ -88,4 +85,4 @@
             android:textColor="@color/ink_muted"
             android:textSize="14sp" />
     </FrameLayout>
-</LinearLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

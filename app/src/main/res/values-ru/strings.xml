@@ -187,7 +187,7 @@
     <string name="booking_needs_approval">Требуется согласование</string>
     <string name="booking_bookable_days">Бронирование за %1$d дней</string>
     <string name="booking_no_meetings">У вас нет броней.</string>
-    <string name="booking_online_note">Данные бронирования загружаются из публичного сервиса E-Hall; может потребоваться вход в аккаунт.</string>
+    <string name="booking_online_note">E-Hall · Может потребоваться вход</string>
     <string name="booking_sign_in_required">Войдите снова, чтобы загрузить данные бронирования.</string>
     <string name="booking_endpoint_not_found">Сервис бронирования отклонил запрос. Обновите экран или войдите снова.</string>
     <string name="booking_slots_unavailable">Не удалось загрузить интервалы. Обновите экран или войдите снова.</string>
@@ -210,7 +210,7 @@
     <string name="service_faculty_summary">Справочник сотрудников и контакты</string>
     <string name="service_exchange">Программы обмена</string>
     <string name="service_exchange_summary">Студенческий обмен и обучение за рубежом</string>
-    <string name="ws_no_programs">Сейчас программы обмена не указаны.</string>
+    <string name="ws_no_programs">Нет подходящих программ обмена.</string>
     <string name="service_rooms">Комнаты для занятий</string>
     <string name="service_rooms_summary">Свободные комнаты библиотеки сейчас</string>
     <string name="rooms_refused">Сервис записи библиотеки отклонил запрос. Попробуйте ещё раз, а если повторяется — проверьте вход на официальной странице.</string>
@@ -660,4 +660,5 @@
     <string name="eval_save_unconfirmed">Часть ответов могла сохраниться. Загрузите анкету и проверьте её перед повторным сохранением.</string>
     <string name="eval_unavailable">Не удалось открыть оценку. Повторите или откройте TIS.</string>
     <string name="eval_remote_changes">Часть правок конфликтует с новыми ответами TIS. Сохранены ответы TIS.</string>
+    <string name="booking_summary">Доступно %1$d из %2$d</string>
 </resources>

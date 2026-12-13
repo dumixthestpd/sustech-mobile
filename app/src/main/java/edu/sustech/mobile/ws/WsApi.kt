@@ -6,6 +6,7 @@ import edu.sustech.mobile.core.Cache
 import edu.sustech.mobile.sso.CasLogin
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.HttpUrl.Companion.toHttpUrl
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.IOException
@@ -50,13 +51,44 @@ data class WsProgramPage(
  */
 class WsApi(private val http: OkHttpClient) {
 
+    fun filterOptions(): Map<String, Map<String, String>> = Cache.get("ws.programs.options", Cache.TTL_LIST) {
+        authenticated {
+            val (token, stamp) = session()
+            filters.mapValues { (_, path) ->
+                val url = "$BASE/$path".toHttpUrl().newBuilder()
+                    .addQueryParameter("ts", stamp).addQueryParameter("userToken", token).build()
+                val body = get(url.toString())
+                val array = try { JSONArray(body) } catch (_: org.json.JSONException) {
+                    throw ApiException("ws: invalid dictionary", signInRequired = true)
+                }
+                buildMap {
+                    for (i in 0 until array.length()) {
+                        val row = array.getJSONObject(i)
+                        val id = row.optString("id")
+                        val label = WsText.decode(row.optString("text"))
+                        if (id.isNotBlank() && id != "null" && label.isNotBlank()) put(id, label)
+                    }
+                    if (isEmpty()) throw ApiException("ws: empty dictionary")
+                }
+            }
+        }
+    }
+
     /** Local search must include every page, not only the first 24 projects. */
-    fun catalog(): List<WsProgram> = Cache.get("ws.programs.catalog", Cache.TTL_LIST) {
+    fun catalog(selected: Map<String, String> = emptyMap()): List<WsProgram> {
+        require(filters.keys.containsAll(selected.keys))
+        val query = "$BASE/".toHttpUrl().newBuilder().apply {
+            selected.toSortedMap().forEach { (key, id) -> addQueryParameter(key, id) }
+        }.build().encodedQuery?.let { "&$it" }.orEmpty()
+        return Cache.get("ws.programs.catalog$query", Cache.TTL_LIST) { loadCatalog(query) }
+    }
+
+    private fun loadCatalog(query: String): List<WsProgram> {
         val rows = mutableListOf<WsProgram>()
         val seen = mutableSetOf<String>()
         var page = 1
         while (true) {
-            val reply = programs(page, 100)
+            val reply = authenticated { read(page, 100, query) }
             for (row in reply.programs) {
                 if (row.id.isBlank() || !seen.add(row.id)) throw ApiException("ws: incomplete or repeated catalog page")
                 rows.add(row)
@@ -65,7 +97,7 @@ class WsApi(private val http: OkHttpClient) {
             if (reply.programs.isEmpty()) throw ApiException("ws: catalog ended before its reported total")
             page++
         }
-        rows.toList()
+        return rows.toList()
     }
 
     @Volatile
@@ -74,23 +106,32 @@ class WsApi(private val http: OkHttpClient) {
     @Volatile
     private var ts: String? = null
 
-    fun programs(page: Int = 1, pageSize: Int = 24): WsProgramPage = try {
-        read(page, pageSize)
+    fun programs(page: Int = 1, pageSize: Int = 24): WsProgramPage = authenticated { read(page, pageSize) }
+
+    private fun <T> authenticated(block: () -> T): T = try {
+        block()
     } catch (e: ApiException) {
         // The per-session token goes stale with the cookies; re-establish once
         // rather than showing a sign-in error to someone who is signed in.
         if (!e.signInRequired) throw e
         token = null
         ts = null
-        read(page, pageSize)
+        block()
     }
 
-    private fun read(page: Int, pageSize: Int): WsProgramPage {
+    private fun read(page: Int, pageSize: Int, query: String = ""): WsProgramPage {
         val (userToken, tsValue) = session()
-        val body = get(
-            "$BASE/StudentExchange_2247/GetShortProjectListForStudent.do" +
-                "?pageSize=$pageSize&currentPageIndex=$page&ts=$tsValue&userToken=$userToken",
-        )
+        val params = "?pageSize=$pageSize&currentPageIndex=$page&ts=$tsValue&userToken=$userToken$query"
+        val endpoint = "$BASE/StudentExchange_2247/GetShortProjectList"
+        // The list endpoint returns HTML when a valid filter has no matches.
+        if (page == 1 && query.isNotEmpty()) {
+            val countBody = get("${endpoint}CountForStudent.do$params")
+            val total = try { JSONObject(countBody).getInt("RecordCount") } catch (_: org.json.JSONException) {
+                throw ApiException("ws: invalid count", signInRequired = true)
+            }
+            if (total == 0) return WsProgramPage(0, page, pageSize, emptyList())
+        }
+        val body = get("${endpoint}ForStudent.do$params")
         val json = try {
             JSONObject(body)
         } catch (e: Exception) {
@@ -189,6 +230,17 @@ class WsApi(private val http: OkHttpClient) {
     }
 
     companion object {
+        val filters = linkedMapOf(
+            "StudentExchangeProjectGradeID" to "Dict/DictOptionList.do?itemName=StudentExchangeProjectGradeID",
+            "YearCode" to "Dict/GetYearCodeNameList.do?prevNum=5&nextNum=2",
+            "StudentExchangeProjectTimeID" to "Dict/DictOptionList.do?itemName=StudentExchangeProjectTimeID",
+            "Catagory2ID" to "Dict/DictOptionList.do?itemName=StudentExchangeOutCatagoryID",
+            "StudentExchangeProjectClassID" to "Dict/DictOptionList.do?itemName=StudentExchangeProjectClassID",
+            "AgencyCode" to "SchoolProject/GetProjectAgencyCodeKey.do",
+            "RegionCode" to "Dict/GetRegionListHomeList_2247.do",
+            "ProjectStatusID" to "Dict/GetProjectStatus.do",
+        )
+
         const val BASE = "https://ws.sustech.edu.cn"
         const val HOME = "$BASE/SUSTechHome.aspx"
         private const val CAS_HOST = "cas.sustech.edu.cn"

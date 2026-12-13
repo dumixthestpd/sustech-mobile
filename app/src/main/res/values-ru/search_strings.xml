@@ -22,4 +22,17 @@
     <string name="rooms_interval_closed">Закрыто</string>
     <string name="rooms_interval_unknown">Не подтверждено</string>
     <string name="rooms_interval_future_closed">Только календарь: бронирование на эту дату ещё не открыто.</string>
+    <string name="ws_filters">Фильтры</string>
+    <string name="ws_any">Все</string>
+    <string name="ws_apply">Применить</string>
+    <string-array name="ws_fields">
+        <item>Источник</item>
+        <item>Год</item>
+        <item>Период обмена</item>
+        <item>Тип проекта</item>
+        <item>Характер проекта</item>
+        <item>Факультет</item>
+        <item>Страна или регион</item>
+        <item>Статус заявок</item>
+    </string-array>
 </resources>

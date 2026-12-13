@@ -22,4 +22,17 @@
     <string name="rooms_interval_closed">Closed</string>
     <string name="rooms_interval_unknown">Unconfirmed</string>
     <string name="rooms_interval_future_closed">Calendar only: reservations are not open for this date.</string>
+    <string name="ws_filters">Filters</string>
+    <string name="ws_any">Any</string>
+    <string name="ws_apply">Apply</string>
+    <string-array name="ws_fields">
+        <item>Source</item>
+        <item>Year</item>
+        <item>Exchange period</item>
+        <item>Project type</item>
+        <item>Nature</item>
+        <item>Department</item>
+        <item>Country or region</item>
+        <item>Application status</item>
+    </string-array>
 </resources>

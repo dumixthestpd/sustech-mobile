@@ -79,6 +79,8 @@ class BookingRoomsFragment : ListFragment<BookingRoom>(R.layout.fragment_booking
     }
 
     override fun onReady(view: View) {
+        val bar = view.findViewById<View>(R.id.booking_bar)
+        swipe.setOnChildScrollUpCallback { _, _ -> bar.top < 0 || list.canScrollVertically(-1) }
         summary = view.findViewById(R.id.booking_summary)
         date = view.findViewById(R.id.booking_date)
         date.text = selectedDate.toString()
@@ -109,6 +111,8 @@ class BookingRoomsFragment : ListFragment<BookingRoom>(R.layout.fragment_booking
             filters.addView(chip)
         }
         filters.check(filters.getChildAt(0).id)
+        summary.text = ""
+        showEmpty(false, "")
     }
 
     override suspend fun fetch(): List<BookingRoom> = App.booking.rooms(keyword = query)
@@ -129,7 +133,7 @@ class BookingRoomsFragment : ListFragment<BookingRoom>(R.layout.fragment_booking
         }
         adapter.submit(shown)
         showEmpty(shown.isEmpty(), emptyText())
-        summary.text = getString(R.string.booking_summary, all.count { it.available }, all.size, selectedDate.toString())
+        summary.text = getString(R.string.booking_summary, all.count { it.available }, all.size)
     }
 
     override fun bindRow(view: View, item: BookingRoom, position: Int) {

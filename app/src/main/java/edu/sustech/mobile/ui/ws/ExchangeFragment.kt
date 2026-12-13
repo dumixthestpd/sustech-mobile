@@ -5,7 +5,11 @@ import android.widget.TextView
 import android.widget.EditText
 import android.widget.Spinner
 import android.widget.ArrayAdapter
-import android.widget.AdapterView
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
+import edu.sustech.mobile.core.runIo
 import android.widget.CheckBox
 import android.os.Bundle
 import androidx.core.widget.doAfterTextChanged
@@ -28,28 +32,58 @@ import edu.sustech.mobile.ws.WsSearch
 class ExchangeFragment : ListFragment<WsProgram>(R.layout.fragment_exchange_programs) {
     private var all = emptyList<WsProgram>()
     private var query = ""
-    private var year = ""
-    private var region = ""
-    private var type = ""
+    @Volatile private var selected = emptyMap<String, String>()
+    private var labels = emptyMap<String, String>()
+    private var dialog: AlertDialog? = null
+    private var ready = false
     private var eligible = false
     private var count: TextView? = null
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
         query = state?.getString("query").orEmpty()
-        year = state?.getString("year").orEmpty()
-        region = state?.getString("region").orEmpty()
-        type = state?.getString("type").orEmpty()
+        selected = WsApi.filters.keys.mapNotNull { key -> state?.getString(key)?.let { key to it } }.toMap()
+        labels = selected.mapValues { (key, id) -> state?.getString("label$key") ?: id }
         eligible = state?.getBoolean("eligible") ?: false
     }
 
     override fun onSaveInstanceState(state: Bundle) {
         super.onSaveInstanceState(state)
-        state.putString("query", query); state.putString("year", year)
-        state.putString("region", region); state.putString("type", type); state.putBoolean("eligible", eligible)
+        state.putString("query", query)
+        state.putBoolean("eligible", eligible)
+        selected.forEach { (key, value) ->
+            state.putString(key, value)
+            state.putString("label$key", labels[key])
+        }
+    }
+
+    override fun onDestroyView() {
+        dialog?.dismiss()
+        dialog = null
+        count = null
+        ready = false
+        super.onDestroyView()
     }
 
     override fun onReady(view: View) {
+        renderSelection(view)
+        view.findViewById<TextView>(R.id.ws_filters).setOnClickListener { button ->
+            button.isEnabled = false
+            (button as TextView).text = getString(R.string.empty_loading)
+            viewLifecycleOwner.runIo(
+                block = { App.ws.filterOptions() },
+                onOk = { options ->
+                    button.isEnabled = true
+                    renderSelection(view)
+                    choose(view, options)
+                },
+                onErr = {
+                    button.isEnabled = true
+                    renderSelection(view)
+                    Toast.makeText(requireContext(), errorText(it), Toast.LENGTH_LONG).show()
+                },
+            )
+        }
         count = view.findViewById(R.id.ws_results)
         view.findViewById<EditText>(R.id.ws_search).apply {
             setText(query)
@@ -60,10 +94,9 @@ class ExchangeFragment : ListFragment<WsProgram>(R.layout.fragment_exchange_prog
             setOnCheckedChangeListener { _, checked -> eligible = checked; applyFilters() }
         }
         view.findViewById<View>(R.id.ws_clear).setOnClickListener {
-            year = ""; region = ""; type = ""
             view.findViewById<EditText>(R.id.ws_search).setText("")
             view.findViewById<CheckBox>(R.id.ws_eligible).isChecked = false
-            buildFacets(view); applyFilters()
+            update(view, emptyMap(), emptyMap())
         }
     }
 
@@ -73,43 +106,78 @@ class ExchangeFragment : ListFragment<WsProgram>(R.layout.fragment_exchange_prog
 
     override fun emptyText() = getString(R.string.ws_no_programs)
 
-    override suspend fun fetch(): List<WsProgram> = App.ws.catalog()
+    override suspend fun fetch(): List<WsProgram> = App.ws.catalog(selected)
 
     override fun onLoaded(rows: List<WsProgram>) {
         all = rows
-        view?.let { buildFacets(it) }
+        ready = true
         applyFilters()
     }
 
-    private fun buildFacets(view: View) {
-        facet(view, R.id.ws_year, R.string.ws_year_all, all.map { it.year }.sortedDescending(), year) { year = it }
-        facet(view, R.id.ws_region, R.string.ws_region_all, all.map { it.region }.sorted(), region) { region = it }
-        facet(view, R.id.ws_type, R.string.ws_type_all, all.map { it.type }.sorted(), type) { type = it }
-    }
-
-    private fun facet(view: View, id: Int, title: Int, values: List<String>, current: String, set: (String) -> Unit) {
-        val options = listOf("") + values.filter { it.isNotBlank() }.distinct()
-        view.findViewById<Spinner>(id).apply {
-            onItemSelectedListener = null
-            adapter = ArrayAdapter(requireContext(), R.layout.paper_spinner_item,
-                options.map { it.ifEmpty { getString(title) } }).apply {
-                setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-            }
-            val selected = options.indexOf(current).coerceAtLeast(0)
-            setSelection(selected)
-            set(options[selected])
-            onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-                override fun onNothingSelected(parent: AdapterView<*>?) = Unit
-                override fun onItemSelected(parent: AdapterView<*>?, child: View?, position: Int, id: Long) {
-                    set(options[position]); applyFilters()
-                }
-            }
+    private fun renderSelection(view: View) {
+        val title = getString(R.string.ws_filters)
+        view.findViewById<TextView>(R.id.ws_filters).text =
+            if (selected.isEmpty()) title else "$title (${selected.size})"
+        view.findViewById<TextView>(R.id.ws_summary).apply {
+            text = labels.values.joinToString(" · ")
+            visibility = if (labels.isEmpty()) View.GONE else View.VISIBLE
         }
     }
 
+    private fun update(view: View, ids: Map<String, String>, names: Map<String, String>) {
+        val changed = selected != ids
+        selected = ids
+        labels = names
+        renderSelection(view)
+        if (!changed && ready) return applyFilters()
+        ready = false
+        all = emptyList()
+        adapter.submit(all)
+        count?.text = ""
+        showEmpty(false, "")
+        load()
+    }
+
+    private fun choose(view: View, options: Map<String, Map<String, String>>) {
+        val context = requireContext()
+        val titles = resources.getStringArray(R.array.ws_fields)
+        val pad = (20 * resources.displayMetrics.density).toInt()
+        val body = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(pad, pad / 2, pad, pad / 2)
+        }
+        val controls = WsApi.filters.keys.mapIndexed { index, key ->
+            val values = options.getValue(key)
+            val ids = listOf("") + values.keys
+            val spinner = Spinner(context, Spinner.MODE_DIALOG).apply {
+                prompt = titles[index]
+                contentDescription = prompt
+                minimumHeight = (48 * resources.displayMetrics.density).toInt()
+                adapter = ArrayAdapter(context, android.R.layout.simple_spinner_item,
+                    listOf(getString(R.string.ws_any)) + values.values).apply {
+                    setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                }
+                setSelection(ids.indexOf(selected[key]).coerceAtLeast(0))
+            }
+            body.addView(TextView(context).apply { text = titles[index]; setTextColor(context.getColor(R.color.brand)) })
+            body.addView(spinner, -1, -2)
+            key to { ids[spinner.selectedItemPosition.coerceAtLeast(0)] }
+        }
+        dialog = AlertDialog.Builder(context).setTitle(R.string.ws_filters)
+            .setView(ScrollView(context).apply { addView(body); isVerticalScrollBarEnabled = true })
+            .setNeutralButton(R.string.filters_clear) { _, _ ->
+                update(view, emptyMap(), emptyMap())
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.ws_apply) { _, _ ->
+                val ids = controls.associate { (key, read) -> key to read() }.filterValues { it.isNotEmpty() }
+                update(view, ids, ids.mapValues { (key, id) -> options.getValue(key).getValue(id) })
+            }.show()
+    }
+
     private fun applyFilters() {
-        if (!isAdded) return
-        val rows = WsSearch.filter(all, query, year, region, type, eligible)
+        if (!isAdded || !ready) return
+        val rows = WsSearch.filter(all, query, "", "", "", eligible)
         adapter.submit(rows)
         showEmpty(rows.isEmpty(), emptyText())
         count?.text = getString(R.string.ws_search_count, rows.size, all.size)
@@ -124,7 +192,7 @@ class ExchangeFragment : ListFragment<WsProgram>(R.layout.fragment_exchange_prog
         }
         view.findViewById<TextView>(R.id.ws_program_name).text = item.name
 
-        val where = listOf(item.region, item.school, item.type)
+        val where = listOf(item.region, item.school)
             .filter { it.isNotBlank() }
             .joinToString(" · ")
         val meta = view.findViewById<TextView>(R.id.ws_program_where)

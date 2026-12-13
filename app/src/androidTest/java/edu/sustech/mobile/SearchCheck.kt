@@ -1,5 +1,6 @@
 package edu.sustech.mobile
 
+import androidx.core.view.descendants
 import android.app.Activity
 import android.app.Instrumentation
 import android.content.Intent
@@ -30,10 +31,14 @@ class SearchCheck(private val instrument: Instrumentation) {
         val result = Bundle()
         try {
             Cache.clear()
-            Cache.get("ws.programs.catalog", 600000) { listOf(
+            val rows = Cache.get("ws.programs.catalog", 600000) { listOf(
                 WsProgram("1", "Oxford research", "UK", "Oxford", "Short", "", "", true, "", "", "2027"),
                 WsProgram("2", "Oxford summer", "UK", "Oxford", "Short", "", "", false, "", "", "2026"),
                 WsProgram("3", "Late page project", "US", "Yale", "Long", "", "", true, "", "", "2027")) }
+            Cache.get("ws.programs.catalog&YearCode=2027", 600000) { rows.filter { it.year == "2027" } }
+            Cache.get("ws.programs.options", 600000) {
+                edu.sustech.mobile.ws.WsApi.filters.keys.associateWith { mapOf("2027" to "2027") }
+            }
             activity = instrument.startActivitySync(Intent(instrument.targetContext, UploadActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) as AppCompatActivity
             ui {
                 activity.setContentView(FrameLayout(activity).apply { id = R.id.service_container })
@@ -42,7 +47,16 @@ class SearchCheck(private val instrument: Instrumentation) {
             await("Late page project")
             ui { activity.findViewById<EditText>(R.id.ws_search).setText("Oxford") }
             waitCount(2)
-            select(R.id.ws_year, "2027")
+            ui { activity.findViewById<android.view.View>(R.id.ws_filters).performClick() }
+            await(activity.getString(R.string.ws_any))
+            ui {
+                val root = android.view.inspector.WindowInspector.getGlobalWindowViews().last()
+                val controls = (root as android.view.ViewGroup).descendants.filterIsInstance<Spinner>().toList()
+                check(controls.size == 8)
+                controls[1].setSelection(1)
+                root.findViewById<Button>(android.R.id.button1).performClick()
+            }
+            waitCount(1)
             ui { activity.findViewById<CheckBox>(R.id.ws_eligible).isChecked = true }
             waitCount(1); await("Oxford research"); shot("ws-search.png")
             ui { activity.findViewById<android.view.View>(R.id.ws_clear).performClick() }

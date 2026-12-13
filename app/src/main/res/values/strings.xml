@@ -202,12 +202,12 @@
     <string name="booking_needs_approval">Needs approval</string>
     <string name="booking_bookable_days">Bookable %1$d days ahead</string>
     <string name="booking_no_meetings">You have no venue bookings.</string>
-    <string name="booking_online_note">Booking data loads from the public E-Hall service; your school account may be required.</string>
+    <string name="booking_online_note">E-Hall · Sign-in may be required</string>
     <string name="booking_sign_in_required">Sign in again to load booking data.</string>
     <string name="booking_endpoint_not_found">The booking service rejected this request. Refresh or sign in again.</string>
     <string name="booking_slots_unavailable">Time slots could not be loaded. Refresh or sign in again.</string>
     <string name="booking_slots_estimated">Live conflicts could not be read; statuses show the room bookable window.</string>
-    <string name="booking_summary">%1$d of %2$d venues available · %3$s</string>
+    <string name="booking_summary">%1$d of %2$d venues available</string>
     <string name="booking_filter_all">All</string>
     <string name="booking_filter_available">Available</string>
     <string name="booking_filter_unavailable">Unavailable</string>
@@ -234,7 +234,7 @@
     <string name="service_faculty_summary">Staff directory and contact lookup</string>
     <string name="service_exchange">Exchange programs</string>
     <string name="service_exchange_summary">Student exchange and study-abroad listings</string>
-    <string name="ws_no_programs">No exchange programmes are listed right now.</string>
+    <string name="ws_no_programs">No matching exchange programmes.</string>
     <string name="service_rooms">Discussion rooms</string>
     <string name="service_rooms_summary">Library rooms free right now</string>
     <string name="rooms_refused">The library\'s booking service refused this request. Try again, and if it repeats check your sign-in on its official page.</string>

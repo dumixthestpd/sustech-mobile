@@ -22,4 +22,17 @@
     <string name="rooms_interval_closed">未开放</string>
     <string name="rooms_interval_unknown">未确认</string>
     <string name="rooms_interval_future_closed">该日期尚未开放预约，仅供查看日历。</string>
+    <string name="ws_filters">筛选</string>
+    <string name="ws_any">不限</string>
+    <string name="ws_apply">应用</string>
+    <string-array name="ws_fields">
+        <item>项目来源</item>
+        <item>项目年度</item>
+        <item>交流时段</item>
+        <item>项目类型</item>
+        <item>项目性质</item>
+        <item>院系</item>
+        <item>国家或地区</item>
+        <item>报名状态</item>
+    </string-array>
 </resources>
