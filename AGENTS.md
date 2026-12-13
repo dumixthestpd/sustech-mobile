@@ -26,3 +26,8 @@ Read `CONTRIBUTING.md` and `.github/MAINTAINER-REVIEW.md` before accepting a PR.
 
 Do not publish a Mobile release before device verification and explicit owner acceptance.
 Preserve all existing signing keys, widget/shortcut component IDs, and saved preferences.
+
+## Documentation
+
+Keep README.md a brief project overview. Put feature instructions in docs/guide.md,
+data attribution in docs/credits.md and release changes in CHANGELOG.md or RELEASE_NOTES.md.
