@@ -1,25 +1,6 @@
 # Data and credits
 
-## Related projects
-
-- **[sustech_survival](https://github.com/dumixthestpd/sustech_survival)** — the Python client this app's TIS wire semantics come from
-- **[sustech-cli](https://github.com/wormforce/sustech-cli)** — the TypeScript client the print wire semantics come from
-
-## Service and data sources
-
-- **Campus shuttle** — [sustech.online](https://sustech.online) (`buseta.sustcra.com`), CC BY-SA 4.0.
-  API only; none of its data is redistributed in this repo.
-- **Library occupancy and catalogue** — `lib.sustech.edu.cn` and SUSTech's Ex Libris Primo.
-- **Faculty directory** — public names, titles, departments, and profile links from the official
-  [Chinese roster](https://www.sustech.edu.cn/zh/letter/) and its English alphabet pages. The
-  compact snapshot is bundled in the APK for local search; individual profiles open on demand.
-  Refresh it with `python3 tools/crawl_faculty_directory.py`.
-- **Academic calendar** — mirrored from
-  [`dumixthestpd/sustech-calendar`](https://github.com/dumixthestpd/sustech-calendar) at a pinned
-  commit and bundled in the APK, so the app can tell a holiday from a teaching day with no network.
-  See the [calendar snapshot](../app/src/main/assets/calendar/README.md) for the pin.
-- **Weather** — `api.sustech.online/weather`. **Air quality** —
-  [Open-Meteo](https://open-meteo.com) (CC BY 4.0).
+See the [project credits](../README.md#data--credits) for campus data sources and licenses.
 
 ## Emergency data
 

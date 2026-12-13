@@ -32,7 +32,7 @@ real-device CAPTCHA validation. A normal login or a simulated challenge alone ca
 demonstrate that the university accepts verification in WebView. Share only the device,
 app version and which services passed. Never share passwords, cookies or callback URLs.
 
-**Remove account** on the Account tab clears credentials and sessions.
+**Forget account** on the Account tab clears credentials and sessions.
 
 Printing needs the campus network (or a VPN back to campus) — PMS answers 403 from outside. You can
 check your account state in the Account tab.

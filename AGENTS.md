@@ -29,5 +29,6 @@ Preserve all existing signing keys, widget/shortcut component IDs, and saved pre
 
 ## Documentation
 
-Keep README.md a brief project overview. Put feature instructions in docs/guide.md,
-data attribution in docs/credits.md and release changes in CHANGELOG.md or RELEASE_NOTES.md.
+Preserve the historical README layout and author voice. Keep feature summaries and credits
+there. Put step-by-step instructions in docs/guide.md and release changes in CHANGELOG.md
+or RELEASE_NOTES.md.
