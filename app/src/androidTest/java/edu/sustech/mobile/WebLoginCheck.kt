@@ -40,7 +40,7 @@ class WebLoginCheck(private val instrument: Instrumentation) {
                 SystemClock.sleep(300)
                 instrument.runOnMainSync {
                     val web = activity.findViewById<WebView>(R.id.web_cas)
-                    official = web != null && web.progress == 100 && web.isShown &&
+                    official = web != null && web.importantForAutofill == View.IMPORTANT_FOR_AUTOFILL_YES && web.progress == 100 && web.isShown &&
                         web.url?.startsWith("https://cas.sustech.edu.cn/cas/login?service=") == true &&
                         !web.title.isNullOrBlank()
                 }

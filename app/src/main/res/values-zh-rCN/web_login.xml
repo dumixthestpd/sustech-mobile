@@ -2,7 +2,7 @@
     <string name="web_login">网页登录（实验性）</string>
     <string name="web_renew">重新网页登录</string>
     <string name="web_session_note">仅保存已验证的服务会话，过期后请重新网页登录。</string>
-    <string name="web_intro">请在学校统一认证页手动登录并完成验证。App 不读取网页密码。\n\n开始会清除本应用内置网页的登录状态。测试使用独立会话，原生账号在你确认替换前保持不变。</string>
+    <string name="web_intro">点学校登录页的输入框，可用系统密码管理器填入已保存的学号和密码。请自行完成验证码。\n\n开始会清除本应用内置网页的登录状态。测试使用独立会话，原生账号在你确认替换前保持不变。</string>
     <string name="web_begin">前往学校登录页</string>
     <string name="web_checking">正在验证 %1$s…</string>
     <string name="web_result">已验证 %1$d / %2$d 项服务</string>
@@ -12,4 +12,9 @@
     <string name="web_replace">使用此会话会移除原账号、保存的密码和提醒设置。未验证的服务可能无法使用。取消可保留原账号。</string>
     <string name="web_use">使用此会话</string>
     <string name="web_retry">重新测试</string>
+    <string name="web_location">网页登录（账号 → 个人信息）</string>
+    <string name="web_failure_title">登录未完成</string>
+    <string name="web_suggestion">%1$s\n\n可以尝试在学校网页上登录并完成验证。</string>
+    <string name="web_try">尝试网页登录</string>
+    <string name="web_wait">%1$s\n\n请等限制解除后再尝试网页登录。</string>
 </resources>

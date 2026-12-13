@@ -36,6 +36,23 @@ class LoginCheck(private val instrument: Instrumentation) {
             val host = instrument.startActivitySync(Intent(context, HomeSettingsActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) as AppCompatActivity
             activity = host
+            var opened = false
+            ui {
+                val cancel = LoginFeedback.suggestWeb(host, "Login", SignInIssue.CREDENTIALS) { opened = true }
+                cancel.getButton(android.content.DialogInterface.BUTTON_NEGATIVE).performClick()
+            }
+            instrument.waitForIdleSync()
+            check(!opened)
+            ui {
+                val verify = LoginFeedback.suggestWeb(host, "Challenge", SignInIssue.INTERACTIVE) { opened = true }
+                verify.getButton(android.content.DialogInterface.BUTTON_POSITIVE).performClick()
+            }
+            instrument.waitForIdleSync()
+            check(opened)
+            ui {
+                val wait = LoginFeedback.suggestWeb(host, "Wait", SignInIssue.THROTTLED) { error("Throttled") }
+                wait.getButton(android.content.DialogInterface.BUTTON_POSITIVE).performClick()
+            }
             val output = File(context.getExternalFilesDir(null), "login-check").apply { mkdirs() }
             for (night in listOf(false, true)) for (font in listOf(1.0f, 1.3f)) {
                 val config = Configuration(context.resources.configuration).apply {
@@ -53,6 +70,13 @@ class LoginCheck(private val instrument: Instrumentation) {
                     root.setBackgroundColor(background.data)
                     host.setContentView(root)
                     val status = root.findViewById<TextView>(R.id.login_status)
+                    for ((id, hint) in listOf(R.id.input_username to "username", R.id.input_password to "password")) {
+                        val field = root.findViewById<android.widget.EditText>(id)
+                        check(field.autofillHints?.contains(hint) == true)
+                        field.autofill(android.view.autofill.AutofillValue.forText("test"))
+                        check(field.text.toString() == "test")
+                        field.text.clear()
+                    }
                     val school = root.findViewById<MaterialButton>(R.id.login_school_sign_in)
                     for (issue in SignInIssue.values()) {
                         LoginFeedback.show(Session.SignInReport(Session.Access.UNREACHABLE,

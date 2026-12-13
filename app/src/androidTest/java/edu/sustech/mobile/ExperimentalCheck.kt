@@ -80,9 +80,10 @@ class ExperimentalCheck(private val instrument: Instrumentation) {
             ui {
                 val toggle = settings.findViewById<SwitchMaterial>(R.id.experimental_enabled)
                 check(!toggle.isChecked)
-                check(!settings.findViewById<View>(R.id.experimental_web_login).isShown)
+                val location = settings.findViewById<View>(R.id.experimental_web_login)
+                check(location.isShown && !location.isClickable)
                 toggle.performClick()
-                check(settings.findViewById<View>(R.id.experimental_web_login).isShown)
+                check(location.isShown && !location.isClickable)
                 check(ExperimentalFeatures.enabled(context))
                 check(Services.visible(context).any { it.id == "emergency" })
                 settings.findViewById<View>(R.id.experimental_copy_group).performClick()
@@ -102,6 +103,14 @@ class ExperimentalCheck(private val instrument: Instrumentation) {
             check(attempts.size == 2 && attempts.last().`package` == null)
             check(attempts.all { it.dataString == FeedbackGroup.INVITE })
             ui { settings.finish() }
+            val identity = instrument.startActivitySync(AccountSettingsActivity.intent(context,
+                edu.sustech.mobile.ui.AccountSettingsSection.ACCOUNT).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            activities += identity
+            await { identity.findViewById<View>(R.id.web_renew)?.isShown == true }
+            ui {
+                check(identity.findViewById<View>(R.id.web_renew).isClickable)
+                identity.finish()
+            }
             val allowed = instrument.startActivitySync(ServiceActivity.intent(context, Services.emergency)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) as AppCompatActivity
             activities += allowed
@@ -179,7 +188,6 @@ class ExperimentalCheck(private val instrument: Instrumentation) {
                     root.addView(content, LinearLayout.LayoutParams(-1, 0, 1f))
                     LayoutInflater.from(themed).inflate(R.layout.settings_experimental_content, content.findViewById(R.id.account_settings_content), true)
                     content.findViewById<SwitchMaterial>(R.id.experimental_enabled).isChecked = true
-                    content.findViewById<View>(R.id.experimental_web_login).visibility = View.VISIBLE
                     main.setContentView(root)
                 }
                 instrument.waitForIdleSync()

@@ -2,7 +2,6 @@ package edu.sustech.mobile.ui
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.ProgressBar
 import android.widget.TextView
@@ -15,9 +14,9 @@ import edu.sustech.mobile.core.App
 import edu.sustech.mobile.core.AppConfig
 import edu.sustech.mobile.core.SignInIssue
 import edu.sustech.mobile.core.ExperimentalFeatures
+import edu.sustech.mobile.core.ApiException
 import edu.sustech.mobile.core.Credentials
 import edu.sustech.mobile.core.CredentialAttempt
-import edu.sustech.mobile.core.friendly
 import edu.sustech.mobile.core.runIo
 import edu.sustech.mobile.sso.Session
 
@@ -25,6 +24,16 @@ import edu.sustech.mobile.sso.Session
 class LoginActivity : AppCompatActivity() {
 
     private var offerWeb = false
+    private var suggestion: androidx.appcompat.app.AlertDialog? = null
+
+    private fun openWebLogin() {
+        startActivity(Intent(this, WebLoginActivity::class.java))
+    }
+
+    override fun onDestroy() {
+        suggestion?.dismiss()
+        super.onDestroy()
+    }
 
     private fun showWebLogin(button: MaterialButton) {
         offerWeb = true
@@ -53,17 +62,11 @@ class LoginActivity : AppCompatActivity() {
         val button = findViewById<MaterialButton>(R.id.btn_login)
         val status = findViewById<TextView>(R.id.login_status)
         val schoolSignIn = findViewById<MaterialButton>(R.id.login_school_sign_in)
-        if (ExperimentalFeatures.enabled(this) || savedInstanceState?.getBoolean("offer_web") == true ||
+        if (savedInstanceState?.getBoolean("offer_web") == true ||
             Credentials.needsBrowser) {
             showWebLogin(schoolSignIn)
         }
-        schoolSignIn.setOnClickListener {
-            if (offerWeb) {
-                startActivity(Intent(this, WebLoginActivity::class.java))
-                return@setOnClickListener
-            }
-            startActivity(ServicePortalActivity.intent(this, "https://cas.sustech.edu.cn/cas/login"))
-        }
+        schoolSignIn.setOnClickListener { openWebLogin() }
 
         inputSid.setText(Credentials.sid.ifEmpty { AppConfig.lastUsername })
 
@@ -101,46 +104,32 @@ class LoginActivity : AppCompatActivity() {
         progress.visibility = View.VISIBLE
         button.isEnabled = false
         schoolSignIn.isEnabled = false
+        fun finishAttempt(report: Session.SignInReport) {
+            if (isFinishing || isDestroyed) return
+            progress.visibility = View.GONE
+            button.isEnabled = true
+            schoolSignIn.isEnabled = true
+            if (!Credentials.isCurrent(attempt)) return
+            LoginFeedback.show(report, status, schoolSignIn)
+            if (!Credentials.rememberSignInNote(attempt, status.text.toString())) return
+            if (report.access == Session.Access.ACCEPTED) {
+                openMain()
+                return
+            }
+            if (report.issue == SignInIssue.INTERACTIVE || report.issue == SignInIssue.INCOMPLETE ||
+                report.issue == SignInIssue.THROTTLED) {
+                Credentials.discardInteractive(attempt)
+                findViewById<TextInputEditText>(R.id.input_password).text?.clear()
+            }
+            showWebLogin(schoolSignIn)
+            suggestion?.dismiss()
+            suggestion = LoginFeedback.suggestWeb(this, status.text, report.issue, ::openWebLogin)
+        }
         runIo(
             block = { Session.signIn(attempt) },
-            onOk = { report ->
-                progress.visibility = View.GONE
-                button.isEnabled = true
-                schoolSignIn.isEnabled = true
-                if (!Credentials.rememberSignInNote(attempt, report.userMessage(this))) return@runIo
-                // Show (and remember) the reason, not just the verdict.
-                LoginFeedback.show(report, status, schoolSignIn)
-                val needsBrowser = report.issue == SignInIssue.INTERACTIVE || report.issue == SignInIssue.INCOMPLETE
-                if (needsBrowser) {
-                    Credentials.discardInteractive(attempt)
-                    findViewById<TextInputEditText>(R.id.input_password).text?.clear()
-                }
-                if (needsBrowser || ExperimentalFeatures.enabled(this)) showWebLogin(schoolSignIn)
-                if (report.detail.isNotEmpty()) Log.w(TAG, "sign-in: $report.detail")
-                when (report.access) {
-                    Session.Access.ACCEPTED -> openMain()
-
-                    // Only an explicit refusal means the account is wrong.
-                    Session.Access.REFUSED -> {
-                        Toast.makeText(this, R.string.login_rejected, Toast.LENGTH_LONG).show()
-                    }
-
-                    // Printing is campus-only, so "nothing answered" is a
-                    // network fact, not a credential fact: let the user in and
-                    // say what happened.
-                    Session.Access.UNREACHABLE -> {
-                        if (report.issue != null) return@runIo
-                        Toast.makeText(this, R.string.login_unreachable, Toast.LENGTH_LONG).show()
-                        openMain()
-                    }
-                }
-            },
+            onOk = ::finishAttempt,
             onErr = { error ->
-                progress.visibility = View.GONE
-                button.isEnabled = true
-                schoolSignIn.isEnabled = true
-                if (!Credentials.isCurrent(attempt)) return@runIo
-                Toast.makeText(this, error.friendly(this), Toast.LENGTH_LONG).show()
+                finishAttempt(Session.SignInReport(Session.Access.UNREACHABLE, "", (error as? ApiException)?.signInIssue))
             },
         )
     }
@@ -157,7 +146,6 @@ class LoginActivity : AppCompatActivity() {
     }
 
     companion object {
-        private const val TAG = "SustechSignIn"
         const val EXTRA_FORCE_LOGIN = "force_login"
     }
 }

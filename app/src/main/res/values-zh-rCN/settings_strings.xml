@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_account_title">账号与登录</string>
+    <string name="settings_account_title">个人信息</string>
     <string name="settings_display_group">显示与桌面</string>
     <string name="settings_system_group">通知与权限</string>
     <string name="settings_app_group">应用</string>
