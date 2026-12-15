@@ -1,30 +1,34 @@
 # SUSTech Mobile v0.3.32
 
-## 从 v0.3.30 升级
+## Upgrading from v0.3.30
 
-本版包含已撤回的 v0.3.31 中的首页改版，以及之后的修复。已安装 v0.3.31 的用户也可直接升级。支持 Android 8.0 及以上。
+This release includes the Home redesign from the withdrawn v0.3.31 release and the fixes that followed. Users of either version can install the APK in place. Android 8.0 or later is required.
 
-### 首页与 Blackboard
-- 首页卡片和常用服务可拖动排序、隐藏或置顶强调。可选启动页，支持深色模式。
-- 今日课表聚焦当前时段，空档显示下一节课。修正已经结束的课程和考试仍被列为“下一项”的问题。
-- 作业卡片突出剩余时间和截止时刻，可左右切换并打开对应任务。默认隐藏已提交作业，可选择显示成绩和反馈。
-- 截止提醒可同时选择提前 24、6、2、1 小时或自定义时间。同步后会更新改期的提醒，取消已确认提交的作业提醒。需主动开启并授权通知。
+## Home and Blackboard
 
-### 教务、图书馆与交换项目
-- 在“课程与成绩”中查看 TIS 评教，快速填写未答评分、逐题修改并保存草稿。保存后会回读核对，正式提交仍需前往 TIS。社区课程评价独立保留。
-- 研讨间归入图书馆，可按楼层、名称和未来时段查空闲。未取得日历时显示未知。修正馆藏搜索跳错页面的问题。
-- 交换项目支持官网八项组合筛选，包括院系、交流时段和报名状态。“仅可申请”单独判断。修复无匹配项目时误报登录异常的问题。
-- 精简场地预约和研讨间筛选区，改善小屏滚动、长标签与大字号显示。
+- Drag to reorder cards and shortcuts, hide items, highlight the first card and choose a startup screen. Dark mode is available.
+- The timetable focuses on the current part of the day and shows the next class during gaps. Ended classes and exams no longer appear as upcoming.
+- Swipe between assignments, see the time remaining and exact deadline, and open the task directly. Submitted work is hidden by default. You can include it to see published grades and feedback.
+- Choose multiple reminders per deadline, including 24, 6, 2 and 1 hour before it arrives, or add custom times. Sync reschedules changed deadlines and cancels reminders for confirmed submissions. Reminders require opt-in and notification permission.
 
-### 校园服务与桌面
-- 校巴显示方向并支持切换，可手选站点或定位查找附近站点。修正置顶卡片文字对比度、课表时间遮挡等问题。
-- 校园卡二维码页面保持竖屏。新增校园卡、课表、校巴和 BB 截止日期快捷方式。桌面信息组件和常用功能组件支持多种尺寸与独立配置，添加方式取决于系统桌面。
-- 账号设置按类别整理。首页检测到带 APK 的新版时显示更新入口。
+## Academics, library and exchange
 
-### 登录与实验性内容
-- 修复错误凭据导致的登录循环，区分密码错误、验证要求和请求限制。支持 Android 系统自动填充。
-- 实验性功能默认关闭。紧急救助提供分步指引、校内地点选择和拨号入口。网页登录位于“账号 → 个人信息”，登录失败时也可尝试。
-- 网页登录开始时会清除应用内置浏览器的登录状态。确认使用新会话后会移除已保存的账号密码并关闭原账号提醒。仅保留验证通过的服务会话，过期需重新登录。
-- [CAS 人机验证 #9](https://github.com/dumixthestpd/sustech-mobile/issues/9) 仍待受影响设备验证。部分依赖密码的服务在网页登录模式下可能不可用。
+- Teaching evaluation is now part of Courses & grades. Fill unanswered ratings, edit individual answers and save a draft. The app reads the draft back to verify it. Submit the final evaluation on TIS. Community course reviews remain separate.
+- Find discussion rooms under Library and filter by floor, name and future availability. Missing calendar data is marked unknown. Book searches now open the correct holdings tab.
+- Combine all eight official exchange filters, including department, exchange period and application status. Personal eligibility is separate. Empty results no longer trigger a sign-in error.
+- More compact booking filters and clearer scrolling cues improve readability on small screens and with larger fonts.
 
-感谢 @yusancky 对二维码方向、登录流程和构建工作的贡献（#6、#7、#8）。
+## Campus services and Android integration
+
+- Switch shuttle directions, select a stop or use location to find nearby stops. Improved contrast on highlighted cards and removed backgrounds that obscured timetable labels.
+- Campus card QR codes stay in portrait. Add shortcuts for the campus card, timetable, shuttle and Blackboard deadlines. Information and shortcut widgets support multiple sizes and independent settings. Pinning depends on launcher support.
+- Account settings are grouped by category. An update icon appears when a newer stable release includes an APK.
+
+## Sign-in and experimental features
+
+- Fixed a login loop after rejected credentials. The app distinguishes password errors, verification challenges and rate limits. Android autofill is supported.
+- Experimental features are off by default. Emergency help offers step-by-step guidance, campus location selection and dialer links. Web sign-in is available under Account & sign-in and may also be offered after a failed login.
+- Starting web sign-in clears existing in-app browser sessions. Accepting the new session removes saved credentials and disables previous account reminders. Only verified service sessions are retained. Sign in again when they expire.
+- [CAS human verification #9](https://github.com/dumixthestpd/sustech-mobile/issues/9) still needs testing on affected devices. Services requiring a saved password may be unavailable with web sign-in.
+
+Thanks to @yusancky for contributions to QR orientation, sign-in and CI (#6, #7 and #8).
