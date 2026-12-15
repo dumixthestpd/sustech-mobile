@@ -1,6 +1,12 @@
 # Changelog
 
-## Unreleased — 0.3.32-dev
+## 0.3.32 — 2026-12-15
+
+- Add all eight official WS filters, separate eligibility and correct empty results.
+- Improve room, booking and service list layouts and upcoming event selection.
+- Keep campus QR codes in portrait and fix rejected-account login loops.
+- Support Android autofill and opt-in web sign-in with independent service verification.
+  CAPTCHA on affected devices remains under investigation in #9.
 
 - Group Teaching evaluation under Courses & grades and Discussion rooms under Library, removing
   duplicate service cards. Retain old deep links into the corresponding tab, group existing Home
@@ -61,7 +67,7 @@
   permission status and Settings actions in Account, handle the device location switch, and keep
   manual stop selection available after cancellation/denial. The transit list no longer prompts
   on entry; Find nearest stop is its explicit location action.
-- Add a local-test BB deadline reminder page with simultaneous 24/6/2/1-hour selections and
+- Add a BB deadline reminder page with simultaneous 24/6/2/1-hour selections and
   custom decimal-hour offsets. Enabling requires notification access and saved credentials;
   permission alone does not turn reminders on. Schedule native alarms with optional precise
   access, local notifications/deadline links, deduplication and reboot/settings restoration.

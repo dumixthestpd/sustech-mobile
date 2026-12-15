@@ -1,52 +1,30 @@
-> Withdrawn on 2026-11-22 at the owner's request. The v0.3.31 release and APK download
-> were removed because phone screenshots exposed unreadable emphasized bus directions,
-> unreliable nearest-stop selection and other presentation defects. The source tag and
-> local signed APK remain for traceability. The consolidated shipped-feature record below
-> is retained; no replacement release has been published.
+# SUSTech Mobile v0.3.32
 
-# v0.3.31 — Home layout, timetables and campus search
+## 从 v0.3.30 升级
 
-Arrange the home screen in Account, swipe through outstanding Blackboard assignments, and find
-campus services and future discussion-room availability more directly.
+本版包含已撤回的 v0.3.31 中的首页改版，以及之后的修复。已安装 v0.3.31 的用户也可直接升级。支持 Android 8.0 及以上。
 
-- **Home layout:** drag cards and service shortcuts into order and choose which ones appear. The
-  first visible card receives optional green emphasis. Settings save automatically and live only
-  in Account; Home starts with a compact date followed by content. Existing card choices migrate
-  without losing their effective order. Choose Home, Blackboard deadlines or campus bus on launch.
-- **Blackboard work:** hide an assignment from pending work once a submitted attempt is confirmed,
-  including attempts awaiting grading. Swipe between pending assignments and open the exact task.
-  A course-scoped Submitted work page shows published grades, individual attempt scores and teacher
-  feedback. Drafts, unreadable states, unpublished grades and exemptions are distinguished.
-- **Timetable and exams:** Home previews today's complete timetable with a current-time marker.
-  Courses provides day/week grids, overlapping events, classroom locations and TIS exam arrangements;
-  exams without published clock times remain listed separately.
-- **Bus directions:** switch directions or nearby stops directly, with immediate next-stop labels.
-  The optional home bus card remembers the chosen stop and direction and uses the existing
-  live/planned data, including explicit non-operating states.
-- **Exchange projects and discussion rooms:** search/filter the complete WS catalog by university,
-  region, year, project type and eligibility. Search rooms by floor/text and a future continuous
-  time interval; retain the selected date/time when opening a room's calendar and booking sheet.
-- **Presentation:** compact Blackboard announcements, a grouped service catalog and service filters,
-  paper-colored surfaces and responsive card layouts. Air-quality data explicitly states modeled
-  US AQI and its data time, with invalid/stale values rejected.
+### 首页与 Blackboard
+- 首页卡片和常用服务可拖动排序、隐藏或置顶强调。可选启动页，支持深色模式。
+- 今日课表聚焦当前时段，空档显示下一节课。修正已经结束的课程和考试仍被列为“下一项”的问题。
+- 作业卡片突出剩余时间和截止时刻，可左右切换并打开对应任务。默认隐藏已提交作业，可选择显示成绩和反馈。
+- 截止提醒可同时选择提前 24、6、2、1 小时或自定义时间。同步后会更新改期的提醒，取消已确认提交的作业提醒。需主动开启并授权通知。
 
-## Updating
+### 教务、图书馆与交换项目
+- 在“课程与成绩”中查看 TIS 评教，快速填写未答评分、逐题修改并保存草稿。保存后会回读核对，正式提交仍需前往 TIS。社区课程评价独立保留。
+- 研讨间归入图书馆，可按楼层、名称和未来时段查空闲。未取得日历时显示未知。修正馆藏搜索跳错页面的问题。
+- 交换项目支持官网八项组合筛选，包括院系、交流时段和报名状态。“仅可申请”单独判断。修复无匹配项目时误报登录异常的问题。
+- 精简场地预约和研讨间筛选区，改善小屏滚动、长标签与大字号显示。
 
-Install the release-signed APK over v0.3.23 or later to keep the stored account and local settings.
-Version code 40 also installs over the locally tested 0.3.31 development builds through dev.6 (39).
-The signing certificate is unchanged. Blackboard material preview/sharing and the Upload to PMS
-share target from v0.3.30 remain available.
+### 校园服务与桌面
+- 校巴显示方向并支持切换，可手选站点或定位查找附近站点。修正置顶卡片文字对比度、课表时间遮挡等问题。
+- 校园卡二维码页面保持竖屏。新增校园卡、课表、校巴和 BB 截止日期快捷方式。桌面信息组件和常用功能组件支持多种尺寸与独立配置，添加方式取决于系统桌面。
+- 账号设置按类别整理。首页检测到带 APK 的新版时显示更新入口。
 
-## Limits and verification scope
+### 登录与实验性内容
+- 修复错误凭据导致的登录循环，区分密码错误、验证要求和请求限制。支持 Android 系统自动填充。
+- 实验性功能默认关闭。紧急救助提供分步指引、校内地点选择和拨号入口。网页登录位于“账号 → 个人信息”，登录失败时也可尝试。
+- 网页登录开始时会清除应用内置浏览器的登录状态。确认使用新会话后会移除已保存的账号密码并关闭原账号提醒。仅保留验证通过的服务会话，过期需重新登录。
+- [CAS 人机验证 #9](https://github.com/dumixthestpd/sustech-mobile/issues/9) 仍待受影响设备验证。部分依赖密码的服务在网页登录模式下可能不可用。
 
-- Configurable deadline-notification alarms remain a separate demo; this release does not schedule
-  native reminders.
-- Air quality is a provider's modeled US AQI, not a local campus monitoring-station measurement.
-- Missing room-calendar data remains unconfirmed; availability does not itself create a booking.
-  Blackboard may not yet have published a grade or teacher feedback.
-- Live signed-in reads and native UI checks cover pending/submitted work, feedback, layout and
-  persistence. Synthetic device scenarios cover drag ordering, assignment navigation, timetable
-  overlap, announcements and combined search filters. No real assignment submission, reservation,
-  exchange application or print job is created during release verification; those remote writes
-  have not been exercised end to end for this release.
-- Actual PMS uploads still require campus-network access. Opening its share-upload screen does not.
+感谢 @yusancky 对二维码方向、登录流程和构建工作的贡献（#6、#7、#8）。
