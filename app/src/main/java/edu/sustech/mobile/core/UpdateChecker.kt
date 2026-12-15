@@ -78,8 +78,10 @@ object UpdateChecker {
         }
         if (release.optBoolean("draft") || release.optBoolean("prerelease")) { latest = null; return null }
         val tag = release.optString("tag_name").removePrefix("v")
-        if (tag.isEmpty()) { latest = null; return null }
-        if (compareVersions(BuildConfig.VERSION_NAME, tag) >= 0) { latest = null; return null }
+        if (tag.isEmpty()) throw ApiException("Missing release tag")
+        val comparison = compareVersions(BuildConfig.VERSION_NAME, tag)
+        val preview = BuildConfig.VERSION_NAME.contains("-dev.") && '-' !in tag
+        if (comparison > 0 || (comparison == 0 && !preview)) { latest = null; return null }
         val assets = release.optJSONArray("assets") ?: JSONArray_EMPTY
         var apkUrl: String? = null
         var apkSize: Long? = null

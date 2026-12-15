@@ -691,7 +691,7 @@
     <string name="eval_replace_scores">Replace existing ratings</string>
     <string name="eval_quick_hint">Fill unanswered ratings. Workload and written feedback remain for you to answer.</string>
     <string name="eval_apply">Apply</string>
-    <string name="eval_saving">Saving and checking the TIS draft…</string>
+    <string name="eval_saving">Sending answers and checking TIS…</string>
     <string name="eval_saved">Saved to TIS. You can still edit this draft.</string>
     <string name="eval_local_edits">Changes kept on this device; save to update the TIS draft.</string>
     <string name="eval_draft_hint">Edit each answer or use quick rating. Saving creates an editable draft.</string>
@@ -701,12 +701,19 @@
     <string name="eval_choose_score">Choose rating</string>
     <string name="eval_choose_option">Choose an answer</string>
     <string name="eval_feedback_hint">Your comments</string>
-    <string name="eval_submit_on_web">Save the draft first, then open TIS to review and submit.</string>
     <string name="eval_official">Open TIS</string>
     <string name="eval_retry">Reload questionnaire</string>
     <string name="eval_unsupported">This questionnaire needs the official TIS page.</string>
     <string name="eval_account_changed">Account changed. Reopen the questionnaire.</string>
-    <string name="eval_save_unconfirmed">Some answers may have been saved. Reload the questionnaire to check before saving again.</string>
     <string name="eval_unavailable">Teaching evaluation is unavailable. Try again or open TIS.</string>
     <string name="eval_remote_changes">Some local edits conflict with newer TIS answers. The TIS answers were kept.</string>
+    <string name="eval_submit">Submit anonymously</string>
+    <string name="eval_confirm">%1$s · %2$s\nSubmit all pages to TIS? Answers cannot be changed afterwards.</string>
+    <string name="eval_missing">Complete required questions on page %1$d.</string>
+    <string name="eval_done">TIS confirmed submission.</string>
+    <string name="update_manual">Check for updates</string>
+    <string name="update_running">Checking…</string>
+    <string name="update_current">No newer release found</string>
+    <string name="update_retry">Check failed. Tap to retry</string>
+    <string name="eval_save_unconfirmed">Result uncertain. Refresh the task list before trying again.</string>
 </resources>

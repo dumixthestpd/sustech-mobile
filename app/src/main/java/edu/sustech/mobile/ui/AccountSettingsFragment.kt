@@ -98,6 +98,7 @@ class AccountSettingsFragment : Fragment(R.layout.fragment_account_settings), Re
             AccountSettingsSection.ACCOUNT -> bindAccount(view)
             AccountSettingsSection.ABOUT -> {
                 view.findViewById<TextView>(R.id.account_version).text = getString(R.string.settings_version, edu.sustech.mobile.BuildConfig.VERSION_NAME)
+                view.findViewById<View>(R.id.check_updates).setOnClickListener { checkForUpdate() }
                 for (id in listOf(R.id.account_releases, R.id.btn_update)) view.findViewById<View>(id).setOnClickListener {
                     startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(edu.sustech.mobile.core.UpdateChecker.RELEASES_PAGE)))
                 }
@@ -310,6 +311,10 @@ class AccountSettingsFragment : Fragment(R.layout.fragment_account_settings), Re
      * network deserves.
      */
     private fun checkForUpdate() {
+        val button = view?.findViewById<TextView>(R.id.check_updates) ?: return
+        if (!button.isEnabled) return
+        button.isEnabled = false
+        button.setText(R.string.update_running)
         val card = view?.findViewById<View>(R.id.card_update) ?: return
         val title = view?.findViewById<TextView>(R.id.account_update_title)
         val detail = view?.findViewById<TextView>(R.id.account_update_detail)
@@ -317,6 +322,8 @@ class AccountSettingsFragment : Fragment(R.layout.fragment_account_settings), Re
             block = { edu.sustech.mobile.core.UpdateChecker.check(App.http) },
             onOk = { update ->
                 if (!isAdded) return@runIo
+                button.isEnabled = true
+                button.setText(if (update == null) R.string.update_current else R.string.update_manual)
                 if (update == null) {
                     card.visibility = View.GONE
                     return@runIo
@@ -328,7 +335,7 @@ class AccountSettingsFragment : Fragment(R.layout.fragment_account_settings), Re
                 detail?.text = update.name + size
                 card.visibility = View.VISIBLE
             },
-            onErr = { card.visibility = View.GONE },
+            onErr = { button.isEnabled = true; button.setText(R.string.update_retry) },
         )
     }
 

@@ -642,7 +642,7 @@
     <string name="eval_replace_scores">Заменить выставленные оценки</string>
     <string name="eval_quick_hint">Заполнить только оценки. Нагрузка и отзывы заполняются отдельно.</string>
     <string name="eval_apply">Применить</string>
-    <string name="eval_saving">Сохранение и проверка черновика…</string>
+    <string name="eval_saving">Отправка ответов и проверка TIS…</string>
     <string name="eval_saved">Сохранено в TIS. Черновик можно изменить.</string>
     <string name="eval_local_edits">Изменения на этом устройстве; сохраните их в TIS.</string>
     <string name="eval_draft_hint">Измените ответы или выставьте оценки. Сохранение создаёт черновик.</string>
@@ -652,13 +652,20 @@
     <string name="eval_choose_score">Выберите оценку</string>
     <string name="eval_choose_option">Выберите ответ</string>
     <string name="eval_feedback_hint">Ваш отзыв</string>
-    <string name="eval_submit_on_web">Сначала сохраните черновик, затем проверьте и отправьте его в TIS.</string>
     <string name="eval_official">Открыть TIS</string>
     <string name="eval_retry">Загрузить анкету</string>
     <string name="eval_unsupported">Заполните эту анкету на сайте TIS.</string>
     <string name="eval_account_changed">Аккаунт изменён. Откройте анкету снова.</string>
-    <string name="eval_save_unconfirmed">Часть ответов могла сохраниться. Загрузите анкету и проверьте её перед повторным сохранением.</string>
     <string name="eval_unavailable">Не удалось открыть оценку. Повторите или откройте TIS.</string>
     <string name="eval_remote_changes">Часть правок конфликтует с новыми ответами TIS. Сохранены ответы TIS.</string>
     <string name="booking_summary">Доступно %1$d из %2$d</string>
+    <string name="eval_submit">Отправить анонимно</string>
+    <string name="eval_confirm">%1$s · %2$s\nОтправить все ответы в TIS? Изменить их будет нельзя.</string>
+    <string name="eval_missing">Заполните обязательные поля на странице %1$d.</string>
+    <string name="eval_done">TIS подтвердил отправку.</string>
+    <string name="update_manual">Проверить обновления</string>
+    <string name="update_running">Проверка…</string>
+    <string name="update_current">Нет новых версий</string>
+    <string name="update_retry">Сбой проверки. Повторить</string>
+    <string name="eval_save_unconfirmed">Результат неизвестен. Обновите список оценок.</string>
 </resources>

@@ -5,7 +5,7 @@ A clean Android app for SUSTech campus services. Anywhere, anytime.
 ## Features
 
 - **Printing** (`pms`) — 联创 cloud print: upload with all five options, queue + delete, scans, usage report, stations
-- **Courses & grades** (`tis`) — this week's timetable on its real period grid, enrolled courses, grades + GPA, exams and teaching evaluation drafts
+- **Courses & grades** (`tis`) — this week's timetable on its real period grid, enrolled courses, grades + GPA, exams and teaching evaluation drafts and submission
 - **Course reviews** (牛娃社区) — search a course, code or teacher and read the community's evaluation ratings
 - **Blackboard** (`bb`) — course materials, file previews and sharing, assignments, grades and feedback
 - **Campus card** (一卡通) — balance and recent bills, with a recharge handoff to WeChat
@@ -18,7 +18,7 @@ A clean Android app for SUSTech campus services. Anywhere, anytime.
 The Services tab also includes venue booking, exchange programs, language tutoring and an
 offline faculty directory. Applications for exchange programs open on the official platform.
 
-Course selection, bidding and formal evaluation submission stay on the school website.
+Course selection and bidding stay on the school website.
 
 ## Install
 

@@ -22,7 +22,7 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
-/** Verified TIS REST reads and explicitly requested draft saves. Formal submission is absent. */
+/** Verified TIS REST reads and explicit draft or final writes. */
 class EvaluationApi(
     http: OkHttpClient,
     private val baseUrl: String = Hosts.TIS,
@@ -43,8 +43,12 @@ class EvaluationApi(
     fun load(task: EvaluationTask): EvaluationForm = load(task, account(), retryAuth = true)
 
     /** Returns a fresh form only after every saved answer has been read back and compared. */
+    fun saveDraft(form: EvaluationForm): EvaluationForm = writePages(form, false)
+
+    fun submit(form: EvaluationForm) { writePages(form, true) }
+
     @Synchronized
-    fun saveDraft(form: EvaluationForm): EvaluationForm {
+    private fun writePages(form: EvaluationForm, submit: Boolean): EvaluationForm {
         if (form.uncertain) throw EvaluationException(EvaluationProblem.SAVE_UNCONFIRMED,
             "A previous draft save is uncertain; load a fresh form before saving again. Your edits are retained.")
         form.task.requireEditable()
@@ -57,7 +61,13 @@ class EvaluationApi(
         if (latest.size != 1) throw EvaluationException(EvaluationProblem.READ_ONLY, "Evaluation is no longer available; reload the task list.")
         val task = latest.single()
         checkEditable(task)
-        val bodies = form.pages.indices.map { form.draftBody(it) }
+        if (submit) {
+            val remote = load(task, account, retryAuth = false)
+            if (!sameQuestionnaire(form, remote) || !form.matchesRemote(remote)) {
+                throw EvaluationException(EvaluationProblem.SAVE_UNCONFIRMED, "Questionnaire changed. Reload before submitting.")
+            }
+        }
+        val bodies = if (submit) form.submissionBodies() else form.pages.indices.map { form.draftBody(it) }
         val expected = form.questions.associate { it.key to it.answer }
         var receipts = anonymousReceipts(form.confirmedReceipts)
         validateReceipts(receipts, form.owner, allowEmpty = true)
@@ -73,6 +83,12 @@ class EvaluationApi(
                 // Lock before transport, including interruption or failure after the server accepted it.
                 form.uncertain = true
                 val result = request(SAVE, account, body = body, write = true, retryAuth = false)
+                if (submit && body.getString("pjzt") == "1") {
+                    readbackAttempted = true
+                    val completed = tasks(account, retryAuth = false).singleOrNull { it.key == task.key }
+                    if (completed?.status !in setOf("2", "5")) server("Submission not confirmed.")
+                    return form // Keep the old form locked, even on success.
+                }
                 receipts = result as? JSONArray ?: throw EvaluationException(EvaluationProblem.SAVE_UNCONFIRMED, "Missing draft save receipt.")
                 validateReceipts(receipts, form.owner, allowEmpty = false)
                 receipts = anonymousReceipts(receipts)
@@ -276,6 +292,7 @@ class EvaluationApi(
                 if (envelope || code.isNotEmpty()) {
                     if (code != "200") server("TIS rejected the evaluation request.")
                 }
+                if (write && body?.optString("pjzt") == "1") return data
                 return if (envelope) data.opt("result")?.takeUnless { it == JSONObject.NULL }
                     ?: server("TIS returned no evaluation result.") else data
             }

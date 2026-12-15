@@ -651,7 +651,7 @@
     <string name="eval_replace_scores">覆盖已有评分</string>
     <string name="eval_quick_hint">填入尚未评分的题目；工作量和文字意见仍需自行填写。</string>
     <string name="eval_apply">应用</string>
-    <string name="eval_saving">正在保存并核对 TIS 草稿…</string>
+    <string name="eval_saving">正在发送回答并核对 TIS 状态…</string>
     <string name="eval_saved">已保存到 TIS，仍可继续修改。</string>
     <string name="eval_local_edits">修改已保留在此设备，保存后同步至 TIS。</string>
     <string name="eval_draft_hint">可逐题修改或快速打分，保存后仍可修改。</string>
@@ -661,12 +661,19 @@
     <string name="eval_choose_score">选择评分</string>
     <string name="eval_choose_option">请选择</string>
     <string name="eval_feedback_hint">填写具体意见</string>
-    <string name="eval_submit_on_web">先保存草稿，再前往 TIS 核对并正式提交。</string>
     <string name="eval_official">打开 TIS</string>
     <string name="eval_retry">重新加载问卷</string>
     <string name="eval_unsupported">此类问卷需在 TIS 官方页面填写。</string>
     <string name="eval_account_changed">账号已变更，请重新打开问卷。</string>
-    <string name="eval_save_unconfirmed">部分内容可能已保存，请重新加载问卷核对后再保存。</string>
     <string name="eval_unavailable">暂时无法读取评教，请重试或打开 TIS。</string>
     <string name="eval_remote_changes">部分本机修改与 TIS 最新答案冲突，已保留 TIS 最新答案。</string>
+    <string name="eval_submit">匿名提交</string>
+    <string name="eval_confirm">%1$s · %2$s\n将向 TIS 正式提交所有页面的回答，提交后无法修改。</string>
+    <string name="eval_missing">请完成第 %1$d 页的必答题。</string>
+    <string name="eval_done">TIS 已确认提交。</string>
+    <string name="update_manual">检查更新</string>
+    <string name="update_running">正在检查…</string>
+    <string name="update_current">未发现新版本</string>
+    <string name="update_retry">检查失败，点击重试</string>
+    <string name="eval_save_unconfirmed">结果未确认，请先刷新评教列表核对状态。</string>
 </resources>

@@ -48,7 +48,13 @@ device; newer answers from TIS take precedence when edits conflict.
 
 **Save draft** saves all questionnaire pages anonymously, then reads them back. This does not
 formally submit an evaluation. If a save cannot be confirmed, edits remain available and another
-save requires reloading first. Save the draft before opening **TIS** to review and submit there.
+save requires reloading first. Use **Submit anonymously** on the last page to submit all answers directly.
+Check the course and teacher in the confirmation dialog. Submission is final.
+If confirmation fails, refresh the task list before taking any further action.
+
+**Open TIS** uses the in-app browser and reuses your current school session.
+Pinch to zoom on the desktop questionnaire. If the school asks for verification,
+complete it in the browser.
 Completed, closed, delegated or unsupported forms open on the official page instead.
 
 ## Share course materials and print files

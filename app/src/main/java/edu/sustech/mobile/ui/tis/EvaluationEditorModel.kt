@@ -61,16 +61,25 @@ internal class EvaluationEditorModel : ViewModel() {
     }
     fun answer(key: String, answer: Any?): Boolean = edit { it.answer(key, answer) }
     fun quick(score: Int, replace: Boolean): Boolean = edit { it.quickScore(score, replace) }
-    fun save() {
+    fun save(submit: Boolean = false) {
         val active = form ?: return
         if (state.value?.busy == true) return
         state.value = EvaluationEditorState(busy = true)
         viewModelScope.launch {
             try {
                 checkCurrent()
-                val verified = withContext(Dispatchers.IO) { App.evaluations.saveDraft(active) }
+                val verified = withContext(Dispatchers.IO) {
+                    if (submit) { App.evaluations.submit(active); active }
+                    else App.evaluations.saveDraft(active)
+                }
                 checkCurrent()
                 drafts.clear(active)
+                if (submit) {
+                    form = null
+                    dirty = false
+                    state.value = EvaluationEditorState(submitted = true)
+                    return@launch
+                }
                 form = verified
                 baseAnswers = verified.questions.associate { it.key to it.answer }
                 dirty = false

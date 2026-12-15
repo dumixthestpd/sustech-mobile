@@ -3,6 +3,11 @@ package edu.sustech.mobile.core
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.Assert.assertThrows
+import okhttp3.OkHttpClient
+import okhttp3.Protocol
+import okhttp3.Response
+import okhttp3.ResponseBody.Companion.toResponseBody
 
 /**
  * Offline tests for the version comparison that gates update detection.
@@ -10,6 +15,23 @@ import org.junit.Test
  * (latest release asset: `sustech-mobile-v<version>-debug.apk`).
  */
 class UpdateCheckerTest {
+    private fun release(json: String) = OkHttpClient.Builder().addInterceptor { chain ->
+        Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1)
+            .message("OK").code(200).body(json.toResponseBody()).build()
+    }.build()
+
+    @Test fun `manual checks can discover a release then clear it`() {
+        val next = UpdateChecker.check(release("""{"tag_name":"v999.0.1","name":"Next"}"""))
+        assertEquals("v999.0.1", next?.tag)
+        assertEquals(next, UpdateChecker.latest)
+        assertEquals(null, UpdateChecker.check(release("""{"tag_name":"v0.0.1"}""")))
+        assertEquals(null, UpdateChecker.latest)
+    }
+
+    @Test fun `missing release metadata is a failed check`() {
+        assertThrows(ApiException::class.java) { UpdateChecker.check(release("{}")) }
+    }
+
 
     @Test
     fun `running older than latest is detected`() {

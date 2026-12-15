@@ -29,6 +29,7 @@ class EvaluationApiTest {
         var malformedReceipt = false
         var receiptOwner: String? = null
         var emptyReceiptId = false
+        var confirmFinal = true
         var persist = true
         var staleMe = 0
         var authOnSave = false
@@ -90,6 +91,7 @@ class EvaluationApiTest {
                     saves++
                     val body = body(req)
                     bodies += body
+                    if (confirmFinal && body.getString("pjzt") == "1") status = "2"
                     if (networkSaves) return@addInterceptor chain.proceed(req)
                     if (persist && saves != failSave) applyAnswers(body)
                     if (saves == changeAfterSave) revision = Any()
@@ -234,6 +236,68 @@ class EvaluationApiTest {
         assertEquals(0, server.relogins)
         expectProblem(EvaluationProblem.SAVE_UNCONFIRMED) { api.saveDraft(form) }
         assertEquals("A second click must require a fresh load", 2, server.saves)
+    }
+
+    private fun fill(form: EvaluationForm) {
+        form.quickScore(8)
+        form.questions.forEach {
+            when (it.kind) {
+                EvaluationKind.CHOICE -> form.answer(it.key, it.options.first().id)
+                EvaluationKind.TEXT -> form.answer(it.key, "Feedback")
+                else -> Unit
+            }
+        }
+    }
+
+    @Test fun `submit chains anonymous receipts and locks the completed form`() {
+        val server = Server()
+        val api = server.api()
+        val form = server.load(api)
+        fill(form)
+        api.submit(form)
+        assertEquals(listOf("2", "2", "1"), server.bodies.map { it.getString("pjzt") })
+        val last = server.bodies.last()
+        assertEquals("receipt-2", last.getJSONArray("pjidlist").getJSONObject(0).getString("pjid"))
+        assertEquals("1", last.getJSONArray("pjjglist").getJSONObject(0).getString("sfnm"))
+        expectProblem(EvaluationProblem.SAVE_UNCONFIRMED) { api.submit(form) }
+        assertEquals(3, server.saves)
+    }
+
+    @Test fun `final timeout or missing completion never reports success or retries`() {
+        for (failure in listOf(0, 3)) {
+            val server = Server().apply { confirmFinal = false; failSave = failure }
+            val api = server.api()
+            val form = server.load(api)
+            fill(form)
+            repeat(2) { expectProblem(EvaluationProblem.SAVE_UNCONFIRMED) { api.submit(form) } }
+            assertEquals(3, server.saves)
+        }
+    }
+
+    @Test fun `concurrent remote edits stop submission before the first write`() {
+        val server = Server()
+        val api = server.api()
+        val form = server.load(api)
+        fill(form)
+        server.pages.first().getJSONObject("pjxtWjWjbReturnEntity").getJSONArray("wjzblist")
+            .getJSONObject(0).getJSONArray("tklist").getJSONObject(0).put("tmxxda", JSONArray().put("7"))
+        expectProblem(EvaluationProblem.SAVE_UNCONFIRMED) { api.submit(form) }
+        assertEquals(0, server.saves)
+    }
+
+    @Test fun `saved string ratings round trip without rounding`() {
+        val server = Server()
+        val raw = server.pages.first().getJSONObject("pjxtWjWjbReturnEntity").getJSONArray("wjzblist")
+            .getJSONObject(0).getJSONArray("tklist").getJSONObject(0)
+        raw.put("tmxxda", JSONArray().put("8.0")).put("sfbd","1")
+        val api = server.api()
+        val form = server.load(api)
+        assertEquals(8, form.questions.first().answer)
+        form.answer(form.questions.first().key, null)
+        assertThrows(IllegalArgumentException::class.java) { api.submit(form) }
+        assertEquals(0, server.saves)
+        raw.put("tmxxda", JSONArray().put("8.5"))
+        expectProblem(EvaluationProblem.UNSUPPORTED) { server.load(api) }
     }
 
     @Test fun `successful saves preserve anonymous receipts across a second known save`() {

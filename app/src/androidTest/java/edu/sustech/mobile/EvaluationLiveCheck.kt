@@ -22,6 +22,16 @@ class EvaluationLiveCheck(private val instrument: Instrumentation) {
             val categories = tasks.filter { it.editable }.groupBy { it.category }
             check(categories.isNotEmpty())
             val observations = mutableListOf<String>()
+            tasks.filter { it.status == "3" }.forEach { task ->
+                phase = "saved draft"
+                val saved = App.evaluations.load(task)
+                if (saved.missingRequired() == null) {
+                    val preview = saved.submissionBodies()
+                    check(preview.last().getString("pjzt") == "1")
+                    check(preview.dropLast(1).all { it.getString("pjzt") == "2" })
+                    observations += "saved ${saved.pages.size} pages/${saved.questions.size} answers previewed"
+                }
+            }
             categories.values.forEach { rows ->
                 phase = "questionnaire ${completed+1}"
                 val form = App.evaluations.load(rows.first())

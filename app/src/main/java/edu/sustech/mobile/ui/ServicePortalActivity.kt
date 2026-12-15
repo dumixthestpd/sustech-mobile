@@ -20,6 +20,8 @@ import edu.sustech.mobile.core.App
 import edu.sustech.mobile.core.Credentials
 import edu.sustech.mobile.core.WebCookies
 import edu.sustech.mobile.sso.CasLogin
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
 import edu.sustech.mobile.sso.Session
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -66,6 +68,38 @@ class ServicePortalActivity : AppCompatActivity() {
         progress = findViewById(R.id.portal_web_progress)
         web.settings.javaScriptEnabled = true
         web.settings.domStorageEnabled = true
+        if (Uri.parse(url).host == "tis.sustech.edu.cn") {
+            web.settings.userAgentString = CasLogin.UA
+            web.settings.useWideViewPort = true
+            web.settings.loadWithOverviewMode = true
+            web.settings.builtInZoomControls = true
+            web.settings.displayZoomControls = false
+            // TIS initializes its optional speech helper before registering Vue components.
+            // WebView lacks Web Speech on some devices, leaving the entire task page blank.
+            if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+                WebViewCompat.addDocumentStartJavaScript(web, """
+                    // The desktop table collapses its task names to one letter per line
+                    // with the site default device-width viewport. Keep pinch zoom enabled.
+                    if (location.pathname.startsWith('/studentAssess/')) {
+                        document.addEventListener('DOMContentLoaded', () => {
+                            const meta = document.querySelector('meta[name=viewport]') ||
+                                document.head.appendChild(document.createElement('meta'));
+                            meta.name = 'viewport';
+                            meta.content = 'width=1280, user-scalable=yes';
+                            document.documentElement.style.minWidth = '1280px';
+                            window.dispatchEvent(new Event('resize'));
+                        }, {once: true});
+                    }
+                    if (typeof window.SpeechSynthesisUtterance !== 'function') {
+                        window.SpeechSynthesisUtterance = function(text) { this.text = text || ''; };
+                    }
+                    if (!window.speechSynthesis) {
+                        window.speechSynthesis = {getVoices: () => [], cancel() {}, speak() {},
+                            pause() {}, resume() {}, addEventListener() {}, removeEventListener() {}};
+                    }
+                """.trimIndent(), setOf("https://tis.sustech.edu.cn"))
+            }
+        }
         web.settings.allowFileAccess = false
         web.settings.allowContentAccess = false
         web.webChromeClient = object : WebChromeClient() {
@@ -127,6 +161,7 @@ class ServicePortalActivity : AppCompatActivity() {
     private fun requiresCas(url: String): Boolean = Uri.parse(url).host.orEmpty() in setOf(
         "ehall.sustech.edu.cn",
         "booking.lib.sustech.edu.cn",
+        "tis.sustech.edu.cn",
         "ws.sustech.edu.cn",
     )
 

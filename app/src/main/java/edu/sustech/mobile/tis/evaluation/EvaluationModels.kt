@@ -133,7 +133,10 @@ class EvaluationForm(val task: EvaluationTask, val owner: String, pages: List<JS
                         var answer = saved?.opt(0)?.takeUnless { it == JSONObject.NULL || it == "" }
                         if (kind == EvaluationKind.CHOICE) answer = answer?.toString()
                         // JSON numbers on readback may use a different numeric JVM representation.
-                        if (kind == EvaluationKind.RATING && answer is Number && answer.toDouble() % 1.0 == 0.0) answer = answer.toInt()
+                        if (kind == EvaluationKind.RATING && answer != null) {
+                            val score = answer.toString().trim()
+                            if (score.matches(Regex("[0-9]+([.]0+)?"))) answer = score.substringBefore('.').toIntOrNull() ?: answer
+                        }
                         answers[key] = answer
                         val text = listOf(raw.string("tgmc"), if (kind == EvaluationKind.TEXT) option.string("xxmc") else "")
                             .filter { it.isNotBlank() }.joinToString("\n")
@@ -154,6 +157,10 @@ class EvaluationForm(val task: EvaluationTask, val owner: String, pages: List<JS
         }
     }
 
+    private val initialAnswers = answers.toMap()
+
+    internal fun matchesRemote(remote: EvaluationForm) = initialAnswers == remote.initialAnswers
+
     fun answer(key: String, value: Any?) {
         task.requireEditable()
         val question = questions.firstOrNull { it.key == key } ?: throw IllegalArgumentException("Unknown evaluation question.")
@@ -166,6 +173,15 @@ class EvaluationForm(val task: EvaluationTask, val owner: String, pages: List<JS
         val selected = questions.filter { it.kind == EvaluationKind.RATING && (replace || it.answer == null) }
         selected.forEach { validate(it, score) }
         selected.forEach { answers[it.key] = score }
+    }
+
+    fun missingRequired() = questions.firstOrNull { it.required && it.answer?.toString().isNullOrBlank() }
+
+    internal fun submissionBodies(): List<JSONObject> {
+        require(missingRequired() == null)
+        return source.indices.map { page ->
+            draftBody(page).apply { if (page == source.lastIndex) put("pjzt", "1") }
+        }
     }
 
     fun draftBody(page: Int, priorIds: JSONArray = JSONArray()): JSONObject {

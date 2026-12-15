@@ -1,8 +1,6 @@
 package edu.sustech.mobile.ui.tis
 
 import android.content.Context
-import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.text.InputType
 import android.view.View
@@ -20,7 +18,7 @@ import org.json.JSONObject
 import org.jsoup.Jsoup
 
 internal fun openEvaluationWebsite(context: Context) {
-    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://tis.sustech.edu.cn/studentAssess/studentEvaluationTaskPage")))
+    context.startActivity(edu.sustech.mobile.ui.ServicePortalActivity.intent(context, "https://tis.sustech.edu.cn/studentAssess/studentEvaluationTaskPage"))
 }
 
 internal fun evaluationError(error: Throwable, context: Context): String = context.getString(
@@ -55,6 +53,11 @@ class EvaluationEditorFragment : Fragment(R.layout.fragment_evaluation), edu.sus
         view.findViewById<View>(R.id.eval_previous).setOnClickListener { model.page--; render() }
         view.findViewById<View>(R.id.eval_next).setOnClickListener { model.page++; render() }
         model.state.observe(viewLifecycleOwner) {
+            if (it.submitted) {
+                Toast.makeText(requireContext(), R.string.eval_done, Toast.LENGTH_LONG).show()
+                parentFragmentManager.popBackStack()
+                return@observe
+            }
             val rebuild = !rendered || renderedForm !== model.form || state.busy != it.busy || state.error !== it.error
             state = it
             if (rebuild) render() else renderStatus()
@@ -188,7 +191,25 @@ class EvaluationEditorFragment : Fragment(R.layout.fragment_evaluation), edu.sus
             card.addView(box);container.addView(card)
         }
         if (model.page == form.titles.lastIndex) {
-            container.addView(text(getString(R.string.eval_submit_on_web),13f))
+            container.addView(MaterialButton(requireContext()).apply {
+                setText(R.string.eval_submit)
+                isEnabled = !state.busy && !form.uncertain && (state.error as? EvaluationException)?.problem != EvaluationProblem.SAVE_UNCONFIRMED
+                setOnClickListener {
+                    val missing = form.missingRequired()
+                    if (missing != null) {
+                        model.page = missing.page
+                        render()
+                        Toast.makeText(context, getString(R.string.eval_missing, missing.page + 1), Toast.LENGTH_LONG).show()
+                        return@setOnClickListener
+                    }
+                    MaterialAlertDialogBuilder(context).setTitle(R.string.eval_submit)
+                        .setMessage(getString(R.string.eval_confirm, task.name, task.teacher))
+                        .setNegativeButton(R.string.action_cancel, null)
+                        .setPositiveButton(R.string.eval_submit) { _, _ ->
+                            if (isAdded && model.form === form && !form.uncertain) model.save(submit = true)
+                        }.show()
+                }
+            })
             container.addView(MaterialButton(requireContext(),null,com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
                 setText(R.string.eval_official);isEnabled = !state.busy;setOnClickListener { openEvaluationWebsite(context) }
             })

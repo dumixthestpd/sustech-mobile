@@ -64,6 +64,7 @@ public class ShareFlowCheck extends Instrumentation {
         if (evaluationRender) { start(); return; }
         evaluationState = arguments == null ? null : arguments.getString("evaluation-state");
         if (evaluationState != null) { start(); return; }
+        evaluationPortal = arguments != null && "evaluation-portal".equals(arguments.getString("suite"));
         evaluationLive = arguments != null && "evaluation-live".equals(arguments.getString("suite"));
         if (evaluationLive) { start(); return; }
         credentialRace = arguments != null && "credential-race".equals(arguments.getString("suite"));
@@ -103,7 +104,9 @@ public class ShareFlowCheck extends Instrumentation {
         super.finish(code, results);
     }
 
+    private boolean evaluationPortal;
     @Override public void onStart() {
+        if (evaluationPortal) { new EvaluationPortalCheck(this).run(); return; }
         if (webLogin || manualWebLogin) { new WebLoginCheck(this).run(manualWebLogin); return; }
         if (serviceGrouping) { new ServiceGroupingCheck(this).run(); return; }
         if (evaluationRender) { new EvaluationRenderCheck(this).run(); return; }
