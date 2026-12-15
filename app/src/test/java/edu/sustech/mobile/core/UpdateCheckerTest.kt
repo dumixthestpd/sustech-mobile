@@ -28,6 +28,14 @@ class UpdateCheckerTest {
         assertEquals(null, UpdateChecker.latest)
     }
 
+    @Test fun `ignore previews and find the first usable apk link`() {
+        val assets = """[{"name":"stub.apk"},{"name":"app.apk","browser_download_url":"https://example.org/app.apk"}]"""
+        val available = UpdateChecker.check(release("""{"tag_name":"v999.0.0","assets":$assets}"""))
+        assertEquals("https://example.org/app.apk", available?.apkUrl)
+        assertEquals(null, UpdateChecker.check(release("""{"tag_name":"v999.0.1","prerelease":true}""")))
+        assertEquals(null, UpdateChecker.latest)
+    }
+
     @Test fun `missing release metadata is a failed check`() {
         assertThrows(ApiException::class.java) { UpdateChecker.check(release("{}")) }
     }

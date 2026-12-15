@@ -107,8 +107,9 @@ class MainActivity : AppCompatActivity() {
 
     override fun onPrepareOptionsMenu(menu: Menu): Boolean {
         menu.findItem(R.id.action_emergency)?.isVisible = ExperimentalFeatures.enabled(this)
+        update = UpdateChecker.latest
         menu.findItem(R.id.action_update)?.apply {
-            isVisible = update?.apkUrl != null
+            isVisible = update != null
             title = getString(R.string.action_update_available, update?.tag.orEmpty())
         }
         return super.onPrepareOptionsMenu(menu)

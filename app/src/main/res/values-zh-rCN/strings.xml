@@ -652,7 +652,7 @@
     <string name="eval_this_page">仅本页</string>
     <string name="eval_all_pages">整份问卷</string>
     <string name="eval_quick_hint">默认只填写本页尚未评分的题目。请根据每一项的实际情况独立评分。</string>
-    <string name="eval_all_hint">同一分数将用于整份问卷的评分题，可能涉及课程内容、授课教师和助教等不同评价对象。请客观、独立地评价各项表现，并对所给评分负责。仅在各项均适用同一分数时选择此项。默认保留已有评分。</string>
+    <string name="eval_all_hint">同一分数将用于整份问卷的评分题，可能涉及课程内容、授课教师和助教等不同评价对象。请客观、独立地评价各项表现，并对所给评分负责。</string>
     <string name="eval_no_empty">所选范围内没有未评分的题目。</string>
     <string name="eval_submitting">正在提交并核对 TIS 状态…</string>
     <string name="eval_failed">未能确认提交</string>

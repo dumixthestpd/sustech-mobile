@@ -692,7 +692,7 @@
     <string name="eval_this_page">This page only</string>
     <string name="eval_all_pages">Entire questionnaire</string>
     <string name="eval_quick_hint">Rate each aspect independently. Only unanswered ratings on this page will be filled by default.</string>
-    <string name="eval_all_hint">This score will apply across the questionnaire, including course content, instructors and teaching assistants where applicable. Please assess each independently and take responsibility for your ratings. Use this option only if the same score is appropriate throughout.</string>
+    <string name="eval_all_hint">This score will apply across the questionnaire, including course content, instructors and teaching assistants where applicable. Please assess each independently and take responsibility for your ratings.</string>
     <string name="eval_no_empty">No unanswered ratings in this selection.</string>
     <string name="eval_submitting">Submitting and checking TIS…</string>
     <string name="eval_failed">Submission not confirmed</string>

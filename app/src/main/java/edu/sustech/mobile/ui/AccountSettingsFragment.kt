@@ -319,10 +319,11 @@ class AccountSettingsFragment : Fragment(R.layout.fragment_account_settings), Re
         val title = view?.findViewById<TextView>(R.id.account_update_title)
         val detail = view?.findViewById<TextView>(R.id.account_update_detail)
         viewLifecycleOwner.runIo(
-            block = { edu.sustech.mobile.core.UpdateChecker.check(App.http) },
+            block = { edu.sustech.mobile.core.UpdateChecker.check(App.http.newBuilder().callTimeout(10, java.util.concurrent.TimeUnit.SECONDS).build()) },
             onOk = { update ->
                 if (!isAdded) return@runIo
                 button.isEnabled = true
+                activity?.invalidateOptionsMenu()
                 button.setText(if (update == null) R.string.update_current else R.string.update_manual)
                 if (update == null) {
                     card.visibility = View.GONE

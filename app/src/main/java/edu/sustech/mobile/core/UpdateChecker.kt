@@ -62,7 +62,7 @@ object UpdateChecker {
             .build()
         val body = try {
             http.newCall(request).execute().use { response ->
-                if (response.code == 404) { latest = null; return null }
+                if (response.code == 404) throw ApiException("Release metadata unavailable")
                 if (response.code >= 400) {
                     throw ApiException("releases answered HTTP ${response.code}")
                 }
@@ -88,7 +88,7 @@ object UpdateChecker {
         for (i in 0 until assets.length()) {
             val asset = assets.optJSONObject(i) ?: continue
             val name = asset.optString("name")
-            if (name.endsWith(".apk", ignoreCase = true)) {
+            if (name.endsWith(".apk", ignoreCase = true) && asset.optString("browser_download_url").isNotBlank()) {
                 apkUrl = asset.optString("browser_download_url").ifEmpty { null }
                 apkSize = if (asset.has("size")) asset.optLong("size") else null
                 break
