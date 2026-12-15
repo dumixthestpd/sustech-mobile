@@ -22,6 +22,9 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
+internal class EvaluationRejection(val reason: String) :
+    EvaluationException(EvaluationProblem.SAVE_UNCONFIRMED, "TIS rejected the answers.")
+
 /** Verified TIS REST reads and explicit draft or final writes. */
 class EvaluationApi(
     http: OkHttpClient,
@@ -69,7 +72,8 @@ class EvaluationApi(
         }
         val bodies = if (submit) form.submissionBodies() else form.pages.indices.map { form.draftBody(it) }
         val expected = form.questions.associate { it.key to it.answer }
-        var receipts = anonymousReceipts(form.confirmedReceipts)
+        // Submission starts a new page sequence. Saved IDs are already in each page row.
+        var receipts = if (submit) JSONArray() else anonymousReceipts(form.confirmedReceipts)
         validateReceipts(receipts, form.owner, allowEmpty = true)
         var confirmed = 0
         var attempted = false
@@ -111,6 +115,7 @@ class EvaluationApi(
         } catch (error: Exception) {
             if (!attempted) throw error
             form.uncertain = true
+            if (error is EvaluationRejection) throw error
             // A timeout may follow an accepted write. Never repeat it, even when readback looks complete.
             // Readback is diagnostic only on failure; leave all of the caller's answers untouched.
             val readback = if (readbackAttempted) null else runCatching {
@@ -290,7 +295,10 @@ class EvaluationApi(
                 val code = data.string("code")
                 if (code in setOf("401", "403") || STALE.any { data.string("msg").contains(it) || data.string("message").contains(it) }) auth()
                 if (envelope || code.isNotEmpty()) {
-                    if (code != "200") server("TIS rejected the evaluation request.")
+                    if (code != "200") {
+                        if (write) throw EvaluationRejection(data.string("msg").ifBlank { data.string("message") })
+                        server("TIS rejected the evaluation request.")
+                    }
                 }
                 if (write && body?.optString("pjzt") == "1") return data
                 return if (envelope) data.opt("result")?.takeUnless { it == JSONObject.NULL }

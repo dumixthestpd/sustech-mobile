@@ -5,9 +5,45 @@ import android.os.Bundle
 import edu.sustech.mobile.core.App
 import edu.sustech.mobile.core.Credentials
 import edu.sustech.mobile.tis.evaluation.EvaluationKind
+import edu.sustech.mobile.tis.evaluation.EvaluationApi
+import edu.sustech.mobile.tis.evaluation.EvaluationForm
+import edu.sustech.mobile.tis.evaluation.EvaluationRejection
+import okhttp3.OkHttpClient
+import okhttp3.Protocol
+import okhttp3.Response
+import okhttp3.ResponseBody.Companion.toResponseBody
+import org.json.JSONObject
+import okio.Buffer
 
-/** Only real reads and in-memory previews. Never calls saveDraft or submission. */
+/** Only reads reach TIS. A separate mock client rejects final writes locally. */
 class EvaluationLiveCheck(private val instrument: Instrumentation) {
+    private fun simulate(form: EvaluationForm) {
+        val flags = mutableListOf<String>()
+        var path = ""
+        // This client never proceeds down the network chain. Forward only GETs and the page navigation read to the signed-in client.
+        val client = OkHttpClient.Builder().addInterceptor { chain ->
+            val request = chain.request()
+            path = request.url.encodedPath.substringAfterLast('/')
+            if (path == "stepUpAndDownEvaluationMessage" || (request.method == "GET" && path != "submitSaveEvaluation")) {
+                return@addInterceptor App.httpNoRedirect.newCall(request).execute()
+            }
+            check(path == "submitSaveEvaluation")
+            val buffer = Buffer()
+            checkNotNull(request.body).writeTo(buffer)
+            val body = JSONObject(buffer.readUtf8())
+            flags += body.getString("pjzt")
+            val reply = if (flags.last() == "1") """{"code":400,"msg":"local-only"}"""
+                else """{"code":200,"result":[{"pjid":"mock-${flags.size}"}]}"""
+            Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(200).message("OK")
+                .body(reply.toResponseBody()).build()
+        }.build()
+        val failure = runCatching { EvaluationApi(client).submit(form) }.exceptionOrNull()
+        check(failure is EvaluationRejection && failure.reason == "local-only") {
+            "Stopped ${flags.size} $path ${failure?.message?.take(48)}"
+        }
+        check(flags == List(form.pages.size - 1) { "2" } + "1")
+    }
+
     fun run() {
         val result = Bundle()
         var code = 0
@@ -29,7 +65,9 @@ class EvaluationLiveCheck(private val instrument: Instrumentation) {
                     val preview = saved.submissionBodies()
                     check(preview.last().getString("pjzt") == "1")
                     check(preview.dropLast(1).all { it.getString("pjzt") == "2" })
-                    observations += "saved ${saved.pages.size} pages/${saved.questions.size} answers previewed"
+                    phase = "simulated submission"
+                    simulate(saved)
+                    observations += "saved ${saved.pages.size} pages/${saved.questions.size} answers simulated"
                 }
             }
             categories.values.forEach { rows ->
@@ -51,7 +89,7 @@ class EvaluationLiveCheck(private val instrument: Instrumentation) {
                 completed++
             }
             check(Credentials.isCurrent(attempt))
-            result.putString("stream", "PASS: native signed-in evaluation reads: ${tasks.size} tasks, ${categories.size} categories; ${observations.joinToString()}. Manual rating preserved; workload/comments untouched; anonymous draft previews only. No save or submission.\n")
+            result.putString("stream", "PASS: native signed-in evaluation reads: ${tasks.size} tasks, ${categories.size} categories; ${observations.joinToString()}. Manual rating preserved; workload/comments untouched; No writes reached TIS.\n")
             code = -1
         } catch(error: Throwable) {
             val problem = (error as? edu.sustech.mobile.tis.evaluation.EvaluationException)?.problem?.name ?: error.javaClass.simpleName

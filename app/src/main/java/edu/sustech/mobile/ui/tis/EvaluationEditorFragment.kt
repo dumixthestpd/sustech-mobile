@@ -21,7 +21,11 @@ internal fun openEvaluationWebsite(context: Context) {
     context.startActivity(edu.sustech.mobile.ui.ServicePortalActivity.intent(context, "https://tis.sustech.edu.cn/studentAssess/studentEvaluationTaskPage"))
 }
 
-internal fun evaluationError(error: Throwable, context: Context): String = context.getString(
+internal fun evaluationError(error: Throwable, context: Context): String {
+    if (error is EvaluationRejection && error.reason.isNotBlank()) {
+        return Jsoup.parse(error.reason).text().take(200) + "\n" + context.getString(R.string.eval_save_unconfirmed)
+    }
+    return context.getString(
     when ((error as? EvaluationException)?.problem) {
         EvaluationProblem.AUTH -> R.string.tis_not_signed_in
         EvaluationProblem.UNSUPPORTED -> R.string.eval_unsupported
@@ -30,7 +34,8 @@ internal fun evaluationError(error: Throwable, context: Context): String = conte
         EvaluationProblem.SAVE_UNCONFIRMED -> R.string.eval_save_unconfirmed
         else -> R.string.eval_unavailable
     }
-)
+    )
+}
 
 class EvaluationEditorFragment : Fragment(R.layout.fragment_evaluation), edu.sustech.mobile.ui.Refreshable {
     private lateinit var model: EvaluationEditorModel
@@ -51,12 +56,19 @@ class EvaluationEditorFragment : Fragment(R.layout.fragment_evaluation), edu.sus
         view.findViewById<View>(R.id.eval_save).setOnClickListener { model.save() }
         view.findViewById<View>(R.id.eval_quick).setOnClickListener { quickDialog() }
         view.findViewById<View>(R.id.eval_previous).setOnClickListener { model.page--; render() }
-        view.findViewById<View>(R.id.eval_next).setOnClickListener { model.page++; render() }
+
         model.state.observe(viewLifecycleOwner) {
             if (it.submitted) {
                 Toast.makeText(requireContext(), R.string.eval_done, Toast.LENGTH_LONG).show()
                 parentFragmentManager.popBackStack()
                 return@observe
+            }
+            if (it.submitting && it.error != null && it.error !== state.error) {
+                MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.eval_failed)
+                    .setMessage(evaluationError(it.error, requireContext()))
+                    .setPositiveButton(android.R.string.ok, null)
+                    .setNeutralButton(R.string.eval_official) { _, _ -> openEvaluationWebsite(requireContext()) }
+                    .show()
             }
             val rebuild = !rendered || renderedForm !== model.form || state.busy != it.busy || state.error !== it.error
             state = it
@@ -66,18 +78,42 @@ class EvaluationEditorFragment : Fragment(R.layout.fragment_evaluation), edu.sus
     }
     override fun refresh() = model.reload(task)
     private fun quickDialog() {
-        val content = LinearLayout(requireContext()).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(24), dp(8), dp(24), 0) }
-        val score = Spinner(requireContext()).apply {
-            adapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, (0..10).map { "$it / 10" })
-            setSelection(8)
+        val form = model.form ?: return
+        val page = model.page
+        val content = LinearLayout(requireContext()).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(22), dp(8), dp(22), 0) }
+        val scope = RadioGroup(requireContext())
+        fun option(label: Int) = RadioButton(requireContext()).apply {
+            id = View.generateViewId()
+            setText(label)
+            minHeight = dp(46)
+            scope.addView(this)
         }
+        val current = option(R.string.eval_this_page)
+        val all = option(R.string.eval_all_pages)
+        val hint = text("", 14f)
+        val score = Spinner(requireContext()).apply { minimumHeight = dp(48) }
         val replace = CheckBox(requireContext()).apply { setText(R.string.eval_replace_scores) }
-        content.addView(score); content.addView(replace)
+        scope.setOnCheckedChangeListener { _, checked ->
+            val entire = checked == all.id
+            hint.setText(if (entire) R.string.eval_all_hint else R.string.eval_quick_hint)
+            val limit = form.questions.filter { it.kind == EvaluationKind.RATING && (entire || it.page == page) }
+                .minOfOrNull { it.maximum } ?: 0
+            val previous = score.selectedItemPosition
+            score.adapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item,
+                (0..limit).map { "$it / $limit" })
+            score.setSelection((if (previous < 0) limit * 4 / 5 else previous).coerceAtMost(limit))
+        }
+        scope.check(current.id)
+        listOf(scope, hint, score, replace).forEach { content.addView(it) }
         MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.eval_quick_score)
-            .setMessage(R.string.eval_quick_hint).setView(content)
+            .setView(ScrollView(requireContext()).apply { addView(content) })
             .setNegativeButton(R.string.action_cancel, null)
             .setPositiveButton(R.string.eval_apply) { _, _ ->
-                if (model.quick(score.selectedItemPosition, replace.isChecked)) render()
+                val target = if (scope.checkedRadioButtonId == all.id) null else page
+                if (form.questions.none { it.kind == EvaluationKind.RATING && (target == null || it.page == target) &&
+                            (replace.isChecked || it.answer == null) }) {
+                    Toast.makeText(requireContext(), R.string.eval_no_empty, Toast.LENGTH_LONG).show()
+                } else if (model.form === form && model.quick(score.selectedItemPosition, replace.isChecked, target)) render()
             }.show()
     }
     private fun text(value: String, size: Float = 15f) = TextView(requireContext()).apply {
@@ -91,6 +127,7 @@ class EvaluationEditorFragment : Fragment(R.layout.fragment_evaluation), edu.sus
         view.findViewById<View>(R.id.eval_quick).isEnabled = form != null && !state.busy
         view.findViewById<View>(R.id.eval_save).isEnabled = form != null && !state.busy && (state.error as? EvaluationException)?.problem != EvaluationProblem.SAVE_UNCONFIRMED && (model.dirty || form.questions.any { it.answer != null })
         view.findViewById<TextView>(R.id.eval_note).text = when {
+            state.busy && state.submitting -> getString(R.string.eval_submitting)
             state.busy -> getString(if(form == null) R.string.empty_loading else R.string.eval_saving)
             state.error != null -> evaluationError(state.error!!, requireContext())
             state.conflict -> getString(R.string.eval_remote_changes)
@@ -125,7 +162,10 @@ class EvaluationEditorFragment : Fragment(R.layout.fragment_evaluation), edu.sus
         val pageTitle = listOf(form.titles[model.page], target).filter { it.isNotBlank() }.joinToString(" · ")
         view.findViewById<TextView>(R.id.eval_page).text = getString(R.string.eval_page_count, model.page+1, form.titles.size, pageTitle)
         view.findViewById<View>(R.id.eval_previous).isEnabled = model.page > 0 && !state.busy
-        view.findViewById<View>(R.id.eval_next).isEnabled = model.page < form.titles.lastIndex && !state.busy
+        val next = view.findViewById<MaterialButton>(R.id.eval_next)
+        next.setText(R.string.eval_next)
+        next.isEnabled = !state.busy
+        next.setOnClickListener { model.page++; render() }
         form.questions.filter { it.page == model.page }.forEachIndexed { index, question ->
             val card = MaterialCardView(requireContext()).apply {
                 radius = dp(16).toFloat(); strokeWidth = dp(1); strokeColor = ContextCompat.getColor(context, R.color.divider)
@@ -138,22 +178,30 @@ class EvaluationEditorFragment : Fragment(R.layout.fragment_evaluation), edu.sus
             box.addView(text("${index+1}. $title"))
             when (question.kind) {
                 EvaluationKind.RATING -> {
-                    val button = MaterialButton(requireContext(), null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
-                        text = question.answer?.let { "$it / ${question.maximum}" } ?: getString(R.string.eval_choose_score)
+                    val label = text(question.answer?.let { "$it / ${question.maximum}" }
+                        ?: getString(R.string.eval_choose_score))
+                    box.addView(label)
+                    val slider = com.google.android.material.slider.Slider(requireContext()).apply {
+                        valueFrom = 0f
+                        valueTo = question.maximum.toFloat()
+                        stepSize = 1f
+                        value = (question.answer as? Int ?: 0).toFloat()
+                        isTickVisible = question.maximum <= 10
                         isEnabled = !state.busy
-                        contentDescription = "$title: $text"
+                        contentDescription = title
                     }
-                    box.addView(button)
-                    button.setOnClickListener {
-                        MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.eval_choose_score)
-                            .setItems((0..question.maximum).map { "$it / ${question.maximum}" }.toTypedArray()) { _, chosen ->
-                                if (model.answer(question.key, chosen)) {
-                                    button.text = "$chosen / ${question.maximum}"
-                                    button.contentDescription = "$title: ${button.text}"
-                                    updateEditedNote()
-                                }
-                            }.show()
+                    fun applyRating(score: Int) {
+                        if (question.answer != score && model.answer(question.key, score))
+                            label.text = "$score / ${question.maximum}"
                     }
+                    slider.addOnChangeListener { _, value, user -> if (user) applyRating(value.toInt()) }
+                    slider.addOnSliderTouchListener(object : com.google.android.material.slider.Slider.OnSliderTouchListener {
+                        override fun onStartTrackingTouch(slider: com.google.android.material.slider.Slider) = Unit
+                        override fun onStopTrackingTouch(slider: com.google.android.material.slider.Slider) {
+                            applyRating(slider.value.toInt())
+                        }
+                    })
+                    box.addView(slider)
                     val endpoints = listOf(question.labelLeft, question.labelRight).filter { it.isNotBlank() }.joinToString("   —   ")
                     if (endpoints.isNotEmpty()) box.addView(text(endpoints,12f))
                 }
@@ -191,7 +239,7 @@ class EvaluationEditorFragment : Fragment(R.layout.fragment_evaluation), edu.sus
             card.addView(box);container.addView(card)
         }
         if (model.page == form.titles.lastIndex) {
-            container.addView(MaterialButton(requireContext()).apply {
+            next.apply {
                 setText(R.string.eval_submit)
                 isEnabled = !state.busy && !form.uncertain && (state.error as? EvaluationException)?.problem != EvaluationProblem.SAVE_UNCONFIRMED
                 setOnClickListener {
@@ -199,6 +247,10 @@ class EvaluationEditorFragment : Fragment(R.layout.fragment_evaluation), edu.sus
                     if (missing != null) {
                         model.page = missing.page
                         render()
+                        val index = form.questions.filter { it.page == missing.page }.indexOf(missing)
+                        container.getChildAt(index)?.let { card ->
+                            card.post { (container.parent as? ScrollView)?.smoothScrollTo(0, card.top) }
+                        }
                         Toast.makeText(context, getString(R.string.eval_missing, missing.page + 1), Toast.LENGTH_LONG).show()
                         return@setOnClickListener
                     }
@@ -209,7 +261,7 @@ class EvaluationEditorFragment : Fragment(R.layout.fragment_evaluation), edu.sus
                             if (isAdded && model.form === form && !form.uncertain) model.save(submit = true)
                         }.show()
                 }
-            })
+            }
             container.addView(MaterialButton(requireContext(),null,com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
                 setText(R.string.eval_official);isEnabled = !state.busy;setOnClickListener { openEvaluationWebsite(context) }
             })

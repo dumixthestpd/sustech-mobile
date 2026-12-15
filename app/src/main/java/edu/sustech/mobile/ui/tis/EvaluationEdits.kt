@@ -5,6 +5,7 @@ import edu.sustech.mobile.tis.evaluation.EvaluationProblem
 import org.json.JSONObject
 
 internal data class EvaluationEditorState(
+    val submitting: Boolean = false,
     val submitted: Boolean = false,
     val busy: Boolean = false,
     val saved: Boolean = false,

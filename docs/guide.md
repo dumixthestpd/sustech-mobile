@@ -40,8 +40,10 @@ check your account state in the Account tab.
 ## Teaching evaluation
 
 Open **Services → Courses & grades → Teaching evaluation**.
-Choose a pending task or saved draft. **Quick rating** fills only unanswered rating questions;
-check **Replace existing ratings** explicitly to replace ratings already present. Workload choices
+Choose a pending task or saved draft. Drag each slider to rate an item. **Quick rating** fills unanswered ratings on the current page
+by default. Choose **Entire questionnaire** only when one score fairly reflects the course,
+instructors and teaching assistants. To change existing scores,
+check **Replace existing ratings**. Workload choices
 and written comments stay yours to fill. Every answer can be changed individually, and Previous /
 Next navigate the actual questionnaire pages. Unsaved local edits are private to this account and
 device; newer answers from TIS take precedence when edits conflict.

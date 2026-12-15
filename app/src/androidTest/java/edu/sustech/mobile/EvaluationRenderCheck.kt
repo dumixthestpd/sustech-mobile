@@ -87,7 +87,7 @@ class EvaluationRenderCheck(private val instrument: Instrumentation) {
                     // The cloned preview has no account revision; even an accidental Save cannot write.
                     check(model != null)
                     check(model!!.answer(form.questions.first { it.kind.name=="RATING" }.key,6))
-                    check(model!!.quick(9,false))
+                    check(model!!.quick(9, false, scope = null))
                 }
                 for (page in form.pages.indices) {
                     ui {

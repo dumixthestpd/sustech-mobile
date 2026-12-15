@@ -640,7 +640,13 @@
     <string name="eval_quick_score">Быстрая оценка</string>
     <string name="eval_save_draft">Сохранить</string>
     <string name="eval_replace_scores">Заменить выставленные оценки</string>
-    <string name="eval_quick_hint">Заполнить только оценки. Нагрузка и отзывы заполняются отдельно.</string>
+    <string name="eval_this_page">Только эта страница</string>
+    <string name="eval_all_pages">Вся анкета</string>
+    <string name="eval_quick_hint">По умолчанию заполняются только пустые оценки этой страницы. Оценивайте каждый аспект отдельно.</string>
+    <string name="eval_all_hint">Оценка применяется ко всей анкете, включая содержание курса, преподавателей и ассистентов. Оценивайте их независимо и ответственно. Выбирайте этот вариант, только если одинаковая оценка уместна для всех.</string>
+    <string name="eval_no_empty">Нет незаполненных оценок.</string>
+    <string name="eval_submitting">Отправка и проверка в TIS…</string>
+    <string name="eval_failed">Отправка не подтверждена</string>
     <string name="eval_apply">Применить</string>
     <string name="eval_saving">Отправка ответов и проверка TIS…</string>
     <string name="eval_saved">Сохранено в TIS. Черновик можно изменить.</string>

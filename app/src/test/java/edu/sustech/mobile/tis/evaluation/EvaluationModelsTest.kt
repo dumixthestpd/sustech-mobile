@@ -28,6 +28,20 @@ internal fun expectProblem(problem: EvaluationProblem, block: () -> Unit): Evalu
 }
 
 class EvaluationModelsTest {
+    @Test fun `page ratings stay local and full questionnaire preserves existing answers`() {
+        val f = form()
+        val first = f.questions.first()
+        f.answer(first.key, 0)
+        f.quickScore(7, page = 0)
+        assertEquals(0, first.answer)
+        assertTrue(f.questions.filter { it.page != 0 }.all { it.answer == null })
+        f.quickScore(9, replace = true, page = 1)
+        f.quickScore(5)
+        assertTrue(f.questions.filter { it.page == 1 && it.kind == EvaluationKind.RATING }.all { it.answer == 9 })
+        assertEquals(0, first.answer)
+        assertTrue(f.questions.filter { it.kind != EvaluationKind.RATING }.all { it.answer == null })
+    }
+
     private fun form(pages: List<JSONObject> = fixturePages(), task: EvaluationTask = fixtureTask()) =
         EvaluationForm(task, "fixture-student", pages)
 

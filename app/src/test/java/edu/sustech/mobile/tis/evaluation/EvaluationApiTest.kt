@@ -274,6 +274,17 @@ class EvaluationApiTest {
         }
     }
 
+    @Test fun `submission after saving starts a fresh receipt chain`() {
+        val server = Server()
+        val api = server.api()
+        val form = server.load(api)
+        fill(form)
+        val saved = api.saveDraft(form)
+        api.submit(saved)
+        assertEquals(0, server.bodies[3].getJSONArray("pjidlist").length())
+        assertEquals("receipt-5", server.bodies.last().getJSONArray("pjidlist").getJSONObject(0).getString("pjid"))
+    }
+
     @Test fun `concurrent remote edits stop submission before the first write`() {
         val server = Server()
         val api = server.api()

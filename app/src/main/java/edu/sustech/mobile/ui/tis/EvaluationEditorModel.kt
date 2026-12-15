@@ -60,11 +60,11 @@ internal class EvaluationEditorModel : ViewModel() {
         }
     }
     fun answer(key: String, answer: Any?): Boolean = edit { it.answer(key, answer) }
-    fun quick(score: Int, replace: Boolean): Boolean = edit { it.quickScore(score, replace) }
+    fun quick(score: Int, replace: Boolean, scope: Int?): Boolean = edit { it.quickScore(score, replace, scope) }
     fun save(submit: Boolean = false) {
         val active = form ?: return
-        if (state.value?.busy == true) return
-        state.value = EvaluationEditorState(busy = true)
+        if (state.value?.busy == true || active.uncertain) return
+        state.value = EvaluationEditorState(busy = true, submitting = submit)
         viewModelScope.launch {
             try {
                 checkCurrent()
@@ -86,7 +86,7 @@ internal class EvaluationEditorModel : ViewModel() {
                 state.value = EvaluationEditorState(saved = true)
             } catch (error: Throwable) {
                 if (error is kotlinx.coroutines.CancellationException) throw error
-                state.value = EvaluationEditorState(error = error)
+                state.value = EvaluationEditorState(error = error, submitting = submit)
             }
         }
     }

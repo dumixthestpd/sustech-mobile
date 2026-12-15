@@ -6,7 +6,7 @@ import kotlin.math.round
 
 enum class EvaluationProblem { AUTH, UNSUPPORTED, READ_ONLY, ACCOUNT_CHANGED, SAVE_UNCONFIRMED, SERVER }
 
-class EvaluationException(val problem: EvaluationProblem, message: String) : Exception(message)
+open class EvaluationException(val problem: EvaluationProblem, message: String) : Exception(message)
 
 /** Identity includes the evaluated subject and teaching section, not just the course code. */
 data class EvaluationTask(val raw: JSONObject, val category: String, val deadline: String) {
@@ -168,9 +168,10 @@ class EvaluationForm(val task: EvaluationTask, val owner: String, pages: List<JS
         answers[key] = value
     }
 
-    fun quickScore(score: Int, replace: Boolean = false) {
+    fun quickScore(score: Int, replace: Boolean = false, page: Int? = null) {
+        require(page == null || page in source.indices)
         task.requireEditable()
-        val selected = questions.filter { it.kind == EvaluationKind.RATING && (replace || it.answer == null) }
+        val selected = questions.filter { (page == null || it.page == page) && it.kind == EvaluationKind.RATING && (replace || it.answer == null) }
         selected.forEach { validate(it, score) }
         selected.forEach { answers[it.key] = score }
     }
