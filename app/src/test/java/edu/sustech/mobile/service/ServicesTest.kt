@@ -24,7 +24,7 @@ class ServicesTest {
     /** The deep-link ids, in catalog order. Changing one is an interface change. */
     private val expectedIds = listOf(
         "emergency", "ecard", "pms", "tis", "evaluations", "nces", "blackboard", "library", "rooms",
-        "booking", "transit", "faculty", "exchange", "cle", "wifi",
+        "booking", "transit", "faculty", "exchange", "cle", "wifi", "sestown",
     )
 
     @Test

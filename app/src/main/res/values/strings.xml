@@ -722,4 +722,10 @@
     <string name="update_current">No newer release found</string>
     <string name="update_retry">Check failed. Tap to retry</string>
     <string name="eval_save_unconfirmed">Result uncertain. Refresh the task list before trying again.</string>
+    <string name="ses_title">SESTown</string>
+    <string name="ses_summary">WeChat · Marketplace and lost property</string>
+    <string name="ses_guide">Paste the link into File Transfer in WeChat. Send it to yourself and tap the mini program. If the link expires, search for SESTown.</string>
+    <string name="ses_open">Copy link and open WeChat</string>
+    <string name="ses_copy">Copy link</string>
+    <string name="ses_copied">Link copied. Open WeChat to continue.</string>
 </resources>

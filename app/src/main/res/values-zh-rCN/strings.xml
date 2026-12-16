@@ -682,4 +682,10 @@
     <string name="update_current">未发现新版本</string>
     <string name="update_retry">检查失败，点击重试</string>
     <string name="eval_save_unconfirmed">结果未确认，请先刷新评教列表核对状态。</string>
+    <string name="ses_title">拾创小镇 SESTown</string>
+    <string name="ses_summary">微信小程序 · 交易、失物招领</string>
+    <string name="ses_guide">在微信「文件传输助手」中粘贴并发送口令，点击消息里的小程序即可进入。口令失效时，请在微信搜索「拾创小镇」。</string>
+    <string name="ses_open">复制口令并打开微信</string>
+    <string name="ses_copy">仅复制口令</string>
+    <string name="ses_copied">口令已复制，请手动打开微信。</string>
 </resources>

@@ -66,8 +66,8 @@ class ExperimentalCheck(private val instrument: Instrumentation) {
         try {
             prefs.edit().remove("enabled").commit()
             check(!ExperimentalFeatures.enabled(context)) { "Must default off" }
-            check(Services.visible(context).none { it.id == "emergency" })
-            check(Services.visible(context).size == Services.catalog.size - 1)
+            check(Services.visible(context).none { it.id in setOf("emergency", "sestown") })
+            check(Services.visible(context).size == Services.catalog.size - 2)
             val redirected = instrument.addMonitor(AccountSettingsActivity::class.java.name, null, false)
             val blocked = instrument.startActivitySync(ServiceActivity.intent(context, Services.emergency)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
@@ -85,7 +85,7 @@ class ExperimentalCheck(private val instrument: Instrumentation) {
                 toggle.performClick()
                 check(location.isShown && !location.isClickable)
                 check(ExperimentalFeatures.enabled(context))
-                check(Services.visible(context).any { it.id == "emergency" })
+                check(Services.visible(context).containsAll(listOf(Services.emergency, Services.sestown)))
                 settings.findViewById<View>(R.id.experimental_copy_group).performClick()
                 check(clipboard.primaryClip?.getItemAt(0)?.text.toString() == "980133038")
                 settings.findViewById<View>(R.id.experimental_join_group).performClick()
@@ -111,6 +111,17 @@ class ExperimentalCheck(private val instrument: Instrumentation) {
                 check(identity.findViewById<View>(R.id.web_renew).isClickable)
                 identity.finish()
             }
+            val town = instrument.startActivitySync(ServiceActivity.intent(context, Services.sestown)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) as AppCompatActivity
+            activities += town
+            instrument.waitForIdleSync()
+            ui {
+                check(town.findViewById<View>(R.id.ses_open).isShown)
+                town.findViewById<View>(R.id.ses_copy).performClick()
+                check(clipboard.primaryClip?.getItemAt(0)?.text.toString().contains("://SESTown/"))
+            }
+            SystemClock.sleep(4500)
+            ui { town.finish() }
             val allowed = instrument.startActivitySync(ServiceActivity.intent(context, Services.emergency)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) as AppCompatActivity
             activities += allowed
@@ -129,7 +140,7 @@ class ExperimentalCheck(private val instrument: Instrumentation) {
                     check(edu.sustech.mobile.widget.QuickAccessWidgetPrefs.actions(context, -2500).first() == edu.sustech.mobile.widget.QuickShortcut.EMERGENCY)
                 }
             }
-            check(UpdateChecker.check(metadata("{}", 404)) == null)
+            check(runCatching { UpdateChecker.check(metadata("{}", 404)) }.exceptionOrNull() is edu.sustech.mobile.core.ApiException)
             val release = """{"tag_name":"v999.0.0","html_url":"https://github.com/dumixthestpd/sustech-mobile/releases/tag/v999.0.0","assets":[{"name":"app.apk","browser_download_url":"https://github.com/dumixthestpd/sustech-mobile/releases/download/v999.0.0/app.apk","size":123}]}"""
             val update = UpdateChecker.check(metadata(release)) ?: error("New release missing")
             check(UpdateChecker.latest == update && update.apkUrl != null)
@@ -147,16 +158,16 @@ class ExperimentalCheck(private val instrument: Instrumentation) {
             activities += main
             instrument.waitForIdleSync()
             ui {
-                val field = MainActivity::class.java.getDeclaredField("update").apply { isAccessible = true }
+                val field = UpdateChecker::class.java.getDeclaredField("latest").apply { isAccessible = true }
                 val toolbar = main.findViewById<MaterialToolbar>(R.id.toolbar)
-                field.set(main, update)
+                field.set(null, update)
                 main.onPrepareOptionsMenu(toolbar.menu)
                 check(toolbar.menu.findItem(R.id.action_update).isVisible)
                 main.onOptionsItemSelected(toolbar.menu.findItem(R.id.action_update))
                 check(opened?.dataString == update.pageUrl)
-                field.set(main, noApk)
+                field.set(null, noApk)
                 main.onPrepareOptionsMenu(toolbar.menu)
-                check(!toolbar.menu.findItem(R.id.action_update).isVisible)
+                check(toolbar.menu.findItem(R.id.action_update).isVisible)
                 ExperimentalFeatures.setEnabled(context, false)
                 main.onPrepareOptionsMenu(toolbar.menu)
                 check(!toolbar.menu.findItem(R.id.action_emergency).isVisible)
@@ -219,7 +230,7 @@ class ExperimentalCheck(private val instrument: Instrumentation) {
             HomePreferences.write(context, originalHome)
             context.getSharedPreferences("home_layout", 0).edit().commit()
             ui { if (previousClip != null) clipboard.setPrimaryClip(previousClip) else clipboard.clearPrimaryClip() }
-            UpdateChecker.check(metadata("{}", 404))
+            UpdateChecker.check(metadata("""{"tag_name":"v0.1.0"}"""))
         }
         instrument.finish(if (result.getString("stream")!!.startsWith("PASS")) Activity.RESULT_OK else Activity.RESULT_CANCELED, result)
     }

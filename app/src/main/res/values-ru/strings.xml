@@ -674,4 +674,10 @@
     <string name="update_current">Нет новых версий</string>
     <string name="update_retry">Сбой проверки. Повторить</string>
     <string name="eval_save_unconfirmed">Результат неизвестен. Обновите список оценок.</string>
+    <string name="ses_title">SESTown</string>
+    <string name="ses_summary">WeChat · Объявления и находки</string>
+    <string name="ses_guide">Отправьте ссылку себе в WeChat через File Transfer и нажмите на неё. Если ссылка устарела, найдите SESTown в WeChat.</string>
+    <string name="ses_open">Скопировать и открыть WeChat</string>
+    <string name="ses_copy">Скопировать ссылку</string>
+    <string name="ses_copied">Ссылка скопирована. Откройте WeChat.</string>
 </resources>

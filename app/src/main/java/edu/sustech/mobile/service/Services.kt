@@ -15,6 +15,12 @@ import java.util.Locale
  */
 object Services {
 
+    val sestown = ServiceModule(
+        id = "sestown", title = R.string.ses_title,
+        summary = R.string.ses_summary, icon = R.drawable.ic_sestown,
+        navId = R.id.nav_services, available = true,
+    ) { edu.sustech.mobile.ui.SesTownFragment() }
+
     val emergency = ServiceModule(
         id = "emergency", title = R.string.service_emergency,
         summary = R.string.service_emergency_summary, icon = R.drawable.ic_emergency,
@@ -151,7 +157,7 @@ object Services {
         ecard,
         printing, courses, evaluations, nces,
         blackboard, library, rooms, booking, transit, faculty, exchange,
-        languageHelp, wifi,
+        languageHelp, wifi, sestown,
     )
 
     /** Top-level cards; nested ids remain in [all] for existing links. */
