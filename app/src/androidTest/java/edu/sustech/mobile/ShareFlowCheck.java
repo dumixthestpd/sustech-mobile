@@ -28,6 +28,7 @@ import edu.sustech.mobile.ui.pms.UploadActivity;
 /** Device checks; file fixtures never upload. Login suites use the authorized saved account. */
 public class ShareFlowCheck extends Instrumentation {
     private File output;
+    private boolean bbRows;
     private boolean evaluationRender;
     private boolean serviceGrouping;
     private String evaluationState;
@@ -60,8 +61,9 @@ public class ShareFlowCheck extends Instrumentation {
         if (webLogin || manualWebLogin) { start(); return; }
         serviceGrouping = arguments != null && "service-grouping".equals(arguments.getString("suite"));
         if (serviceGrouping) { start(); return; }
+        bbRows = arguments != null && "bb-rows".equals(arguments.getString("suite"));
         evaluationRender = arguments != null && "evaluation-render".equals(arguments.getString("suite"));
-        if (evaluationRender) { start(); return; }
+        if (bbRows || evaluationRender) { start(); return; }
         evaluationState = arguments == null ? null : arguments.getString("evaluation-state");
         if (evaluationState != null) { start(); return; }
         evaluationPortal = arguments != null && "evaluation-portal".equals(arguments.getString("suite"));
@@ -108,6 +110,7 @@ public class ShareFlowCheck extends Instrumentation {
     private boolean evaluationPortal;
     private boolean arrow;
     @Override public void onStart() {
+        if (bbRows) { new BbRowsCheck(this).run(); return; }
         if (arrow) { new UpdateArrowCheck(this).run(); return; }
         if (evaluationPortal) { new EvaluationPortalCheck(this).run(); return; }
         if (webLogin || manualWebLogin) { new WebLoginCheck(this).run(manualWebLogin); return; }

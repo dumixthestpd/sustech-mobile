@@ -88,7 +88,7 @@ class BbItemFragment : Fragment(R.layout.fragment_bb_item) {
                     empty.visibility = View.VISIBLE
                 } else {
                     empty.visibility = View.GONE
-                    detail.attachments.forEach { files.addView(bindFile(it)) }
+                    detail.attachments.forEach { files.addView(bindFile(files, it)) }
                 }
             },
             onErr = { error ->
@@ -208,16 +208,17 @@ class BbItemFragment : Fragment(R.layout.fragment_bb_item) {
             }
         }.getOrNull() ?: uri.lastPathSegment
 
-    private fun bindFile(attachment: BbAttachment): View {
+    private fun bindFile(parent: LinearLayout, attachment: BbAttachment): View {
         val row = LayoutInflater.from(requireContext())
-            .inflate(R.layout.item_bb_attachment, null, false)
+            .inflate(R.layout.item_bb_attachment, parent, false)
         row.findViewById<TextView>(R.id.bb_file_name).text = attachment.name
         row.findViewById<TextView>(R.id.bb_file_meta).text = typeLabel(attachment)
         row.findViewById<View>(R.id.bb_file_preview).setOnClickListener { preview(attachment) }
-        row.findViewById<View>(R.id.bb_file_share).setOnClickListener { share(attachment) }
-        // Tapping the file itself is the same as Preview: the file must never
-        // leave the app by accident (the system would hand a .docx to Office).
-        row.setOnClickListener { preview(attachment) }
+        row.findViewById<View>(R.id.bb_file_share).apply {
+            contentDescription = getString(R.string.bb_share) + " · " + attachment.name
+            tooltipText = getString(R.string.bb_share)
+            setOnClickListener { share(attachment) }
+        }
         return row
     }
 

@@ -55,6 +55,13 @@
 
         <LinearLayout
             android:id="@+id/bb_item_files"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_bb_files"
+            android:clipToOutline="true"
+            android:divider="@drawable/bb_file_divider"
+            android:dividerPadding="14dp"
+            android:showDividers="middle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical" />
