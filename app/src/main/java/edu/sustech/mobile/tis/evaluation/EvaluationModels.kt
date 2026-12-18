@@ -197,17 +197,24 @@ class EvaluationForm(val task: EvaluationTask, val owner: String, pages: List<JS
         // The official UI explicitly assigns anonymity; metadata commonly contains null.
         row.put("sfnm", "1")
         row.put("pjmap", JSONObject(data.getJSONObject("pjmap").toString())).put("pjsx", 1)
-            .put("sfxxpj", "1").put("zsxz", meta.opt("pjrjsdm") ?: JSONObject.NULL)
+            .put("sfxxpj", "1").put("zsxz", source.first().getJSONArray("pjxtPjjgPjjgckb").getJSONObject(0).opt("pjrjsdm") ?: JSONObject.NULL)
         val items = JSONArray()
         var score = 0.0
         for (question in questions.filter { it.page == page }) {
             val value = question.answer
             validate(question, value)
             val values = JSONArray()
-            if (value != null && value != "") values.put(value)
+            // The official page preserves the original wire type of saved ratings.
+            val savedRating = question.raw.optJSONArray("tmxxda")?.opt(0) as? String
+            if (value != null && value != "") {
+                values.put(if (question.kind == EvaluationKind.RATING && initialAnswers[question.key] == value)
+                    savedRating ?: value else value)
+            }
             items.put(JSONObject().put("sjly", "1").put("stlx", question.raw.get("tmlx"))
                 .put("wjid", entity.get("wjid")).put("wjssrwid", entity.get("rwid"))
-                .put("wjstctid", question.optionId).put("wjstid", question.id).put("xxdalist", values))
+                .put("wjstctid", question.optionId).put("wjstid", question.id).put("xxdalist", values).apply {
+                    if (question.kind == EvaluationKind.CHOICE) put("wtjjy", question.raw.string("tmxxdaqt"))
+                })
             if (value != null && question.kind == EvaluationKind.RATING) {
                 score += (value as Int).toDouble() / question.maximum * question.raw.optDouble("tmfz", 0.0)
             } else if (value != null && question.kind == EvaluationKind.CHOICE) {

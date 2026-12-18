@@ -126,6 +126,22 @@ class EvaluationModelsTest {
         assertTrue(prior.getJSONObject(0).isNull("sfnm"))
     }
 
+    @Test fun `saved forms retain wire ratings and use the first role on later pages`() {
+        val pages = fixturePages()
+        pages[0].getJSONObject("pjxtWjWjbReturnEntity").getJSONArray("wjzblist")
+            .getJSONObject(0).getJSONArray("tklist").getJSONObject(0).put("tmxxda", JSONArray().put("8.0"))
+        pages[1].getJSONArray("pjxtPjjgPjjgckb").getJSONObject(0).put("pjrjsdm", "other")
+        val f = form(pages)
+        fun row(i: Int) = f.draftBody(i).getJSONArray("pjjglist").getJSONObject(0)
+        fun rating() = row(0).getJSONArray("pjxxlist").getJSONObject(0).getJSONArray("xxdalist").get(0)
+        assertEquals("8.0", rating())
+        f.answer(f.questions.first().key, 7)
+        assertEquals(7, rating())
+        assertEquals(row(0).getString("pjrjsdm"), row(1).getString("zsxz"))
+        assertEquals("other", row(1).getString("pjrjsdm"))
+        assertEquals("", row(2).getJSONArray("pjxxlist").getJSONObject(1).getString("wtjjy"))
+    }
+
     @Test fun `zero real choice ids and each text suboption serialize without changing source pages`() {
         val pages = fixturePages()
         val rawText = pages[2].getJSONObject("pjxtWjWjbReturnEntity").getJSONArray("wjzblist")
