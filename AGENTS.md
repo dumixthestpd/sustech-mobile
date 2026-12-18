@@ -32,3 +32,17 @@ Preserve all existing signing keys, widget/shortcut component IDs, and saved pre
 Preserve the historical README layout and author voice. Keep feature summaries and credits
 there. Put step-by-step instructions in docs/guide.md and release changes in CHANGELOG.md
 or RELEASE_NOTES.md.
+
+## Owner releases
+
+For owner-authorized work in this personal repository, the owner may push
+directly to `main` or merge their own PR without a second reviewer. Verify
+the authenticated owner, inspect the full diff and commit history for external
+contributions, and run the applicable tests and signed-in checks. An owner
+branch cannot be used to skip external review, including for Dependabot.
+
+Fetch and reconcile `origin/main` first. Prefer a normal fast-forward push
+for owner releases. Verify the tested commit is on remote `main` before
+tagging it, then check that the published tag is reachable from `main`.
+If a push is rejected, check for concurrent changes and repository rules.
+Never force-push or relax shared protections to complete a release.
