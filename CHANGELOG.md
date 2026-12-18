@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.33 — 2026-12-18
+
+- Restore saved TIS answers, add sliders and scope quick ratings by page or questionnaire.
+- Add confirmed anonymous submission with task status checks and an in-app TIS browser.
+- Match the official form's rating, role and choice fields. Live acceptance remains unverified.
+- Compact Blackboard attachment rows and keep preview and sharing separate.
+- Show available updates in the Home toolbar and add an experimental SESTown link for WeChat.
+
 ## 0.3.32 — 2026-12-15
 
 - Add all eight official WS filters, separate eligibility and correct empty results.
